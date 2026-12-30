@@ -58,7 +58,7 @@ nav button{flex:1;max-width:150px;font-size:15px;padding:8px 4px}nav [aria-curre
 .go.gold::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #fff6d6,0 0 22px 7px #ffb800;opacity:0;pointer-events:none;animation:glow 2.6s ease-in-out infinite}
 @keyframes shine{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}@keyframes glow{0%,100%{opacity:0}50%{opacity:1}}
 .shelf .gold{margin-top:20px}
-.go.danger{background:#c62828;color:#fff}.go.danger[data-sure]{background:#8e1515}.hi #nav{display:none}.hello{padding-top:26px}.hello h1{line-height:1.3}.hello .shelf{margin-top:118px;padding-top:44px}.shelf h2{word-break:keep-all;font-size:clamp(17px,5.1vw,21px);padding-right:34px}.shelf .meds{margin-top:10px}
+.go.danger{background:#c62828;color:#fff}.go.danger[data-sure]{background:#8e1515}.hi #nav{display:none}.cat.big{width:270px;height:152px}.shelf.end{margin-top:132px;padding-top:24px}.end h1{font-size:clamp(26px,8vw,32px)}body:has(.end) #toast,body:has(.hello) #toast{top:auto;bottom:calc(96px + env(safe-area-inset-bottom))}.hello{padding-top:26px}.hello h1{line-height:1.3}.hello .shelf{margin-top:118px;padding-top:44px}.shelf h2{word-break:keep-all;font-size:clamp(17px,5.1vw,21px);padding-right:34px}.shelf .meds{margin-top:10px}
 #toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--go);color:var(--goi);padding:14px 20px;border-radius:14px;font-weight:700;z-index:5;box-shadow:0 6px 20px #0005}
 </style>
 <header class="brand"><div class="sign"><img src="logo.png" alt="Davin English"></div></header>
@@ -6408,8 +6408,10 @@ const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="c
 const sayB=(t,l,f=t)=>`<button class="say" data-say="${esc(t)}" data-f="${esc(f)}" aria-label="播放發音：${esc(t)}">${SPK}${l||''}</button>`;
 const medal=on=>`<svg class="md" width="36" height="43" viewBox="0 0 40 48" aria-hidden="true">${on?'<path d="M9 2h9l4 15h-9zM31 2h-9l-4 15h9z" fill="#d8432e"/><circle cx="20" cy="30" r="15" fill="#d99a12"/><circle cx="20" cy="29" r="13.5" fill="#ffcb3d"/><g fill="#8a5a00"><ellipse cx="20" cy="33" rx="5.5" ry="4.5"/><circle cx="12.5" cy="27.500" r="2.400"/><circle cx="17.200" cy="23.500" r="2.500"/><circle cx="22.800" cy="23.500" r="2.500"/><circle cx="27.500" cy="27.500" r="2.400"/></g>':'<circle cx="20" cy="29" r="13.5" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 4"/>'}</svg>`;
 
-// 首頁趴在卡片上的貓：平常睡覺，今天任務全完成或可以換券時睜開眼睛。兩張圖大小和位置相同
-const cat=a=>`<img class="cat" src="cat-${a?'awake':'sleep'}.webp" width="243" height="143" alt="">`;new Image().src='cat-awake.webp';
+// 趴在卡片上的賓士貓：sleep 平常、awake 任務全完成、medal 可以換券、miss 好幾天沒來、stretch 卡片清空、party 測驗通過、cheer 測驗沒過
+// sleep、awake 是 243×143，其他左邊和上面多留了動作的空間，是 270×152；卡片上緣的位置都一樣
+const cat=k=>{const b=k!=='sleep'&&k!=='awake';return`<img class="cat${b?' big':''}" src="cat-${k}.webp" width="${b?270:243}" height="${b?152:143}" alt="">`};
+setTimeout(()=>['awake','stretch','party','cheer','medal'].forEach(k=>new Image().src=`cat-${k}.webp`),1500);
 const LOGO='<img class="lg" src="logo.png" alt="Davin English">';
 // 貓咪券輪流出現老師家的兩隻貓：單數張黑貓、雙數張賓士貓
 const PIC=i=>i%2?'<img class="pic k2" src="cat2.jpg" alt="賓士貓">':'<img class="pic k1" src="cat1.jpg" alt="黑貓">';
@@ -6420,12 +6422,12 @@ function draw(){roll();if(!S.name.trim()&&view!=='set'){document.body.className=
 const go=v=>{hush();view=v;draw();scrollTo(0,0)};
 
 const V={
-home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.done[t.k]),todo=due().length+newLeft();
+home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.done[t.k]),gone=S.last?today()-S.last-1:0,away=gone>=2&&!started(),todo=due().length+newLeft();
  app.innerHTML=`<h1>${S.name?esc(S.name)+'，':''}${all?'今天的任務完成了':'今天來學單字'}</h1>
- <p>${S.streak&&S.last>=today()-1?`已經連續 ${S.streak} 天`:'每完成一個任務，拿一枚喵喵獎章'}</p>
+ <p>${away?`${gone} 天沒看到你了，貓咪很想你`:S.streak&&S.last>=today()-1?`已經連續 ${S.streak} 天`:'每完成一個任務，拿一枚喵喵獎章'}</p>
  <button class="chip" data-go="words"><span>${list0().name}　${list0().sub}</span><u>更換</u></button>
  ${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>這樣背的進度可能不會留下來。請按右下角的「⋮」，選「以預設瀏覽器開啟」，再開始背。</p>':''}${store?'':'<p class="box">這個瀏覽器不會保存進度。請用 Safari 或 Chrome 開啟，並關掉無痕模式。</p>'}
- <section class="box shelf">${cat(all||a>=PER_TICKET)}
+ <section class="box shelf">${cat(a>=PER_TICKET?'medal':all?'awake':away?'miss':'sleep')}
  <h2>${a>=PER_TICKET?'集滿了，可以換貓咪券':`再 ${PER_TICKET-n} 枚喵喵獎章<wbr>換一張貓咪圖`}</h2>
  <div class="meds" role="img" aria-label="目前 ${a} 枚喵喵獎章">${Array.from({length:PER_TICKET},(_,i)=>medal(i<n)).join('')}</div>
  ${a>PER_TICKET?`<p class="soft">目前共有 ${a} 枚喵喵獎章</p>`:''}
@@ -6438,17 +6440,17 @@ home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.d
  ${!todo&&seen().length?'<button class="alt" data-act="practice">多練 10 張最不熟的字</button>':''}</div></section>`},
 
 hello(){app.innerHTML=`<div class="hello">${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>進度可能不會留下來。請先按右下角的「⋮」，選「以預設瀏覽器開啟」，再填暱稱。</p>':''}
- <h1>歡迎來到<br>Davin 單字喵</h1><section class="box shelf stack">${cat(1)}<label for="nick"><b>你的暱稱</b><br><span class="soft">填老師認得出來的，例如「小明 國二」。不用填全名。</span></label>
+ <h1>歡迎來到<br>Davin 單字喵</h1><section class="box shelf stack">${cat('awake')}<label for="nick"><b>你的暱稱</b><br><span class="soft">填老師認得出來的，例如「小明 國二」。不用填全名。</span></label>
  <input id="nick" maxlength="20" autocomplete="off" enterkeyhint="go"><button class="go" data-act="hi">開始</button><p class="soft">老師會看到你的暱稱和每天的學習紀錄：完成哪些任務、學了幾個字。</p></section>
  <button class="skip" data-go="set">換手機了，我有進度碼</button></div>`},
-study(){if(!cur){app.innerHTML=`<div class="box stack" style="margin-top:60px"><h1>${mode==='practice'?'練習完成':'今天的卡片清空了'}</h1><p>${L().day.quiz>=8?'今天的測驗也通過了，明天見。':S.got.done.c?'接著考小測驗，看看記住多少。':'接著考小測驗，再拿一枚喵喵獎章。'}</p><button class="go" data-act="${L().day.quiz>=8?'home':'quiz'}">${L().day.quiz>=8?'回到今日單字':'開始小測驗'}</button><button class="alt" data-act="${undo?'undo':'home'}">${undo?'復原上一張':'回到今日單字'}</button></div>`;return}
+study(){if(!cur){app.innerHTML=`<div class="box stack shelf end">${cat('stretch')}<h1>${mode==='practice'?'練習完成':'今天的卡片清空了'}</h1><p>${L().day.quiz>=8?'今天的測驗也通過了，明天見。':S.got.done.c?'接著考小測驗，看看記住多少。':'接著考小測驗，再拿一枚喵喵獎章。'}</p><button class="go" data-act="${L().day.quiz>=8?'home':'quiz'}">${L().day.quiz>=8?'回到今日單字':'開始小測驗'}</button><button class="alt" data-act="${undo?'undo':'home'}">${undo?'復原上一張':'回到今日單字'}</button></div>`;return}
  const x=cur,c=L().cards[x.w],lab=['忘了','模糊','記得','很熟'],ex=x.ex.replace(/\*/g,'');warm(x.id,x.id+'-s');if(Q[0])warm(Q[0].id);
  app.innerHTML=`<div class="row"><button data-act="home">結束</button><span>還剩 ${Q.length+1} 張</span><button data-act="undo" ${undo?'':'disabled'}>復原</button></div>
  <section class="box face" style="margin-top:6px">${!c?'<span class="soft">新單字</span>':''}<div class="word" lang="en">${x.w}</div>${sayB(x.w,'聽發音',x.id)}
  ${flip?`<div class="zh">${x.zh}</div><div class="soft">${POS[x.pos]}</div><div><p class="ex" lang="en">${x.ex.replace(/\*(.+?)\*/g,'<b>$1</b>')}</p><p>${x.exzh}</p></div>${sayB(ex,'聽例句',x.id+'-s')}`:'<p class="soft">先在心裡說出中文</p>'}</section>
  ${!flip?`<button class="go" style="margin-top:14px" data-act="flip">我想好了，翻面</button>${!c&&mode==='study'?'<button class="skip" data-act="skip">這個字早就會了，跳過</button>':''}`:mode==='practice'?'<button class="go" style="margin-top:14px" data-act="nextp">下一張</button>':`<div class="rate">${lab.map((t,r)=>{const n=next(c,r).i,k=Math.min(Q.length,r?6:3);return`<button data-rate="${r}">${t}<small>${n?n+' 天後':k?`隔 ${k} 張`:'馬上再看'}</small></button>`}).join('')}</div><p style="margin-top:10px;font-size:15px;text-align:center">按鈕下面是這個字下次出現的時間</p>`}`},
 
-quiz(){if(Z.n>=Z.qs.length){const ok=Z.score>=passN(Z.qs.length);app.innerHTML=`<div class="box stack" style="margin-top:40px"><h1>答對 ${Z.score} 題</h1><p>${ok?'通過今天的測驗了。':S.got.done.c?'可以再考一次。':`答對 ${passN(Z.qs.length)} 題就能拿喵喵獎章，可以再考一次。`}</p>${Z.bad.length?`<div><b>答錯的字</b>${Z.bad.map(x=>`<div class="wl">${sayB(x.w,'',x.id)}<span lang="en">${x.w}</span><span>${x.zh}</span></div>`).join('')}</div>`:''}<button class="go" data-act="${ok?'home':'quiz'}">${ok?'回到今日單字':'再考一次'}</button>${ok?'':'<button class="alt" data-act="home">回到今日單字</button>'}</div>`;return}
+quiz(){if(Z.n>=Z.qs.length){const ok=Z.score>=passN(Z.qs.length);app.innerHTML=`<div class="box stack shelf end">${cat(ok?'party':'cheer')}<h1>答對 ${Z.score} 題</h1><p>${ok?'通過今天的測驗了。':S.got.done.c?'可以再考一次。':`答對 ${passN(Z.qs.length)} 題就能拿喵喵獎章，可以再考一次。`}</p>${Z.bad.length?`<div><b>答錯的字</b>${Z.bad.map(x=>`<div class="wl">${sayB(x.w,'',x.id)}<span lang="en">${x.w}</span><span>${x.zh}</span></div>`).join('')}</div>`:''}<button class="go" data-act="${ok?'home':'quiz'}">${ok?'回到今日單字':'再考一次'}</button>${ok?'':'<button class="alt" data-act="home">回到今日單字</button>'}</div>`;return}
  const {x,o,en}=Z.qs[Z.n];if(en)warm(x.id);app.innerHTML=`<div class="row"><button data-act="home">結束</button><div class="bar"><i style="width:${Z.n/Z.qs.length*100}%"></i></div><span>${Z.n+1}/${Z.qs.length}</span></div>
  <section class="box face" style="min-height:200px"><div class="${en?'word':'zh'}">${en?x.w:x.zh}</div>${en?sayB(x.w,'聽發音',x.id):`<span class="soft">${POS[x.pos]}</span>`}</section>
  <div class="opt">${o.map((y,i)=>`<button data-pick="${i}" ${Z.pick!=null?'disabled style="opacity:1"':''} class="${Z.pick!=null?(y===x?'ok':i===Z.pick?'no':''):''}">${en?y.zh:y.w}${Z.pick!=null?(y===x?'　正確答案':i===Z.pick?'　你選的':''):''}</button>`).join('')}</div>
