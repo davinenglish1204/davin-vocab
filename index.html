@@ -54,7 +54,11 @@ nav button{flex:1;max-width:150px;font-size:15px;padding:8px 4px}nav [aria-curre
 .pace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pace button{border:2px solid var(--line);padding:10px 2px;line-height:1.35;display:grid}.pace b{font-size:19px}.pace span{font-size:15px}.pace small{font-weight:400;font-size:13px}.pace.two{grid-template-columns:1fr 1fr;margin-bottom:0}.pace [aria-pressed=true]{background:var(--go);color:var(--goi);border-color:var(--go)}
 .skip{display:block;margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
 .wl{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.wl .say{padding:0;justify-content:center}
-.ticket{text-align:center;border:3px dashed var(--hot)}.ticket svg{width:130px}.ticket strong{font-size:28px;font-weight:900;display:block}.ticket .goal{font-size:23px;line-height:1.5;margin-top:4px}.go.danger{background:#c62828;color:#fff}.go.danger[data-sure]{background:#8e1515}.shelf h2{word-break:keep-all;font-size:clamp(17px,5.1vw,21px);padding-right:34px}.shelf .meds{margin-top:10px}
+.ticket{text-align:center;border:3px dashed var(--hot)}.ticket svg{width:130px}.ticket strong{font-size:28px;font-weight:900;display:block}.ticket .goal{font-size:23px;line-height:1.5;margin-top:4px}.go.gold{position:relative;background:linear-gradient(100deg,#ffcb3d 35%,#fff3c4 50%,#ffcb3d 65%) 100% 0/300% 100%;color:#14264d;box-shadow:0 0 0 2px #fff,0 0 14px 3px #ffc21f;animation:shine 2.6s ease-in-out infinite}
+.go.gold::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #fff6d6,0 0 22px 7px #ffb800;opacity:0;pointer-events:none;animation:glow 2.6s ease-in-out infinite}
+@keyframes shine{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}@keyframes glow{0%,100%{opacity:0}50%{opacity:1}}
+.shelf .gold{margin-top:20px}
+.go.danger{background:#c62828;color:#fff}.go.danger[data-sure]{background:#8e1515}.shelf h2{word-break:keep-all;font-size:clamp(17px,5.1vw,21px);padding-right:34px}.shelf .meds{margin-top:10px}
 #toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--go);color:var(--goi);padding:14px 20px;border-radius:14px;font-weight:700;z-index:5;box-shadow:0 6px 20px #0005}
 </style>
 <header class="brand"><div class="sign"><img src="logo.png" alt="Davin English"></div></header>
@@ -6408,7 +6412,7 @@ home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.d
  <h2>${a>=PER_TICKET?'集滿了，可以換貓咪券':`再 ${PER_TICKET-n} 枚喵喵獎章<wbr>換一張貓咪圖`}</h2>
  <div class="meds" role="img" aria-label="目前 ${a} 枚喵喵獎章">${Array.from({length:PER_TICKET},(_,i)=>medal(i<n)).join('')}</div>
  ${a>PER_TICKET?`<p class="soft">目前共有 ${a} 枚喵喵獎章</p>`:''}
- ${a>=PER_TICKET?'<button class="go" data-act="redeem">兌換貓咪券</button>':''}
+ ${a>=PER_TICKET?'<button class="go gold" data-act="redeem">兌換貓咪券</button>':''}
  </section>
  <section class="box"><h2 style="margin-bottom:10px">每日任務</h2>${T.map(t=>`<div class="task">${medal(S.got.done[t.k])}<b>${t.t}</b><span class="soft">${t.ok?'完成':S.got.done[t.k]?'今天已領':t.p}</span></div>`).join('')}
  <div class="stack" style="margin-top:10px">
@@ -6436,7 +6440,7 @@ words(){const t=today();app.innerHTML=`<h1>單字表</h1><p>選一個來背。�
  <h2 style="margin-top:28px">「${list0().name}」的單字</h2><div style="margin-top:10px"><input id="find" type="search" placeholder="搜尋英文或中文" aria-label="搜尋單字" value="${esc(q)}"></div><section class="box" id="list"></section>`;list()},
 
 cats(){const a=avail();app.innerHTML=`<h1>貓咪券</h1><p>截圖用 LINE 傳給 Davin 老師，就會收到貓咪圖。</p>
- ${a>=PER_TICKET?'<button class="go" style="margin-top:16px" data-act="redeem">兌換一張新的貓咪券</button>':''}
+ ${a>=PER_TICKET?'<button class="go gold" style="margin-top:16px" data-act="redeem">兌換一張新的貓咪券</button>':''}
  ${S.tickets.length?[...S.tickets].map((t,i)=>`<section class="box ticket">${LOGO}${PIC(i)}<strong>貓咪券 第 ${i+1} 張</strong><p>${esc(t.name||'（還沒填名字）')}</p><p class="soft">${dstr(t.d)} 兌換，當時已學 ${t.n} 字</p></section>`).reverse().join(''):`<section class="box ticket"><div class="duo">${PIC(0)}${PIC(1)}</div><strong class="goal">${a>=PER_TICKET?"喵喵獎章集滿了，<br>快去換第一張貓咪照片":`再集 ${PER_TICKET-a} 枚喵喵獎章，<br>就能換第一張貓咪照片`}</strong></section>`}`},
 
 set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（會印在貓咪券上）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
