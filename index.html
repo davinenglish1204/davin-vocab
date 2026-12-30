@@ -50,7 +50,7 @@ nav button{flex:1;max-width:150px;font-size:15px;padding:8px 4px}nav [aria-curre
 .opt{display:grid;gap:10px;margin-top:14px}.opt button{background:var(--card);color:var(--cink);text-align:left;border:3px solid transparent}
 .opt .ok{border-color:#1c8a4d}.opt .no{border-color:#c8322b}
 .chip{display:flex;gap:10px;align-items:center;margin-top:10px;background:var(--card);color:var(--cink);font-size:15px;min-height:44px;padding:6px 14px}.chip u{color:var(--hot);flex:none}
-.wb.on{outline:4px solid var(--go)}.tag{background:var(--go);color:var(--goi);font-size:14px;font-weight:700;border-radius:9px;padding:3px 10px;flex:none}.wb .go{min-height:50px;font-size:17px}.two{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:12px}.two button{padding:8px}
+.wb.on{outline:4px solid var(--go)}.tag{background:var(--go);color:var(--goi);font-size:14px;font-weight:700;border-radius:9px;padding:3px 10px;flex:none}.wb .go{min-height:50px;font-size:17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two button{padding:8px 4px}
 .pace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pace button{border:2px solid var(--line);padding:10px 2px;line-height:1.35;display:grid}.pace b{font-size:19px}.pace span{font-size:15px}.pace small{font-weight:400;font-size:13px}.pace.two{grid-template-columns:1fr 1fr;margin-bottom:0}.pace [aria-pressed=true]{background:var(--go);color:var(--goi);border-color:var(--go)}
 .skip{display:block;margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
 .wl{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.wl .say{padding:0;justify-content:center}
@@ -6436,7 +6436,7 @@ quiz(){if(Z.n>=Z.qs.length){const ok=Z.score>=passN(Z.qs.length);app.innerHTML=`
 words(){const t=today();app.innerHTML=`<h1>單字表</h1><p>選一個來背。每個表的進度分開記，換過去再換回來都還在。</p>
  ${LISTS.map(l=>{const on=l.id===S.cur,n=learned(l),d=Object.values(S.lists[l.id].cards).filter(c=>c.d<=t).length;return`<section class="box wb${on?' on':''}" data-list="${l.id}"><div class="row"><h2>${l.name}</h2>${on?'<span class="tag">使用中</span>':''}</div><p class="soft">${l.sub}</p>
  <div class="row" style="margin:10px 0 4px"><div class="bar"><i style="width:${n/l.words.length*100}%"></i></div><span>${n}/${l.words.length} 字</span></div><p class="soft">${!n?'還沒開始':d?`有 ${d} 個字該複習`:'今天沒有要複習的字'}</p>
- <div class="two">${on?'<button class="go" data-act="home">去背單字</button>':`<button class="go" data-act="pick" data-id="${l.id}">${n?'接著背這個':'開始背這個'}</button>`}<button class="alt" data-act="clear" data-id="${l.id}" ${n?'':'disabled'}>重新開始</button></div></section>`}).join('')}
+ <div class="two">${on?'<button class="go" data-act="home">去背單字</button>':`<button class="go" data-act="pick" data-id="${l.id}">${n?'接著背這個':'開始背這個'}</button>`}<button class="alt" data-act="clear" data-id="${l.id}" ${n?'':'disabled'}>清除進度</button></div></section>`}).join('')}
  <h2 style="margin-top:28px">「${list0().name}」的單字</h2><div style="margin-top:10px"><input id="find" type="search" placeholder="搜尋英文或中文" aria-label="搜尋單字" value="${esc(q)}"></div><section class="box" id="list"></section>`;list()},
 
 cats(){const a=avail();app.innerHTML=`<h1>貓咪券</h1><p>截圖用 LINE 傳給 Davin 老師，就會收到貓咪圖。</p>
@@ -6448,7 +6448,7 @@ set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"
  <p class="soft">${today()<S.plan.from?`今天已經開始背了，今天還是 ${S.plan.was} 個，明天起改成 ${S.plan.g} 個。`:'「約幾張」是每天要看的卡片，包含複習舊的字。'}</p></section>
  <section class="box"><h2>翻面後自動唸例句</h2><p class="soft">在圖書館或車上不方便出聲時可以關掉，要聽再按「聽例句」。</p><div class="pace two" role="group" aria-label="翻面後自動唸例句">${[[1,'自動唸'],[0,'不要唸']].map(([v,t])=>`<button data-act="say" data-on="${v}" aria-pressed="${S.say===!!v}"><b>${t}</b></button>`).join('')}</div></section>
  <section class="box stack"><h2>換手機或換電腦</h2><p class="soft">進度只存在這台裝置的這個瀏覽器。換裝置前先複製進度碼，到新裝置貼上。</p><button class="go" data-act="copy">複製進度碼</button><textarea id="code" rows="3" aria-label="進度碼" placeholder="在這裡貼上進度碼"></textarea><button class="alt" data-act="load">用進度碼還原</button></section>
- <section class="box stack"><h2>重新開始</h2><p class="soft">會清掉這台裝置上所有單字表的進度、喵喵獎章和貓咪券。只想重背一個表的話，到「單字表」按「重新開始」。</p><button class="go danger" data-act="reset">清除全部進度</button></section>`}
+ <section class="box stack"><h2>重新開始</h2><p class="soft">會清掉這台裝置上所有單字表的進度、喵喵獎章和貓咪券。只想重背一個表的話，到「單字表」按「清除進度」。</p><button class="go danger" data-act="reset">清除全部進度</button></section>`}
 };
 function list(){const k=q.trim().toLowerCase(),all=W.filter(x=>!k||x.w.toLowerCase().includes(k)||x.zh.includes(k)),r=all.slice(0,lim);
  $('#list').innerHTML=r.map(x=>{const c=L().cards[x.w];return`<div class="wl">${sayB(x.w,'',x.id)}<div><b lang="en">${x.w}</b> <span class="soft">${x.pos}.</span><br>${x.zh}</div><span class="soft">${!c?'未學':!c.i?'學習中':c.d<=today()?'該複習':c.d-today()+' 天後'}</span></div>`}).join('')+(all.length>lim?`<button class="alt" style="margin-top:12px" data-act="more">再看 100 個（共 ${all.length} 個）</button>`:'')||'<p>找不到這個字。</p>'}
@@ -6476,8 +6476,8 @@ const A={home:()=>go('home'),study:startStudy,quiz:startQuiz,
  say(b){S.say=b.dataset.on==='1';save();toast(S.say?'翻面後會自動唸例句':'翻面後不會自動唸，要聽再按按鈕');draw()},
  pace(b){const n=+b.dataset.n;setPace(n);Q=[];cur=null;undo=null;toast(today()<S.plan.from?`明天起每天 ${n} 個新單字`:`每天 ${n} 個新單字`);draw()},
  more(){lim+=100;list()},
- clear(b){const l=LISTS.find(l=>l.id===b.dataset.id);if(!confirm2(b,'clear','再按一次，清除這個表'))return;
-  S.lists[l.id]={cards:{},day:null};if(l.id===S.cur)use(l.id);save();toast(`「${l.name}」重新開始了，喵喵獎章都還在`);draw()},
+ clear(b){const l=LISTS.find(l=>l.id===b.dataset.id);if(!confirm2(b,'clear','再按一次清除'))return;
+  S.lists[l.id]={cards:{},day:null};if(l.id===S.cur)use(l.id);save();toast(`「${l.name}」的進度清除了，喵喵獎章都還在`);draw()},
  reset(b){if(confirm2(b,'reset','再按一次，全部清除')){S=blank();use(S.cur);toast('已重新開始');go('home')}}};
 function confirm2(b,k,t){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t;return false}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
