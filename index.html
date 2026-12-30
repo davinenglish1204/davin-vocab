@@ -6322,12 +6322,22 @@ const DEX=[
  {id:'hello',k:'a',n:'初次見面',b:'賓士貓',s:'你好呀，以後一起背單字吧。',h:'學完第一張卡',ok:()=>total()>0},
  {id:'warm',k:'a',n:'暖身完畢',b:'橘貓',s:'動一動，腦袋也醒了。',h:'把一天的卡片全部清完',ok:()=>!!S.got?.done.b},
  {id:'piano',k:'a',n:'完美演奏',b:'暹羅貓',s:'全部答對，一個音都沒彈錯。',h:'小測驗全部答對',ok:()=>L().day?.quiz>=10},
+ {id:'grit',k:'a',n:'不屈不撓',b:'玳瑁貓',s:'沒過？那就再來一次。',h:'小測驗沒通過，再挑戰到通過',ok:()=>again},
  {id:'shop',k:'a',n:'三日不打烊',b:'三花貓',s:'今天也有開門，歡迎光臨。',h:'連續學習 3 天',ok:()=>S.streak>=3},
  {id:'gym',k:'a',n:'一週鐵貓',b:'英國短毛貓',s:'話不多，但每天都會來。',h:'連續學習 7 天',ok:()=>S.streak>=7},
  {id:'home',k:'a',n:'歡迎回家',b:'虎斑貓',s:'你回來啦，魚幫你留著了。',h:'休息幾天也沒關係，牠會等你回來',ok:()=>back},
+ {id:'early',k:'a',n:'早起的貓有魚吃',b:'緬因貓',s:'早起背單字，魚都比較大條。',h:'早上 8 點前清完當天的卡片',ok:()=>{const t=new Date().getHours();return!!S.got?.done.b&&t>=4&&t<8}},
+ {id:'w100',k:'a',n:'百字達成',b:'橘白貓',s:'一百個單字，熱騰騰上桌。',h:'學完 100 個單字',ok:()=>total()>=100},
+ {id:'w500',k:'a',n:'小小學者',b:'俄羅斯藍貓',s:'書裡的字，越來越多都認識了。',h:'學完 500 個單字',ok:()=>total()>=500},
+ {id:'w1000',k:'a',n:'飛向宇宙',b:'無毛貓',s:'一千個單字，夠我飛到月球了。',h:'學完 1,000 個單字',ok:()=>total()>=1000},
+ {id:'lib',k:'a',n:'圖書館長',b:'黑貓',s:'這一整疊，你全部讀完了。',h:'把一份單字表全部學完',ok:()=>LISTS.some(l=>l.words.every(x=>S.lists[l.id].cards[x.w]))},
  {id:'tea',k:'c',n:'珍珠奶茶',b:'奶茶貓',s:'珍珠要慢慢嚼，單字也是。',h:'換到第 1 張貓咪券',ok:()=>S.tickets.length>=1},
- {id:'spa',k:'c',n:'泡溫泉',b:'波斯貓',s:'泡一下，休息也是進步的一部分。',h:'換到第 2 張貓咪券',ok:()=>S.tickets.length>=2}];
-const blank=()=>({v:2,uid:newId(),log:{},sent:0,dex:{},name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0,say:true});
+ {id:'spa',k:'c',n:'泡溫泉',b:'波斯貓',s:'泡一下，休息也是進步的一部分。',h:'換到第 2 張貓咪券',ok:()=>S.tickets.length>=2},
+ {id:'bike',k:'c',n:'騎腳踏車',b:'孟加拉貓',s:'慢慢騎，也會到很遠的地方。',h:'換到第 3 張貓咪券',ok:()=>S.tickets.length>=3},
+ {id:'rain',k:'c',n:'雨天撐傘',b:'異瞳白貓',s:'下雨天，最適合在家背單字。',h:'換到第 4 張貓咪券',ok:()=>S.tickets.length>=4},
+ {id:'post',k:'c',n:'快遞員',b:'灰白虎斑貓',s:'你的單字到了，請簽收。',h:'換到第 5 張貓咪券',ok:()=>S.tickets.length>=5},
+ {id:'nap',k:'c',n:'睡吊床',b:'布偶貓',s:'今天背完了，一起睡一下。',h:'換到第 6 張貓咪券',ok:()=>S.tickets.length>=6}];
+const blank=()=>({v:2,uid:newId(),log:{},sent:0,dex:{},flop:0,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0,say:true});
 let store=true,S=blank();
 const valid=o=>o&&(o.v===1?o.cards&&typeof o.cards==='object':o.v===2&&o.lists&&typeof o.lists==='object')&&Array.isArray(o.tickets)&&Number.isFinite(o.medals);
 // 讀進度：只收認得的欄位。v1 是只有一個單字表的舊版，整份放進單字表 A
@@ -6337,7 +6347,7 @@ function tidy(o){const s=blank(),src=o.v===1?{a:{cards:o.cards,day:o.day}}:o.lis
     const D=f.day;if(D&&Number.isFinite(D.d))t.day={d:D.d,neu:+D.neu||0,rev:+D.rev||0,prac:+D.prac||0,quiz:+D.quiz||0}}
   const G=o.v===1?o.day:o.got;if(G&&Number.isFinite(G.d))s.got={d:G.d,done:{...G.done}};
   s.name=String(o.name||'').slice(0,20);s.medals=o.medals;s.streak=+o.streak||0;s.last=+o.last||0;if(s.lists[o.cur])s.cur=o.cur;
-  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;if(o.say===false)s.say=false;if(/^[a-z0-9]{12}$/.test(o.uid))s.uid=o.uid;s.sent=+o.sent||0;for(const x of DEX)if(+o.dex?.[x.id])s.dex[x.id]=+o.dex[x.id];
+  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;if(o.say===false)s.say=false;if(/^[a-z0-9]{12}$/.test(o.uid))s.uid=o.uid;s.sent=+o.sent||0;s.flop=o.flop?1:0;for(const x of DEX)if(+o.dex?.[x.id])s.dex[x.id]=+o.dex[x.id];
   for(const k in o.log||{}){const g=o.log[k];if(+k>today()-31&&g&&g.d===iso(+k))s.log[k]={d:g.d,a:+!!g.a,b:+!!g.b,c:+!!g.c,streak:+g.streak||0,total:+g.total||0,list:String(g.list||'').slice(0,30)}}
   s.tickets=o.tickets.map(t=>({d:+t.d||0,n:+t.n||0,name:String(t.name||''),...(+t.c>0?{c:+t.c}:{})}));return s}
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=tidy(o);localStorage.setItem(KEY+'-t','1')}catch{store=false}
@@ -6394,7 +6404,8 @@ async function send(){clearTimeout(sendT);sendT=0;if(!SHEET||sending||!S.name.tr
   sending=false}
 // 離開網頁前把還沒傳的補傳；不等回覆，下次打開會再確認一次
 const bye=()=>{if(SHEET&&S.name.trim()&&Object.keys(S.log).length)try{navigator.sendBeacon(SHEET,pack1())}catch{}};
-let back=false,popQ=[];
+// flop：小測驗沒通過過；下次通過就解鎖「不屈不撓」
+let back=false,again=false,popQ=[];
 const KIND={a:'成就解鎖！',c:'收藏貓來了！'};
 function meet(){const w=DEX.filter(x=>!S.dex[x.id]&&x.ok());if(!w.length)return;for(const x of w)S.dex[x.id]=today();save();popQ.push(...w);setTimeout(pop,350)}
 function pop(){const p=$('#pop');if(p.open||!popQ.length)return;show(popQ.shift(),true)}
@@ -6484,7 +6495,7 @@ words(){const t=today();app.innerHTML=`<h1>單字表</h1><p>選一個來背。�
  <h2 style="margin-top:28px">「${list0().name}」的單字</h2><div style="margin-top:10px"><input id="find" type="search" placeholder="搜尋英文或中文" aria-label="搜尋單字" value="${esc(q)}"></div><section class="box" id="list"></section>`;list()},
 
 dex(){const got=DEX.filter(x=>S.dex[x.id]).length,sec=(k,t,s)=>`<h2 class="dh">${t}</h2><p class="dp">${s}</p><div class="dex">${DEX.filter(x=>x.k===k).map(x=>S.dex[x.id]?`<button class="cd" data-act="see" data-id="${x.id}"><img src="dex-${x.id}.webp" alt="" loading="lazy"><b>${x.n}</b><small>${x.b}</small></button>`:`<div class="cd no"><img src="dex-${x.id}.webp" alt="還沒遇見的貓" loading="lazy"><b>？？？</b><small>${x.h}</small></div>`).join('')}</div>`;
- app.innerHTML=`<h1>貓咪圖鑑</h1><p>已經遇見 ${got} 隻，共 ${DEX.length} 隻。</p><div class="bar" role="img" aria-label="${got}/${DEX.length}"><i style="width:${got/DEX.length*100}%"></i></div>${sec('a','成就貓','做到特定的事就會出現。')}${sec('c','收藏貓','每換一張貓咪券，就來一隻。')}<p class="box more">更多貓咪正在路上，敬請期待。</p>`},
+ app.innerHTML=`<h1>貓咪圖鑑</h1><p>已經遇見 ${got} 隻，共 ${DEX.length} 隻。</p><div class="bar" role="img" aria-label="${got}/${DEX.length}"><i style="width:${got/DEX.length*100}%"></i></div>${sec('a','成就貓','做到特定的事就會出現。')}${sec('c','收藏貓','每換一張貓咪券，就來一隻。')}${got===DEX.length?`<p class="box more">${DEX.length} 隻貓咪全部遇見了，你太厲害了！</p>`:''}`},
 cats(){const a=avail();app.innerHTML=`<h1>貓咪券</h1><p>截圖用 LINE 傳給 Davin 老師，就會收到貓咪圖。</p>
  ${a>=PER_TICKET?'<button class="go gold" style="margin-top:16px" data-act="redeem">兌換一張新的貓咪券</button>':''}
  ${S.tickets.length?[...S.tickets].map((t,i)=>`<section class="box ticket">${LOGO}${PIC(i)}<strong>貓咪券 第 ${i+1} 張</strong><p>${esc(t.name||'（還沒填名字）')}</p><p class="soft">${dstr(t.d)} 兌換，當時已學 ${t.n} 字</p></section>`).reverse().join(''):`<section class="box ticket"><div class="duo">${PIC(0)}${PIC(1)}</div><strong class="goal">${a>=PER_TICKET?"喵喵獎章集滿了，<br>快去換第一張貓咪照片":`再集 ${PER_TICKET-a} 枚喵喵獎章，<br>就能換第一張貓咪照片`}</strong></section>`}`},
@@ -6512,7 +6523,7 @@ const A={shut(){$('#pop').close()},todex(){popQ=[];$('#pop').close();go('dex')},
  skip(){roll();undo={s:JSON.stringify(S),Q:[...Q],cur,flip};L().cards[cur.w]={i:60,e:2.5,l:0,d:today()+60};
   const x=unseen().find(y=>!Q.includes(y));if(x)Q.push(x);cur=Q.shift()||null;flip=false;award();toast('跳過了，60 天後再確認一次');go('study')},
  undo(){if(!undo)return;hush();{const d=S.dex;S=JSON.parse(undo.s);S.dex=d}Q=undo.Q;cur=undo.cur;flip=undo.flip;undo=null;save();draw()},
- nextq(){Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){roll();L().day.quiz=Math.max(L().day.quiz,Z.score*10/Z.qs.length);award()}go('quiz')},
+ nextq(){Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){roll();const q=Z.score*10/Z.qs.length;if(q<8)S.flop=1;else if(S.flop){S.flop=0;again=true}L().day.quiz=Math.max(L().day.quiz,q);award()}go('quiz')},
  redeem(){if(avail()<PER_TICKET)return;if(!S.name.trim()){toast('先填名字，老師才知道是誰的券');go('set');$('#name').focus();return}S.tickets.push({d:today(),n:total(),name:S.name.trim(),c:PER_TICKET});save();go('cats');meet()},
  async copy(){const c=enc();$('#code').value=c;try{await navigator.clipboard.writeText(c);toast('已複製進度碼')}catch{$('#code').select();toast('請長按下面的進度碼複製')}},
  load(b){let o;try{o=dec($('#code').value.trim())}catch{}
