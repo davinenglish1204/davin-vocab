@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Davin 單字喵</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="單字喵"><meta name="theme-color" content="#285282"><meta name="robots" content="noindex">
-<meta name="claude:search" content="國中英文單字練習網頁，像 Anki 的間隔複習單字卡。學生翻卡、聽美式發音、按四個記得程度，可切換三個單字表，進度分開記錄，每天完成三個任務拿獎章，集滿七枚換貓咪券。上方有 Davin English 標誌，橘色與深藍色畫面，首頁趴著一隻藍貓，貓咪券上有黑貓和賓士貓的插畫。English vocabulary flashcards, spaced repetition, medals.">
+<meta name="claude:search" content="國中英文單字練習網頁，像 Anki 的間隔複習單字卡。學生翻卡、聽美式發音、按四個記得程度，可切換三個單字表，進度分開記錄，可選每天新單字量，每天完成三個任務拿獎章，集滿七枚換貓咪券。上方有 Davin English 標誌，橘色與深藍色畫面，首頁趴著一隻藍貓，貓咪券上有黑貓和賓士貓的插畫。English vocabulary flashcards, spaced repetition, medals.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f48f4b,#13233f);--ink:light-dark(#10264a,#f4f1ea);--card:light-dark(#fffdf9,#1f3159);--cink:light-dark(#14264d,#f4f1ea);--soft:light-dark(#4d5b7c,#b9c3dc);--line:light-dark(#dfd9ce,#3a4d79);--go:light-dark(#285282,#f48f4b);--goi:light-dark(#fff,#14264d);--hot:light-dark(#b34700,#ffb06b);--cat:light-dark(#285282,#f48f4b);--cat2:light-dark(#fff,#14264d)}
@@ -51,6 +51,7 @@ nav button{flex:1;max-width:150px;font-size:15px;padding:8px 4px}nav [aria-curre
 .opt .ok{border-color:#1c8a4d}.opt .no{border-color:#c8322b}
 .chip{display:flex;gap:10px;align-items:center;margin-top:10px;background:var(--card);color:var(--cink);font-size:15px;min-height:44px;padding:6px 14px}.chip u{color:var(--hot);flex:none}
 .wb.on{outline:4px solid var(--go)}.tag{background:var(--go);color:var(--goi);font-size:14px;font-weight:700;border-radius:9px;padding:3px 10px;flex:none}.wb .go{min-height:50px;font-size:17px}.two{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:12px}.two button{padding:8px}
+.pace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pace button{border:2px solid var(--line);padding:10px 2px;line-height:1.35;display:grid}.pace b{font-size:19px}.pace span{font-size:15px}.pace small{font-weight:400;font-size:13px}.pace [aria-pressed=true]{background:var(--go);color:var(--goi);border-color:var(--go)}
 .skip{display:block;margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
 .wl{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.wl .say{padding:0;justify-content:center}
 .ticket{text-align:center;border:3px dashed var(--hot)}.ticket svg{width:130px}.ticket strong{font-size:28px;font-weight:900;display:block}
@@ -1318,7 +1319,11 @@ promptly|adv|立即地；準時地|She replied to my e-mail *promptly*.|她立�
 budget|n|預算|We don't have the *budget* for new computers.|我們沒有買新電腦的預算。`}];
 for(const l of LISTS)l.words=l.raw.trim().split('\n').map(s=>{const [w,pos,zh,ex,exzh]=s.split('|');return{id:l.id+':'+w,w,pos,zh,ex,exzh}});
 // 老師可以調整的數字
-const NEW_PER_DAY=10, QUIZ_N=10, QUIZ_PASS=8, PER_TICKET=7;
+const PER_TICKET=7;
+// 每天新單字的選項：[字數, 名稱, 大約一天要看幾張（含複習）]
+const PACE=[[5,'輕鬆',15],[10,'標準',30],[15,'加強',45],[20,'衝刺',60]],okN=n=>PACE.some(x=>x[0]===n);
+// 測驗最多 10 題；剛開始學得少時，學幾個考幾個（至少 5 題），答對 8 成過關
+const quizN=()=>Math.min(10,Math.max(5,seen().length)),passN=n=>Math.ceil(n*.8);
 const POS={v:'v. 動詞',n:'n. 名詞',adj:'adj. 形容詞',adv:'adv. 副詞',prep:'prep. 介系詞',conj:'conj. 連接詞',pron:'pron. 代名詞',det:'限定詞',num:'數詞',aux:'助動詞',int:'感嘆詞'};
 const KEY='davin-vocab-v1',$=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1327,7 +1332,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const today=()=>{const d=new Date(Date.now()-4*36e5);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
 const dstr=n=>{const d=new Date(n*864e5);return`${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}`};
 // lists[id]={cards,day}：每個單字表各記各的；獎章、貓咪券、連續天數、got（今天領過的獎章）是共用的
-const blank=()=>({v:2,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null});
+const blank=()=>({v:2,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0});
 let store=true,S=blank();
 const valid=o=>o&&(o.v===1?o.cards&&typeof o.cards==='object':o.v===2&&o.lists&&typeof o.lists==='object')&&Array.isArray(o.tickets)&&Number.isFinite(o.medals);
 // 讀進度：只收認得的欄位。v1 是只有一個單字表的舊版，整份放進單字表 A
@@ -1337,6 +1342,7 @@ function tidy(o){const s=blank(),src=o.v===1?{a:{cards:o.cards,day:o.day}}:o.lis
     const D=f.day;if(D&&Number.isFinite(D.d))t.day={d:D.d,neu:+D.neu||0,rev:+D.rev||0,prac:+D.prac||0,quiz:+D.quiz||0}}
   const G=o.v===1?o.day:o.got;if(G&&Number.isFinite(G.d))s.got={d:G.d,done:{...G.done}};
   s.name=String(o.name||'').slice(0,20);s.medals=o.medals;s.streak=+o.streak||0;s.last=+o.last||0;if(s.lists[o.cur])s.cur=o.cur;
+  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;
   s.tickets=o.tickets.map(t=>({d:+t.d||0,n:+t.n||0,name:String(t.name||'')}));return s}
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=tidy(o);localStorage.setItem(KEY+'-t','1')}catch{store=false}
 // 進度碼：D3.長度.基準日.其他資料.各表（每字 6 碼：間隔2 日期2 倍率1 忘記次數1；沒學過是 -）
@@ -1357,7 +1363,13 @@ const roll=()=>{const t=today();if(L().day?.d!==t)L().day={d:t,neu:0,rev:0,prac:
 const learned=l=>Object.keys(S.lists[l.id].cards).length,total=()=>LISTS.reduce((n,l)=>n+learned(l),0);
 const seen=()=>W.filter(x=>L().cards[x.w]),unseen=()=>W.filter(x=>!L().cards[x.w]);
 const due=()=>seen().filter(x=>L().cards[x.w].d<=today());
-const newLeft=()=>Math.min(Math.max(0,NEW_PER_DAY-L().day.neu),unseen().length);
+// 每天的新單字量：今天已經開始背了，改了就明天才生效
+const perDay=()=>today()>=S.plan.from?S.plan.g:S.plan.was;
+const started=()=>LISTS.some(l=>{const D=S.lists[l.id].day;return D&&D.d===today()&&D.neu+D.rev+D.prac+D.quiz>0});
+function setPace(g){const now=perDay();S.plan=started()&&g!==now?{g,from:today()+1,was:now}:{g,from:0,was:g};save()}
+// 老師給的連結：網址加 ?n=5（或 #n5），打開就設定好；同一個連結只套用一次，之後學生自己改的不會被蓋掉
+function fromLink(){const n=+(new URLSearchParams(location.search).get('n')||(/^#n(\d+)$/.exec(location.hash)||[])[1]||0);if(!okN(n)||S.link===n)return;S.link=n;setPace(n);toast(`老師幫你設定好了：每天 ${n} 個新單字`)}
+const newLeft=()=>Math.min(Math.max(0,perDay()-L().day.neu),unseen().length);
 
 /* 間隔複習：i=間隔天數（0=今天還要再看），e=倍率，d=下次日期，l=忘記次數 */
 function next(c,r){
@@ -1369,10 +1381,10 @@ function next(c,r){
   o.d=today()+o.i;return o}
 
 function tasks(){roll();const D=L().day,left=unseen().length,fin=!left&&!D.neu,todo=due().length+newLeft();
-  const goal=Math.min(NEW_PER_DAY,left+D.neu);
+  const goal=Math.min(perDay(),left+D.neu);
   return[fin?{k:'a',t:'多練 10 張最不熟的字',p:`${Math.min(10,D.prac)}/10`,ok:D.prac>=10}:{k:'a',t:`學 ${goal} 個新單字`,p:`${Math.min(goal,D.neu)}/${goal}`,ok:D.neu>=goal},
     {k:'b',t:'把今天的卡片全部清完',p:todo?`剩 ${todo} 張`:'清空',ok:!todo&&D.neu+D.rev+D.prac>0},
-    {k:'c',t:`小測驗 ${QUIZ_N} 題答對 ${QUIZ_PASS} 題`,p:D.quiz?`最高 ${D.quiz} 題`:'還沒考',ok:D.quiz>=QUIZ_PASS}]}
+    {k:'c',t:`小測驗 ${quizN()} 題答對 ${passN(quizN())} 題`,p:D.quiz?`最高 ${Math.round(D.quiz*10)} 分`:'還沒考',ok:D.quiz>=8}]}
 function award(){let n=0;for(const t of tasks())if(t.ok&&!S.got.done[t.k]){S.got.done[t.k]=1;S.medals++;n++}
   if(n){const d=L().day.d;if(S.last!==d){S.streak=S.last===d-1?S.streak+1:1;S.last=d}
     toast(`拿到 ${n} 枚獎章！`+(avail()>=PER_TICKET?'可以換貓咪券了':''))}save()}
@@ -1427,17 +1439,17 @@ home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.d
  <section class="box"><h2 style="margin-bottom:10px">每日任務</h2>${T.map(t=>`<div class="task">${medal(S.got.done[t.k])}<b>${t.t}</b><span class="soft">${t.ok?'完成':S.got.done[t.k]?'今天已領':t.p}</span></div>`).join('')}
  <div class="stack" style="margin-top:10px">
  ${todo?`<button class="go" data-act="study">開始背單字（${todo} 張）</button>`:''}
- <button class="${todo?'alt':'go'}" data-act="quiz" ${seen().length<QUIZ_N?'disabled':''}>${seen().length<QUIZ_N?`學滿 ${QUIZ_N} 個字就能測驗`:'小測驗'}</button>
+ <button class="${todo?'alt':'go'}" data-act="quiz" ${seen().length<5?'disabled':''}>${seen().length<5?`學滿 5 個字就能測驗`:'小測驗'}</button>
  ${!todo&&seen().length?'<button class="alt" data-act="practice">多練 10 張最不熟的字</button>':''}</div></section>`},
 
-study(){if(!cur){app.innerHTML=`<div class="box stack" style="margin-top:60px"><h1>${mode==='practice'?'練習完成':'今天的卡片清空了'}</h1><p>${L().day.quiz>=QUIZ_PASS?'今天的測驗也通過了，明天見。':S.got.done.c?'接著考小測驗，看看記住多少。':'接著考小測驗，再拿一枚獎章。'}</p><button class="go" data-act="${L().day.quiz>=QUIZ_PASS?'home':'quiz'}">${L().day.quiz>=QUIZ_PASS?'回到今日單字':'開始小測驗'}</button><button class="alt" data-act="${undo?'undo':'home'}">${undo?'復原上一張':'回到今日單字'}</button></div>`;return}
+study(){if(!cur){app.innerHTML=`<div class="box stack" style="margin-top:60px"><h1>${mode==='practice'?'練習完成':'今天的卡片清空了'}</h1><p>${L().day.quiz>=8?'今天的測驗也通過了，明天見。':S.got.done.c?'接著考小測驗，看看記住多少。':'接著考小測驗，再拿一枚獎章。'}</p><button class="go" data-act="${L().day.quiz>=8?'home':'quiz'}">${L().day.quiz>=8?'回到今日單字':'開始小測驗'}</button><button class="alt" data-act="${undo?'undo':'home'}">${undo?'復原上一張':'回到今日單字'}</button></div>`;return}
  const x=cur,c=L().cards[x.w],lab=['忘了','模糊','記得','很熟'],ex=x.ex.replace(/\*/g,'');warm(x.id,x.id+'-s');if(Q[0])warm(Q[0].id);
  app.innerHTML=`<div class="row"><button data-act="home">結束</button><span>還剩 ${Q.length+1} 張</span><button data-act="undo" ${undo?'':'disabled'}>復原</button></div>
  <section class="box face" style="margin-top:6px">${!c?'<span class="soft">新單字</span>':''}<div class="word" lang="en">${x.w}</div>${sayB(x.w,'聽發音',x.id)}
  ${flip?`<div class="zh">${x.zh}</div><div class="soft">${POS[x.pos]}</div><div><p class="ex" lang="en">${x.ex.replace(/\*(.+?)\*/g,'<b>$1</b>')}</p><p>${x.exzh}</p></div>${sayB(ex,'聽例句',x.id+'-s')}`:'<p class="soft">先在心裡說出中文</p>'}</section>
  ${!flip?`<button class="go" style="margin-top:14px" data-act="flip">我想好了，翻面</button>${!c&&mode==='study'?'<button class="skip" data-act="skip">這個字早就會了，跳過</button>':''}`:mode==='practice'?'<button class="go" style="margin-top:14px" data-act="nextp">下一張</button>':`<div class="rate">${lab.map((t,r)=>{const n=next(c,r).i,k=Math.min(Q.length,r?6:3);return`<button data-rate="${r}">${t}<small>${n?n+' 天後':k?`隔 ${k} 張`:'馬上再看'}</small></button>`}).join('')}</div><p style="margin-top:10px;font-size:15px;text-align:center">按鈕下面是這個字下次出現的時間</p>`}`},
 
-quiz(){if(Z.n>=Z.qs.length){const ok=Z.score>=QUIZ_PASS;app.innerHTML=`<div class="box stack" style="margin-top:40px"><h1>答對 ${Z.score} 題</h1><p>${ok?'通過今天的測驗了。':S.got.done.c?'可以再考一次。':`答對 ${QUIZ_PASS} 題就能拿獎章，可以再考一次。`}</p>${Z.bad.length?`<div><b>答錯的字</b>${Z.bad.map(x=>`<div class="wl">${sayB(x.w,'',x.id)}<span lang="en">${x.w}</span><span>${x.zh}</span></div>`).join('')}</div>`:''}<button class="go" data-act="${ok?'home':'quiz'}">${ok?'回到今日單字':'再考一次'}</button>${ok?'':'<button class="alt" data-act="home">回到今日單字</button>'}</div>`;return}
+quiz(){if(Z.n>=Z.qs.length){const ok=Z.score>=passN(Z.qs.length);app.innerHTML=`<div class="box stack" style="margin-top:40px"><h1>答對 ${Z.score} 題</h1><p>${ok?'通過今天的測驗了。':S.got.done.c?'可以再考一次。':`答對 ${passN(Z.qs.length)} 題就能拿獎章，可以再考一次。`}</p>${Z.bad.length?`<div><b>答錯的字</b>${Z.bad.map(x=>`<div class="wl">${sayB(x.w,'',x.id)}<span lang="en">${x.w}</span><span>${x.zh}</span></div>`).join('')}</div>`:''}<button class="go" data-act="${ok?'home':'quiz'}">${ok?'回到今日單字':'再考一次'}</button>${ok?'':'<button class="alt" data-act="home">回到今日單字</button>'}</div>`;return}
  const {x,o,en}=Z.qs[Z.n];if(en)warm(x.id);app.innerHTML=`<div class="row"><button data-act="home">結束</button><div class="bar"><i style="width:${Z.n/Z.qs.length*100}%"></i></div><span>${Z.n+1}/${Z.qs.length}</span></div>
  <section class="box face" style="min-height:200px"><div class="${en?'word':'zh'}">${en?x.w:x.zh}</div>${en?sayB(x.w,'聽發音',x.id):`<span class="soft">${POS[x.pos]}</span>`}</section>
  <div class="opt">${o.map((y,i)=>`<button data-pick="${i}" ${Z.pick!=null?'disabled style="opacity:1"':''} class="${Z.pick!=null?(y===x?'ok':i===Z.pick?'no':''):''}">${en?y.zh:y.w}${Z.pick!=null?(y===x?'　正確答案':i===Z.pick?'　你選的':''):''}</button>`).join('')}</div>
@@ -1454,6 +1466,8 @@ cats(){const a=avail();app.innerHTML=`<h1>貓咪券</h1><p>截圖用 LINE 傳給
  ${S.tickets.length?[...S.tickets].map((t,i)=>`<section class="box ticket">${LOGO}${PIC(i)}<strong>貓咪券 第 ${i+1} 張</strong><p>${esc(t.name||'（還沒填名字）')}</p><p class="soft">${dstr(t.d)} 兌換，當時已學 ${t.n} 字</p></section>`).reverse().join(''):`<section class="box ticket"><div class="duo">${PIC(0)}${PIC(1)}</div><strong>牠們在等你</strong><p>${a>=PER_TICKET?"獎章集滿了，快去換第一張貓咪券。":`再集 ${PER_TICKET-a} 枚獎章就能換第一張貓咪券。`}</p></section>`}`},
 
 set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（會印在貓咪券上）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
+ <section class="box"><h2>每天學幾個新單字</h2><p class="soft">選適合自己的就好，不管選哪個，拿到的獎章都一樣多。</p><div class="pace" role="group" aria-label="每天新單字量">${PACE.map(([n,t,c])=>`<button data-act="pace" data-n="${n}" aria-pressed="${S.plan.g===n}"><b>${n} 個</b><span>${t}</span><small>約 ${c} 張</small></button>`).join('')}</div>
+ <p class="soft">${today()<S.plan.from?`今天已經開始背了，今天還是 ${S.plan.was} 個，明天起改成 ${S.plan.g} 個。`:'「約幾張」是每天要看的卡片，包含複習舊的字。'}</p></section>
  <section class="box stack"><h2>換手機或換電腦</h2><p class="soft">進度只存在這台裝置的這個瀏覽器。換裝置前先複製進度碼，到新裝置貼上。</p><button class="go" data-act="copy">複製進度碼</button><textarea id="code" rows="3" aria-label="進度碼" placeholder="在這裡貼上進度碼"></textarea><button class="alt" data-act="load">用進度碼還原</button></section>
  <section class="box stack"><h2>重新開始</h2><p class="soft">會清掉這台裝置上所有單字表的進度、獎章和貓咪券。只想重背一個表的話，到「單字表」按「重新開始」。</p><button class="alt" data-act="reset">清除全部進度</button></section>`}
 };
@@ -1463,7 +1477,7 @@ function startStudy(){mode='study';undo=null;const n=unseen().slice(0,newLeft())
 function rate(r){roll();undo={s:JSON.stringify(S),Q:[...Q],cur,flip};const x=cur,c=L().cards[x.w];if(c)L().day.rev++;else L().day.neu++;
  const n=L().cards[x.w]=next(c,r);if(!n.i)Q.splice(Math.min(Q.length,r?6:3),0,x);cur=Q.shift()||null;flip=false;award();go('study')}
 const sense=x=>x.zh.replace(/（.*?）/g,'').split('；'),clash=(a,b)=>sense(a).some(s=>sense(b).includes(s))||a.w.toLowerCase()===b.w.toLowerCase();
-function startQuiz(){const pool=shuf(seen()).slice(0,QUIZ_N);Z={n:0,score:0,bad:[],pick:null,qs:pool.map((x,i)=>{const same=shuf(W.filter(y=>y!==x&&y.pos===x.pos)),rest=shuf(W.filter(y=>y.pos!==x.pos));return{x,en:i%2===0,o:shuf([x,...[...same,...rest].reduce((a,y)=>{if(a.length<3&&![x,...a].some(z=>clash(z,y)))a.push(y);return a},[])])}})};go('quiz')}
+function startQuiz(){const pool=shuf(seen()).slice(0,quizN());Z={n:0,score:0,bad:[],pick:null,qs:pool.map((x,i)=>{const same=shuf(W.filter(y=>y!==x&&y.pos===x.pos)),rest=shuf(W.filter(y=>y.pos!==x.pos));return{x,en:i%2===0,o:shuf([x,...[...same,...rest].reduce((a,y)=>{if(a.length<3&&![x,...a].some(z=>clash(z,y)))a.push(y);return a},[])])}})};go('quiz')}
 // 換單字表：收掉背到一半的那一輪，記錄都已經存好了
 function use(id){S.cur=id;W=list0().words;Q=[];cur=null;undo=null;Z=null;flip=false;q='';lim=100;save()}
 const A={home:()=>go('home'),study:startStudy,quiz:startQuiz,
@@ -1473,13 +1487,14 @@ const A={home:()=>go('home'),study:startStudy,quiz:startQuiz,
  skip(){roll();undo={s:JSON.stringify(S),Q:[...Q],cur,flip};L().cards[cur.w]={i:60,e:2.5,l:0,d:today()+60};
   const x=unseen().find(y=>!Q.includes(y));if(x)Q.push(x);cur=Q.shift()||null;flip=false;award();toast('跳過了，60 天後再確認一次');go('study')},
  undo(){if(!undo)return;S=JSON.parse(undo.s);Q=undo.Q;cur=undo.cur;flip=undo.flip;undo=null;save();draw()},
- nextq(){Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){roll();L().day.quiz=Math.max(L().day.quiz,Z.score);award()}go('quiz')},
+ nextq(){Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){roll();L().day.quiz=Math.max(L().day.quiz,Z.score*10/Z.qs.length);award()}go('quiz')},
  redeem(){if(avail()<PER_TICKET)return;if(!S.name.trim()){toast('先填名字，老師才知道是誰的券');go('set');$('#name').focus();return}S.tickets.push({d:today(),n:total(),name:S.name.trim()});save();go('cats')},
  async copy(){const c=enc();$('#code').value=c;try{await navigator.clipboard.writeText(c);toast('已複製進度碼')}catch{$('#code').select();toast('請長按下面的進度碼複製')}},
  load(b){let o;try{o=dec($('#code').value.trim())}catch{}
   if(!valid(o))return toast('進度碼不完整，請重新複製一次');if(!confirm2(b,'load','再按一次，蓋掉這台的進度'))return;
   S=tidy(o);use(S.cur);toast('進度還原了');go('home')},
  pick(b){use(b.dataset.id);toast(`換到「${list0().name}」了`);draw()},
+ pace(b){const n=+b.dataset.n;setPace(n);Q=[];cur=null;undo=null;toast(today()<S.plan.from?`明天起每天 ${n} 個新單字`:`每天 ${n} 個新單字`);draw()},
  more(){lim+=100;list()},
  clear(b){const l=LISTS.find(l=>l.id===b.dataset.id);if(!confirm2(b,'clear','再按一次，清除這個表'))return;
   S.lists[l.id]={cards:{},day:null};if(l.id===S.cur)use(l.id);save();toast(`「${l.name}」重新開始了，獎章都還在`);draw()},
@@ -1494,6 +1509,6 @@ document.addEventListener('keydown',e=>{if(view!=='study'||!cur||e.metaKey||e.ct
  if(e.key===' '||e.key==='Enter'){if(e.target.closest?.('button')&&e.key==='Enter')return;if(e.target.closest?.('[data-say],nav,[data-rate]'))return;e.preventDefault();if(!flip)A.flip();else if(mode==='practice')A.nextp()}
  else if(flip&&mode==='study'&&/^[1-4]$/.test(e.key))rate(e.key-1);else if(e.key==='r')play(cur.id,cur.w)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&L().day&&L().day.d!==today()&&view==='home')draw()});
-draw();
+fromLink();draw();
 }
 </script></body></html>
