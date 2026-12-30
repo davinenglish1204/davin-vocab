@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Davin 單字喵</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="單字喵"><meta name="theme-color" content="#285282"><meta name="robots" content="noindex">
+<meta name="claude:search" content="國中英文單字練習網頁，像 Anki 的間隔複習單字卡。學生翻卡、聽美式發音、按四個記得程度，可切換三個單字表，進度分開記錄，每天完成三個任務拿獎章，集滿七枚換貓咪券。上方有 Davin English 標誌，橘色與深藍色畫面，首頁趴著一隻藍貓，貓咪券上有黑貓和賓士貓的插畫。English vocabulary flashcards, spaced repetition, medals.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f48f4b,#13233f);--ink:light-dark(#10264a,#f4f1ea);--card:light-dark(#fffdf9,#1f3159);--cink:light-dark(#14264d,#f4f1ea);--soft:light-dark(#4d5b7c,#b9c3dc);--line:light-dark(#dfd9ce,#3a4d79);--go:light-dark(#285282,#f48f4b);--goi:light-dark(#fff,#14264d);--hot:light-dark(#b34700,#ffb06b);--cat:light-dark(#285282,#f48f4b);--cat2:light-dark(#fff,#14264d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+main{max-width:600px;margin:auto;padding:20px 16px 110px}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.15;font-weight:900}h2{font-size:21px;font-weight:900}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 16px;cursor:pointer;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+input,textarea{font:inherit;width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--cink)}
+.go{background:var(--go);color:var(--goi);width:100%;min-height:58px;font-size:19px}
+.alt{border:2px solid var(--line);width:100%}
+.box{background:var(--card);color:var(--cink);border-radius:22px;padding:20px;margin-top:16px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.soft{color:var(--soft);font-size:15px}
+.stack{display:grid;gap:12px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.brand{position:sticky;top:0;z-index:4;height:64px;background:#285282 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='64'%3E%3Cg transform='translate(24 20) rotate(-18)' fill='%23f48f4b'%3E%3Cellipse cx='0' cy='4' rx='7' ry='5.5'/%3E%3Ccircle cx='-9' cy='-3' r='3'/%3E%3Ccircle cx='-3.3' cy='-8' r='3.2'/%3E%3Ccircle cx='3.3' cy='-8' r='3.2'/%3E%3Ccircle cx='9' cy='-3' r='3'/%3E%3C/g%3E%3Cg transform='translate(76 44) rotate(20)' fill='%234673a6'%3E%3Cellipse cx='0' cy='4' rx='7' ry='5.5'/%3E%3Ccircle cx='-9' cy='-3' r='3'/%3E%3Ccircle cx='-3.3' cy='-8' r='3.2'/%3E%3Ccircle cx='3.3' cy='-8' r='3.2'/%3E%3Ccircle cx='9' cy='-3' r='3'/%3E%3C/g%3E%3C/svg%3E") center top;display:flex;justify-content:center;align-items:flex-start;box-shadow:0 2px 10px #0003}
+.sign{position:relative;margin-top:11px;background:#fff;border-radius:16px;padding:6px 18px 8px;box-shadow:0 4px 0 #f48f4b,0 7px 12px #0004}.sign img{display:block;height:52px;width:auto}
+.sign::before,.sign::after{content:"";position:absolute;top:-9px;width:26px;height:18px;background:#fff;clip-path:polygon(12% 0,100% 62%,100% 100%,0 100%)}.sign::before{left:9px}.sign::after{right:9px;transform:scaleX(-1)}
+body:not(.focus) main{padding-top:36px}
+.focus .brand{height:46px}.focus .sign{margin-top:8px;padding:3px 16px 5px;border-radius:13px}.focus .sign img{height:36px}.focus .sign::before,.focus .sign::after{top:-7px;width:20px;height:15px}.focus main{padding-top:14px}.focus .face{gap:10px;padding:16px 20px}
+.ticket .lg{display:block;height:58px;width:auto;margin:0 auto 12px;background:#fff;border-radius:12px;padding:6px 14px}
+.pic{display:block;width:100%;height:min(29vh,240px);object-fit:contain;border-radius:16px;margin-bottom:12px}.pic.k1{background:#fff}.pic.k2{background:#f9f6f0;object-fit:cover}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .pic{height:150px}
+.shelf{position:relative;margin-top:104px;padding-top:26px}
+.cat{position:absolute;right:14px;bottom:calc(100% - 30px);width:230px;height:138px;pointer-events:none}
+.meds{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 8px;overflow:hidden}
+.task{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.task b{display:block;line-height:1.35}.md{display:block;width:100%;max-width:36px;height:43px;margin:auto}
+nav{position:fixed;inset:auto 0 0;background:var(--card);color:var(--cink);display:flex;justify-content:center;padding:6px 8px max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+nav button{flex:1;max-width:150px;font-size:15px;padding:8px 4px}nav [aria-current=page]{background:var(--go);color:var(--goi)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--go)}
+.face{min-height:min(52vh,430px);display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;padding:26px 20px}
+.word{font-size:clamp(34px,10.5vw,54px);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.zh{font-size:27px;font-weight:900;line-height:1.35}.ex{font-size:20px;line-height:1.5}.ex b{color:var(--hot)}
+.say{display:inline-flex;gap:8px;align-items:center;border:2px solid var(--line)}.say svg{width:22px;height:22px;flex:none}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.rate button{background:var(--card);color:var(--cink);padding:10px 2px;line-height:1.3;min-height:70px}.rate small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.opt{display:grid;gap:10px;margin-top:14px}.opt button{background:var(--card);color:var(--cink);text-align:left;border:3px solid transparent}
+.opt .ok{border-color:#1c8a4d}.opt .no{border-color:#c8322b}
+.chip{display:flex;gap:10px;align-items:center;margin-top:10px;background:var(--card);color:var(--cink);font-size:15px;min-height:44px;padding:6px 14px}.chip u{color:var(--hot);flex:none}
+.wb.on{outline:4px solid var(--go)}.tag{background:var(--go);color:var(--goi);font-size:14px;font-weight:700;border-radius:9px;padding:3px 10px;flex:none}.wb .go{min-height:50px;font-size:17px}.two{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:12px}.two button{padding:8px}
+.skip{display:block;margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.wl{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.wl .say{padding:0;justify-content:center}
+.ticket{text-align:center;border:3px dashed var(--hot)}.ticket svg{width:130px}.ticket strong{font-size:28px;font-weight:900;display:block}
+#toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--go);color:var(--goi);padding:14px 20px;border-radius:14px;font-weight:700;z-index:5;box-shadow:0 6px 20px #0005}
+</style>
+<header class="brand"><div class="sign"><img src="logo.png" alt="Davin English"></div></header>
+<main id="app"></main>
+<nav id="nav" aria-label="主選單"></nav>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+// 單字表的順序也不要改（進度碼靠順序記），新字只能加在最後面
+// 單字表：要加新的，就在這裡多放一組。id 一旦給學生用了就不要改，進度是跟著 id 存的
+const LISTS=[
+{id:'a',name:'國中基本 1200',sub:'教育部基本字彙',raw:`believe|v|相信|I *believe* you can do it.|我相信你做得到。
+borrow|v|（向人）借入|Can I *borrow* your pen?|我可以跟你借筆嗎？
+lend|v|借出（給人）|Could you *lend* me an umbrella?|你可以借我一把傘嗎？
+dangerous|adj|危險的|It is *dangerous* to swim here.|在這裡游泳很危險。
+decide|v|決定|She *decided* to join the music club.|她決定加入音樂社。
+enough|adj|足夠的|We don't have *enough* time.|我們的時間不夠。
+experience|n|經驗；經歷|The trip was a great *experience* for me.|那趟旅行對我來說是很棒的經驗。
+famous|adj|有名的|Tainan is *famous* for its food.|臺南以美食聞名。
+favorite|adj|最喜歡的|What is your *favorite* subject?|你最喜歡的科目是什麼？
+follow|v|跟隨；遵守|Everyone must *follow* the rules.|每個人都必須遵守規則。
+invite|v|邀請|Amy *invited* me to her birthday party.|Amy 邀請我參加她的生日派對。
+knowledge|n|知識|Reading gives us *knowledge*.|閱讀帶給我們知識。
+language|n|語言|How many *languages* can you speak?|你會說幾種語言？
+lonely|adj|寂寞的|He felt *lonely* at his new school.|他在新學校覺得很寂寞。
+neighbor|n|鄰居|Our *neighbor* has three dogs.|我們的鄰居養了三隻狗。
+notice|v|注意到|Did you *notice* her new glasses?|你有注意到她的新眼鏡嗎？
+polite|adj|有禮貌的|Be *polite* when you ask for help.|請人幫忙時要有禮貌。
+prepare|v|準備|Dad is *preparing* dinner in the kitchen.|爸爸正在廚房準備晚餐。
+problem|n|問題；難題|This math *problem* is too hard.|這題數學太難了。
+quiet|adj|安靜的|Please be *quiet* in the library.|在圖書館請保持安靜。
+remember|v|記得|I can't *remember* his name.|我想不起他的名字。
+forget|v|忘記|Don't *forget* to bring your lunch box.|別忘了帶便當盒。
+share|v|分享|She *shared* her snacks with us.|她把零食分給我們吃。
+strange|adj|奇怪的|I heard a *strange* sound last night.|我昨晚聽到一個奇怪的聲音。
+successful|adj|成功的|Our school show was very *successful*.|我們學校的表演非常成功。
+surprise|n|驚喜；驚訝|We planned a *surprise* for Mom.|我們為媽媽準備了一個驚喜。
+terrible|adj|糟糕的；可怕的|The weather was *terrible* yesterday.|昨天天氣很糟。
+trouble|n|麻煩；困難|He is in big *trouble* now.|他現在麻煩大了。
+understand|v|了解；懂|I don't *understand* this question.|我不懂這個問題。
+useful|adj|有用的|This map is very *useful*.|這張地圖很有用。
+abroad|adv|在國外；到國外|My aunt wants to study *abroad*.|我阿姨想出國念書。
+agree|v|同意|I *agree* with you.|我同意你的看法。
+allow|v|允許|Pets are not *allowed* in this store.|這間店不能帶寵物進來。
+almost|adv|幾乎；差點|It's *almost* ten o'clock.|快十點了。
+appear|v|出現|A rainbow *appeared* after the rain.|雨後出現了一道彩虹。
+attack|v|攻擊|The dog *attacked* a stranger.|那隻狗攻擊了一個陌生人。
+bored|adj|感到無聊的|I was *bored*, so I went for a walk.|我覺得很無聊，所以去散步。
+weather|n|天氣|How is the *weather* today?|今天天氣如何？
+weekend|n|週末|We often go hiking on *weekends*.|我們週末常去健行。
+worry|v|擔心|Don't *worry* about the test.|別擔心考試。
+boring|adj|令人無聊的|The movie was so *boring* that I fell asleep.|那部電影無聊到我睡著了。
+celebrate|v|慶祝|How do you *celebrate* the New Year?|你們怎麼慶祝新年？
+chance|n|機會|Please give me another *chance*.|請再給我一次機會。
+choose|v|選擇|You can *choose* one of these gifts.|你可以從這些禮物中選一個。
+collect|v|收集|My brother *collects* stamps.|我弟弟收集郵票。
+comfortable|adj|舒適的|This sofa is really *comfortable*.|這張沙發真舒服。
+common|adj|常見的；共同的|Smith is a *common* last name.|Smith 是很常見的姓氏。
+convenient|adj|方便的|It is *convenient* to take the MRT.|搭捷運很方便。
+correct|adj|正確的|Your answer is *correct*.|你的答案是正確的。
+cover|v|覆蓋|Snow *covered* the mountain.|雪覆蓋了那座山。
+dictionary|n|字典|Look up the word in a *dictionary*.|用字典查這個字。
+difficult|adj|困難的|The last question was *difficult*.|最後一題很難。
+excellent|adj|極好的；優秀的|You did an *excellent* job!|你做得非常好！
+excited|adj|感到興奮的|The kids are *excited* about the trip.|孩子們對這趟旅行很興奮。
+exciting|adj|令人興奮的|It was an *exciting* game.|那是一場刺激的比賽。
+expect|v|預期；期待|I didn't *expect* to see you here.|我沒想到會在這裡看到你。
+expensive|adj|昂貴的|That jacket is too *expensive* for me.|那件夾克對我來說太貴了。
+explain|v|解釋；說明|Can you *explain* this rule again?|你可以再解釋一次這條規則嗎？
+finally|adv|終於；最後|We *finally* finished our homework.|我們終於寫完作業了。
+foreign|adj|外國的|He is learning a *foreign* language.|他正在學一種外語。
+garbage|n|垃圾|Please take out the *garbage*.|請把垃圾拿出去倒。
+healthy|adj|健康的|Eating vegetables keeps you *healthy*.|吃蔬菜讓你保持健康。
+hobby|n|嗜好|My *hobby* is taking pictures.|我的嗜好是拍照。
+honest|adj|誠實的|An *honest* person does not lie.|誠實的人不說謊。
+hospital|n|醫院|Grandma is in the *hospital* now.|奶奶現在住院。
+hurry|v|趕快；匆忙|*Hurry* up, or we'll miss the bus.|快一點，不然我們會錯過公車。
+important|adj|重要的|Sleep is *important* for students.|睡眠對學生很重要。
+interested|adj|感興趣的|Are you *interested* in science?|你對科學有興趣嗎？
+interview|n|面試；訪問|She has a job *interview* tomorrow.|她明天有一場工作面試。
+knee|n|膝蓋|He hurt his *knee* in the game.|他在比賽中傷了膝蓋。
+lazy|adj|懶惰的|My cat is fat and *lazy*.|我的貓又胖又懶。
+library|n|圖書館|I borrowed two books from the *library*.|我從圖書館借了兩本書。
+matter|v|重要；有關係|Your health *matters* most.|你的健康最重要。
+medicine|n|藥|Take this *medicine* after meals.|這個藥要飯後吃。
+mistake|n|錯誤|Everyone makes *mistakes*.|每個人都會犯錯。
+modern|adj|現代的|They live in a *modern* apartment.|他們住在一間現代化的公寓。
+mountain|n|山|We climbed the *mountain* last Sunday.|我們上週日去爬那座山。
+museum|n|博物館|The *museum* is closed on Mondays.|這間博物館星期一休館。
+noisy|adj|吵鬧的|The street is *noisy* at night.|這條街晚上很吵。
+newspaper|n|報紙|Grandpa reads the *newspaper* every morning.|爺爺每天早上看報紙。
+perhaps|adv|也許|*Perhaps* it will rain tomorrow.|明天也許會下雨。
+popular|adj|受歡迎的|Baseball is *popular* in Taiwan.|棒球在臺灣很受歡迎。
+possible|adj|可能的|Is it *possible* to finish it today?|今天有可能做完嗎？
+practice|v|練習|She *practices* the piano every day.|她每天練習鋼琴。
+price|n|價格|The *price* of eggs went up again.|蛋的價格又漲了。
+proud|adj|驕傲的；感到光榮的|Your parents are *proud* of you.|你的父母以你為榮。
+public|adj|公共的；公開的|Don't eat on *public* buses here.|這裡的公車上不能吃東西。
+reach|v|到達；伸手碰到|We *reached* the top at noon.|我們中午抵達山頂。
+relative|n|親戚|We visit our *relatives* during the holiday.|我們在假期拜訪親戚。
+restaurant|n|餐廳|This *restaurant* serves good noodles.|這間餐廳的麵很好吃。
+save|v|節省；拯救|I am *saving* money for a new bike.|我正在存錢買新腳踏車。
+serious|adj|嚴重的；嚴肅的|It was a *serious* car accident.|那是一場嚴重的車禍。
+special|adj|特別的|Today is a *special* day for us.|今天對我們來說是特別的日子。
+stomach|n|胃；肚子|My *stomach* hurts.|我肚子痛。
+temple|n|寺廟|Many people pray at this *temple*.|很多人在這間廟拜拜。
+traffic|n|交通；車流|The *traffic* is heavy this morning.|今天早上車很多。
+umbrella|n|雨傘|Take an *umbrella* with you.|帶把傘在身上。
+vacation|n|假期|Where did you go for your summer *vacation*?|你暑假去了哪裡？
+vegetable|n|蔬菜|Carrots are my favorite *vegetable*.|紅蘿蔔是我最喜歡的蔬菜。
+wonderful|adj|極棒的；美好的|We had a *wonderful* time at the beach.|我們在海邊玩得很開心。
+nail|n|指甲；釘子|Don't bite your *nails*.|不要咬指甲。
+bag|n|袋子；包包|Is this your *bag*?|這是你的包包嗎？
+however|adv|然而|It was raining. *However*, we still went out.|當時在下雨，然而我們還是出門了。
+here|adv|這裡|Come *here*, please.|請過來這裡。
+tell|v|告訴|*Tell* me the truth.|告訴我真相。
+toy|n|玩具|The baby is playing with a *toy*.|寶寶在玩玩具。
+dinner|n|晚餐|What's for *dinner*?|晚餐吃什麼？
+list|n|清單；名單|Is milk on the shopping *list*?|購物清單上有牛奶嗎？
+lemon|n|檸檬|Add some *lemon* to the water.|在水裡加點檸檬。
+typhoon|n|颱風|The *typhoon* is coming tonight.|颱風今晚會來。
+shape|n|形狀|The cookie has the *shape* of a star.|這塊餅乾是星星的形狀。
+sweet|adj|甜的|This drink is too *sweet*.|這杯飲料太甜了。
+good|adj|好的|This is a *good* song.|這是首好歌。
+truck|n|卡車|A *truck* is blocking the road.|一輛卡車擋住了路。
+across|prep|橫越；在……對面|The bank is *across* the street.|銀行在對街。
+sure|adj|確定的|Are you *sure* about that?|那件事你確定嗎？
+bath|n|洗澡；泡澡|I take a hot *bath* in winter.|我冬天會泡熱水澡。
+sometimes|adv|有時候|*Sometimes* I walk to school.|我有時候走路上學。
+face|n|臉|Wash your *face* first.|先洗臉。
+shy|adj|害羞的|He is too *shy* to talk to her.|他太害羞，不敢跟她說話。
+stamp|n|郵票|Put a *stamp* on the envelope.|在信封上貼郵票。
+play|v|玩；打（球）|Can I *play* with you?|我可以跟你們一起玩嗎？
+beautiful|adj|美麗的|What a *beautiful* garden!|好美的花園！
+goose|n|鵝|The *goose* ran after me.|那隻鵝追著我跑。
+word|n|字；單字|How do you spell this *word*?|這個字怎麼拼？
+butterfly|n|蝴蝶|A *butterfly* landed on my hand.|一隻蝴蝶停在我手上。
+tennis|n|網球|My parents play *tennis* together.|我爸媽一起打網球。
+feed|v|餵|Did you *feed* the cat?|你餵貓了嗎？
+singer|n|歌手|She is my favorite *singer*.|她是我最喜歡的歌手。
+hat|n|帽子|What a funny *hat*!|好好笑的帽子！
+well|adv|很好地|You did very *well*!|你做得很好！
+baby|n|嬰兒；寶寶|The *baby* is sleeping.|寶寶在睡覺。
+idea|n|主意；想法|Do you have any *ideas*?|你有什麼想法嗎？
+build|v|建造|They are *building* a new school.|他們正在蓋新學校。
+plant|n|植物|Please water the *plants*.|請幫植物澆水。
+spend|v|花費（時間、錢）|Don't *spend* all your money.|別把錢全花光了。
+like|v|喜歡|I *like* your new hair style.|我喜歡你的新髮型。
+loud|adj|大聲的|The music is too *loud*.|音樂太大聲了。
+ant|n|螞蟻|There are *ants* on the cake!|蛋糕上有螞蟻！
+science|n|科學|We did a *science* project together.|我們一起做了科學作業。
+nice|adj|好的；親切的|It's *nice* to meet you.|很高興認識你。
+homework|n|功課；家庭作業|Have you done your *homework*?|你寫完功課了嗎？
+ham|n|火腿|I made a *ham* sandwich.|我做了火腿三明治。
+airport|n|機場|Dad drove us to the *airport*.|爸爸開車載我們去機場。
+let|v|讓|*Let* me try.|讓我試試看。
+make|v|製作；使得|She *made* a card for me.|她做了一張卡片給我。
+gram|n|公克|Add fifty *grams* of sugar.|加入五十公克的糖。
+jump|v|跳|The cat *jumped* onto the table.|貓跳上了桌子。
+free|adj|免費的；自由的；有空的|Are you *free* this Saturday?|你這星期六有空嗎？
+playground|n|遊戲場；操場|The kids are on the *playground*.|孩子們在遊戲場上。
+rock|n|岩石；石頭|We sat on a big *rock*.|我們坐在一塊大石頭上。
+head|n|頭|He shook his *head*.|他搖搖頭。
+winter|n|冬天|It seldom snows here in *winter*.|這裡冬天很少下雪。
+cook|v|煮；烹飪|My dad can *cook* very well.|我爸爸很會煮菜。
+hour|n|小時|I slept for ten *hours*.|我睡了十個小時。
+stop|v|停止|The rain has *stopped*.|雨停了。
+hen|n|母雞|The *hen* sits on her eggs.|母雞正在孵蛋。
+should|aux|應該|You *should* see a doctor.|你應該去看醫生。
+funny|adj|好笑的|That video is really *funny*.|那部影片真好笑。
+around|prep|環繞；在……附近|We sat *around* the fire.|我們圍著火坐。
+hill|n|小山；山丘|Our school is on a *hill*.|我們學校在山丘上。
+hold|v|握住；舉行|*Hold* my hand.|握住我的手。
+interest|n|興趣|He has no *interest* in sports.|他對運動沒興趣。
+wave|v|揮手|She *waved* to us from the bus.|她在公車上向我們揮手。
+earthquake|n|地震|Did you feel the *earthquake* last night?|你昨晚有感覺到地震嗎？
+job|n|工作；職業|She found a new *job*.|她找到了新工作。
+wear|v|穿；戴|What should I *wear* today?|我今天該穿什麼？
+seat|n|座位|Is this *seat* taken?|這個位子有人坐嗎？
+try|v|嘗試|*Try* this cookie.|吃吃看這塊餅乾。
+tie|n|領帶|Dad wears a *tie* to work.|爸爸打領帶上班。
+live|v|居住；活著|Where do you *live*?|你住在哪裡？
+child|n|小孩|Every *child* needs love.|每個孩子都需要愛。
+chopsticks|n|筷子|Can you use *chopsticks*?|你會用筷子嗎？
+sale|n|出售；特價|These shoes are on *sale*.|這雙鞋正在特價。
+birthday|n|生日|Happy *birthday* to you!|祝你生日快樂！
+food|n|食物|Thai *food* is very spicy.|泰國菜很辣。
+straight|adj|直的|Draw a *straight* line.|畫一條直線。
+poor|adj|貧窮的；可憐的|The *poor* cat has no home.|這隻可憐的貓無家可歸。
+as|conj|如同；當作|He is *as* tall as his father.|他跟他爸爸一樣高。
+watch|v|觀看|I *watch* TV after dinner.|我晚餐後看電視。
+office|n|辦公室|Our teacher is in the *office*.|老師在辦公室裡。
+insect|n|昆蟲|An *insect* has six legs.|昆蟲有六隻腳。
+group|n|團體；小組|Work in *groups* of four.|四人一組進行。
+actually|adv|其實；事實上|*Actually*, I don't like coffee.|其實我不喜歡咖啡。
+medium|adj|中等的|I wear a *medium* size.|我穿中號的。
+drink|v|喝|*Drink* more water.|多喝水。
+giant|n|巨人|The *giant* lives in the mountains.|巨人住在山裡。
+basketball|n|籃球|She is good at *basketball*.|她很會打籃球。
+steak|n|牛排|How would you like your *steak*?|你的牛排要幾分熟？
+still|adv|仍然|Are you *still* angry?|你還在生氣嗎？
+papaya|n|木瓜|I love *papaya* milk.|我愛喝木瓜牛奶。
+glad|adj|高興的|I'm *glad* to see you again.|很高興再見到你。
+below|prep|在……下方|Write your name *below* the line.|把名字寫在線的下方。
+plate|n|盤子|Put the cookies on a *plate*.|把餅乾放在盤子上。
+p.m.|adv|下午；晚上|School is over at four *p.m.* today.|今天下午四點放學。
+mud|n|泥巴|His boots were covered with *mud*.|他的靴子沾滿了泥巴。
+country|n|國家；鄉下|Which *country* are you from?|你來自哪個國家？
+movie|n|電影|Let's go to a *movie* tonight.|我們今晚去看電影吧。
+lucky|adj|幸運的|You are so *lucky*!|你真幸運！
+bow|v|鞠躬|The actors *bowed* after the show.|演員在表演後鞠躬。
+pull|v|拉|*Pull* the door to open it.|把門拉開。
+pray|v|祈禱|She *prays* before every meal.|她每餐飯前都會禱告。
+married|adj|已婚的|My sister is getting *married* next month.|我姊姊下個月要結婚了。
+shirt|n|襯衫|You need to wash that *shirt*.|你該洗那件襯衫了。
+never|adv|從不|I have *never* eaten snails.|我從來沒吃過蝸牛。
+screen|n|螢幕|Don't sit too close to the *screen*.|別坐得離螢幕太近。
+strong|adj|強壯的|Elephants are very *strong*.|大象非常強壯。
+spider|n|蜘蛛|A *spider* has eight legs.|蜘蛛有八隻腳。
+dozen|n|一打；十二個|Mom bought a *dozen* eggs.|媽媽買了一打蛋。
+sharp|adj|銳利的|Be careful. The knife is *sharp*.|小心，這把刀很利。
+above|prep|在……上方|The bird flew *above* the trees.|鳥飛在樹的上方。
+dear|adj|親愛的|*Dear* Amy, how are you?|親愛的 Amy，你好嗎？
+body|n|身體|Water is good for your *body*.|水對身體很好。
+download|v|下載|You can *download* the app for free.|你可以免費下載這個應用程式。
+bird|n|鳥|A *bird* is singing in the tree.|有隻鳥在樹上唱歌。
+late|adj|遲到的；晚的|Don't be *late* for school.|上學別遲到。
+tree|n|樹|The cat is up in the *tree*.|貓在樹上。
+gym|n|體育館；健身房|We play basketball in the *gym*.|我們在體育館打籃球。
+dot|n|點；圓點|She has a dress with red *dots*.|她有一件紅點洋裝。
+big|adj|大的|They live in a *big* house.|他們住在一間大房子裡。
+pretty|adj|漂亮的|What a *pretty* dress!|好漂亮的洋裝！
+duck|n|鴨子|The *ducks* are swimming in the pond.|鴨子在池塘裡游泳。
+cross|v|穿越|Look both ways before you *cross* the street.|過馬路前要看左右兩邊。
+tip|n|訣竅；小費|Here are some *tips* for the test.|這裡有一些考試訣竅。
+thing|n|東西；事情|I have many *things* to do today.|我今天有很多事要做。
+brown|adj|棕色的；咖啡色的|He has *brown* eyes.|他有棕色的眼睛。
+mad|adj|生氣的；瘋狂的|Mom was *mad* at me.|媽媽對我很生氣。
+guitar|n|吉他|I am learning to play the *guitar*.|我在學彈吉他。
+grandmother|n|祖母；外婆|My *grandmother* tells great stories.|我奶奶很會說故事。
+line|n|線；隊伍|Please wait in *line*.|請排隊等候。
+cost|v|花費；價錢為|How much does it *cost*?|這個多少錢？
+pair|n|一雙；一對|I need a new *pair* of shoes.|我需要一雙新鞋。
+belt|n|皮帶；腰帶|These pants need a *belt*.|這條褲子需要繫皮帶。
+else|adv|其他；另外|Do you need anything *else*?|你還需要別的嗎？
+ugly|adj|醜的|The *ugly* duck became a swan.|醜小鴨變成了天鵝。
+future|n|未來|What do you want to be in the *future*?|你未來想做什麼？
+wrong|adj|錯誤的|You have the *wrong* number.|你打錯電話了。
+begin|v|開始|The class *begins* at eight.|八點開始上課。
+up|adv|向上；起來|Stand *up*, please.|請站起來。
+behind|prep|在……後面|The cat is *behind* the door.|貓在門後面。
+restroom|n|洗手間；廁所|Excuse me, where is the *restroom*?|不好意思，洗手間在哪裡？
+bun|n|小圓麵包；包子|He bought two meat *buns*.|他買了兩個肉包。
+taxi|n|計程車|Let's take a *taxi*.|我們搭計程車吧。
+T-shirt|n|T恤|I bought a white *T-shirt*.|我買了一件白色T恤。
+low|adj|低的|The price is very *low*.|價格很低。
+video|n|影片|I watched a funny cat *video*.|我看了一部好笑的貓咪影片。
+later|adv|稍後；後來|See you *later*!|待會見！
+mind|v|介意|Do you *mind* if I sit here?|你介意我坐這裡嗎？
+city|n|城市|Taipei is a busy *city*.|臺北是座繁忙的城市。
+home|n|家|I left my book at *home*.|我把書忘在家裡了。
+glasses|n|眼鏡|I can't see without my *glasses*.|我沒戴眼鏡就看不見。
+window|n|窗戶|Please open the *window*.|請打開窗戶。
+chicken|n|雞肉；雞|I'd like some fried *chicken*.|我想要一些炸雞。
+ship|n|船|The *ship* can carry many people.|這艘船能載很多人。
+need|v|需要|Plants *need* sunlight.|植物需要陽光。
+answer|n|答案；回答|Do you know the *answer*?|你知道答案嗎？
+badminton|n|羽球|Let's play *badminton* this afternoon.|我們今天下午打羽球吧。
+trick|n|把戲；詭計|My dog can do many *tricks*.|我的狗會很多把戲。
+dry|adj|乾的；乾燥的|My hair is still not *dry*.|我的頭髮還沒乾。
+brave|adj|勇敢的|The *brave* girl saved her brother.|那個勇敢的女孩救了她弟弟。
+pleasure|n|樂趣；榮幸|It's a *pleasure* to meet you.|很榮幸認識你。
+write|v|寫|Please *write* your name here.|請在這裡寫下名字。
+heart|n|心；心臟|My *heart* is beating fast.|我的心跳得很快。
+salad|n|沙拉|I had a *salad* for lunch.|我午餐吃沙拉。
+old|adj|老的；舊的|How *old* are you?|你幾歲？
+high|adj|高的|That is a very *high* mountain.|那是一座很高的山。
+computer|n|電腦|I use a *computer* at school.|我在學校使用電腦。
+again|adv|再；又|Please say it *again*.|請再說一次。
+square|n|正方形；廣場|Cut the paper into *squares*.|把紙剪成正方形。
+house|n|房子|Their *house* is very old.|他們的房子很老舊。
+team|n|隊伍|Which *team* do you like?|你喜歡哪一隊？
+over|prep|在……上方；越過|The cat jumped *over* the box.|貓跳過箱子。
+spell|v|拼字|How do you *spell* your name?|你的名字怎麼拼？
+question|n|問題|Any *questions*?|有任何問題嗎？
+mouth|n|嘴巴|Open your *mouth* and say "ah."|張開嘴巴說「啊」。
+school|n|學校|I walk to *school* every day.|我每天走路上學。
+pin|n|大頭針；別針|I need a *pin* to hold the paper.|我需要一根大頭針來固定這張紙。
+market|n|市場|Mom buys fish at the *market*.|媽媽在市場買魚。
+rice|n|米飯；稻米|I'd like another bowl of *rice*.|我想再要一碗飯。
+family|n|家庭；家人|There are five people in my *family*.|我家有五個人。
+jacket|n|夾克；外套|Bring a *jacket* with you.|帶件外套。
+example|n|例子|Can you give me an *example*?|你可以給我一個例子嗎？
+right|adj|正確的；右邊的|You're *right*.|你說得對。
+guess|v|猜|Can you *guess* my age?|你猜得出我幾歲嗎？
+today|adv|今天|What day is it *today*?|今天星期幾？
+smile|v|微笑|She *smiled* at me.|她對我微笑。
+sign|n|標誌；告示牌|The *sign* says "No Parking."|告示牌上寫著「禁止停車」。
+south|n|南方；南邊|It is warmer in the *south*.|南部比較溫暖。
+height|n|高度；身高|We are the same *height*.|我們一樣高。
+candle|n|蠟燭|Blow out the *candles*!|把蠟燭吹熄吧！
+garden|n|花園|Grandpa grows vegetables in the *garden*.|爺爺在花園裡種菜。
+kid|n|小孩|The *kids* are watching cartoons.|孩子們在看卡通。
+then|adv|然後；那時|We ate, and *then* we went home.|我們吃完飯，然後就回家了。
+great|adj|很棒的；偉大的|That's a *great* idea!|這主意太棒了！
+type|v|打字|She can *type* very fast.|她打字很快。
+cry|v|哭|Why is the baby *crying*?|寶寶為什麼在哭？
+hang|v|懸掛|*Hang* your coat on the door.|把外套掛在門上。
+teenager|n|青少年|Many *teenagers* like this game.|很多青少年喜歡這個遊戲。
+bank|n|銀行|I need to go to the *bank*.|我需要去銀行。
+soon|adv|很快；不久|See you *soon*.|很快就會再見面。
+lesson|n|課；教訓|Today we will start *Lesson* 5.|今天我們要開始上第五課。
+spoon|n|湯匙|Eat your soup with a *spoon*.|用湯匙喝湯。
+usually|adv|通常|I *usually* get up at seven.|我通常七點起床。
+wind|n|風|The *wind* is strong today.|今天風很大。
+least|adv|最少；最不|It takes at *least* an hour.|至少要花一個小時。
+photo|n|照片|Can I take a *photo* here?|我可以在這裡拍照嗎？
+kiss|v|親吻|Mom *kisses* me good night.|媽媽親我一下道晚安。
+money|n|錢|I don't have any *money*.|我沒有錢。
+business|n|生意；商業|His father runs a small *business*.|他爸爸經營小生意。
+blow|v|吹|The wind is *blowing* hard.|風吹得很大。
+last|adj|最後的；上一個的|I got up late *last* Sunday.|我上週日很晚起床。
+kite|n|風箏|The boy is flying a *kite*.|男孩在放風箏。
+light|n|燈；光線|Turn off the *lights* before you leave.|離開前要關燈。
+puppy|n|小狗；幼犬|The *puppy* is only two weeks old.|這隻小狗才兩週大。
+tape|n|膠帶|Do you have any *tape*?|你有膠帶嗎？
+candy|n|糖果|Too much *candy* is bad for your teeth.|吃太多糖果對牙齒不好。
+from|prep|從；來自|I'm *from* Taiwan.|我來自臺灣。
+lunch|n|午餐|Let's have *lunch* together.|我們一起吃午餐吧。
+trash|n|垃圾|Put the *trash* in the can.|把垃圾丟進垃圾桶。
+band|n|樂團|My brother is in a rock *band*.|我哥哥是搖滾樂團的一員。
+work|v|工作|My mother *works* in a bank.|我媽媽在銀行上班。
+reason|n|理由；原因|Give me one good *reason*.|給我一個好理由。
+doll|n|洋娃娃|My sister sleeps with her *doll*.|我妹妹抱著洋娃娃睡覺。
+air|n|空氣|The *air* is fresh in the mountains.|山上的空氣很新鮮。
+Chinese|n|中文|She speaks *Chinese* at home.|她在家說中文。
+raise|v|舉起；提高；養育|*Raise* your hand if you know the answer.|知道答案的請舉手。
+apple|n|蘋果|I eat an *apple* every day.|我每天吃一顆蘋果。
+sit|v|坐|May I *sit* here?|我可以坐這裡嗎？
+television|n|電視|We don't watch much *television*.|我們不太看電視。
+take|v|拿；搭乘；花費|I *take* the bus to work.|我搭公車上班。
+carry|v|搬；攜帶|Can you help me *carry* this box?|你可以幫我搬這個箱子嗎？
+uniform|n|制服|We wear *uniforms* to school.|我們穿制服上學。
+meat|n|肉|My aunt doesn't eat *meat*.|我阿姨不吃肉。
+fight|v|打架；吵架|The two boys *fought* at school.|那兩個男孩在學校打架。
+easy|adj|簡單的；容易的|The first question is *easy*.|第一題很簡單。
+daughter|n|女兒|They have one *daughter*.|他們有一個女兒。
+violin|n|小提琴|He practices the *violin* every night.|他每晚練習小提琴。
+thank|v|感謝|*Thank* you for your help.|謝謝你的幫忙。
+sing|v|唱歌|She *sings* in the shower.|她洗澡時會唱歌。
+story|n|故事|Tell me a *story*.|說個故事給我聽。
+wall|n|牆壁|There is a clock on the *wall*.|牆上有一個時鐘。
+pencil|n|鉛筆|My *pencil* is broken.|我的鉛筆斷了。
+meet|v|遇見；見面|Let's *meet* at the bus stop.|我們在公車站見面吧。
+seldom|adv|很少|He *seldom* eats breakfast.|他很少吃早餐。
+rabbit|n|兔子|The *rabbit* has long ears.|兔子有長長的耳朵。
+actress|n|女演員|The *actress* won a big prize.|那位女演員得了大獎。
+clear|adj|清楚的；晴朗的|The sky is *clear* today.|今天天空很晴朗。
+zebra|n|斑馬|*Zebras* are black and white.|斑馬是黑白相間的。
+eraser|n|橡皮擦；板擦|Can I borrow your *eraser*?|可以借我橡皮擦嗎？
+want|v|想要|Do you *want* some tea?|你想喝點茶嗎？
+weak|adj|虛弱的；弱的|She still feels *weak* after being sick.|她病後還是覺得虛弱。
+push|v|推|Don't *push* me!|別推我！
+string|n|細繩；線|Tie the box with *string*.|用繩子把盒子綁起來。
+cut|v|切；剪|Mom *cut* the cake into eight pieces.|媽媽把蛋糕切成八塊。
+sick|adj|生病的|He is *sick* and can't come to school.|他生病了，不能來上學。
+rainbow|n|彩虹|Look! There's a *rainbow*.|你看！有彩虹。
+milk|n|牛奶|The cat is drinking *milk*.|貓正在喝牛奶。
+moon|n|月亮|The *moon* is very bright tonight.|今晚的月亮很亮。
+fruit|n|水果|What *fruit* do you like?|你喜歡什麼水果？
+run|v|跑|He *runs* very fast.|他跑得很快。
+belong|v|屬於|This umbrella *belongs* to Tom.|這把傘是 Tom 的。
+autumn|n|秋天|*Autumn* is a good time for hiking.|秋天很適合健行。
+during|prep|在……期間|Don't talk *during* the test.|考試期間不要講話。
+climb|v|爬|The cat *climbed* up the tree.|貓爬上樹了。
+snow|n|雪|I have never seen *snow*.|我從來沒看過雪。
+little|adj|小的；少的|The *little* girl is lost.|那個小女孩迷路了。
+repeat|v|重複|Can you *repeat* that, please?|可以請你再說一次嗎？
+glue|n|膠水|We need *glue* and paper.|我們需要膠水和紙。
+visitor|n|訪客；遊客|The museum has many *visitors*.|這間博物館有很多訪客。
+bookstore|n|書店|I met her at the *bookstore*.|我在書店遇見她。
+slow|adj|慢的|The Internet is very *slow* today.|今天網路很慢。
+pass|v|通過；傳遞|I *passed* the test!|我考試通過了！
+dirty|adj|髒的|Your shoes are *dirty*.|你的鞋子髒了。
+corner|n|角落；轉角|The bank is on the *corner*.|銀行在轉角。
+tool|n|工具|A dictionary is a useful *tool*.|字典是很有用的工具。
+swing|n|鞦韆|The kids are playing on the *swings*.|孩子們正在盪鞦韆。
+party|n|派對；聚會|Are you coming to the *party*?|你會來參加派對嗎？
+choice|n|選擇|You made the right *choice*.|你做了正確的選擇。
+enter|v|進入|Knock before you *enter*.|進來前請先敲門。
+bean|n|豆子|I don't like green *beans*.|我不喜歡四季豆。
+block|n|街區|The store is two *blocks* away.|那家店離這裡兩個街區。
+parent|n|父親或母親|My *parents* are both teachers.|我爸媽都是老師。
+own|adj|自己的|I want my *own* room.|我想要有自己的房間。
+month|n|月份|We go hiking once a *month*.|我們每個月去健行一次。
+sorry|adj|抱歉的；難過的|I'm *sorry* I'm late.|抱歉我遲到了。
+wet|adj|濕的|My socks are all *wet*.|我的襪子全濕了。
+file|n|檔案|I can't open this *file*.|我打不開這個檔案。
+player|n|選手；玩家|He is the best *player* on the team.|他是隊上最好的選手。
+mop|v|用拖把拖|I *mopped* the kitchen floor.|我拖了廚房的地板。
+unhappy|adj|不快樂的|She looks *unhappy* today.|她今天看起來不開心。
+sail|v|航行|The ship *sailed* to Japan.|那艘船航向日本。
+friend|n|朋友|She is my best *friend*.|她是我最好的朋友。
+catch|v|接住；捉住；趕上|The cat *caught* a mouse.|那隻貓抓到一隻老鼠。
+club|n|社團；俱樂部|I joined the art *club*.|我加入了美術社。
+coat|n|外套；大衣|Put on your *coat*. It's cold.|穿上外套，天氣很冷。
+pork|n|豬肉|I'll have rice with *pork*.|我要一份豬肉飯。
+waitress|n|女服務生|The *waitress* was very friendly.|那位女服務生很親切。
+fix|v|修理|Can you *fix* my bike?|你可以修我的腳踏車嗎？
+yard|n|院子；碼|The dog is running in the *yard*.|狗在院子裡跑。
+meeting|n|會議|The *meeting* starts at two.|會議兩點開始。
+test|n|測驗；考試|The *test* was very hard.|這次考試很難。
+ago|adv|以前|I saw him two days *ago*.|我兩天前見過他。
+use|v|使用|May I *use* your computer?|我可以用你的電腦嗎？
+a lot|adv|很多；非常|Thanks *a lot*!|多謝！
+drop|v|掉落；使掉落|Don't *drop* the eggs.|別把蛋弄掉了。
+circle|n|圓圈|Draw a *circle* on the paper.|在紙上畫一個圓圈。
+fry|v|油炸；煎|Dad is *frying* fish.|爸爸在煎魚。
+egg|n|蛋|I'd like two *eggs*, please.|請給我兩顆蛋。
+blanket|n|毯子|The baby is under a soft *blanket*.|寶寶蓋著柔軟的毯子。
+car|n|汽車|My uncle has a red *car*.|我叔叔有一輛紅色的車。
+mark|n|記號；分數|Put a *mark* next to the right answer.|在正確答案旁邊做記號。
+smart|adj|聰明的|You are so *smart*!|你好聰明！
+wise|adj|有智慧的；明智的|My grandmother is a *wise* woman.|我奶奶是有智慧的人。
+juice|n|果汁|Would you like some orange *juice*?|你想喝點柳橙汁嗎？
+stand|v|站|We *stood* in line for an hour.|我們排隊站了一小時。
+once|adv|一次；曾經|I have been there *once*.|我去過那裡一次。
+socks|n|襪子|There is a hole in my *socks*.|我的襪子破了一個洞。
+cellphone|n|手機|Turn off your *cellphone* in class.|上課時請關手機。
+start|v|開始|Let's *start* the game.|我們開始玩遊戲吧。
+lip|n|嘴唇|My *lips* are dry in winter.|我的嘴唇在冬天很乾。
+water|n|水|May I have a glass of *water*?|可以給我一杯水嗎？
+earth|n|地球；土|The *Earth* goes around the sun.|地球繞著太陽轉。
+root|n|根|The *roots* of this tree are very long.|這棵樹的根很長。
+hate|v|討厭；恨|My brother *hates* carrots.|我弟弟討厭紅蘿蔔。
+except|prep|除了……之外|Everyone came *except* Ben.|除了 Ben 以外，大家都來了。
+bad|adj|壞的；不好的|I had a *bad* day.|我今天過得很糟。
+star|n|星星；明星|We can see many *stars* here.|我們在這裡看得到很多星星。
+to|prep|到；向|We are going *to* the beach.|我們要去海灘。
+fact|n|事實|The *fact* is that he was late.|事實就是他遲到了。
+banana|n|香蕉|Monkeys love *bananas*.|猴子愛吃香蕉。
+shoulder|n|肩膀|The bird sat on my *shoulder*.|那隻鳥停在我肩膀上。
+side|n|邊；側面|The bank is on the other *side* of the street.|銀行在街道的另一邊。
+cool|adj|涼爽的；很酷的|It's nice and *cool* today.|今天很涼爽。
+keep|v|保持；保留|You can *keep* the change.|不用找零了。
+brother|n|兄弟|I have two *brothers*.|我有兩個兄弟。
+member|n|成員；會員|She is a *member* of the band.|她是樂團的成員。
+voice|n|聲音；嗓音|She has a sweet *voice*.|她的嗓音很甜美。
+angle|n|角度|A square has four *angles*.|正方形有四個角。
+thirsty|adj|口渴的|I'm *thirsty*. I need some water.|我口渴了，需要喝水。
+center|n|中心|There is a tree in the *center* of the park.|公園中央有一棵樹。
+bench|n|長椅|We sat on a *bench* in the park.|我們坐在公園的長椅上。
+businessman|n|商人|The *businessman* travels a lot.|這位商人經常出差。
+dollar|n|元；美元|It costs a hundred *dollars*.|這個要一百元。
+button|n|按鈕；鈕釦|Press the red *button*.|按下紅色按鈕。
+supermarket|n|超市|We need milk from the *supermarket*.|我們要去超市買牛奶。
+grandfather|n|祖父；外公|My *grandfather* is eighty years old.|我爺爺八十歲。
+blackboard|n|黑板|Look at the *blackboard*.|看黑板。
+sports|n|運動|What *sports* do you play?|你都做什麼運動？
+camera|n|相機|My *camera* takes good pictures.|我的相機拍出來的照片很棒。
+pay|v|付錢|Let me *pay* for dinner.|晚餐讓我付吧。
+brush|v|刷|*Brush* your teeth before bed.|睡前要刷牙。
+true|adj|真實的；正確的|Is this a *true* story?|這是真實故事嗎？
+break|v|打破；弄壞|Who *broke* the window?|誰打破了窗戶？
+error|n|錯誤|There is an *error* in this sentence.|這個句子裡有一個錯誤。
+though|conj|雖然|*Though* it was cold, he went swimming.|雖然很冷，他還是去游泳了。
+stairs|n|樓梯|Don't run on the *stairs*.|不要在樓梯上奔跑。
+kilogram|n|公斤|The bag weighs five *kilograms*.|這個袋子重五公斤。
+scared|adj|害怕的|I'm *scared* of big dogs.|我怕大狗。
+send|v|寄；傳送|I *sent* you a message.|我傳了訊息給你。
+sore|adj|疼痛的；痠痛的|My feet are *sore*.|我的腳好痠。
+writer|n|作家|He is a great *writer*.|他是很棒的作家。
+river|n|河流|This *river* runs through the city.|這條河流經市區。
+actor|n|演員；男演員|He is a famous *actor*.|他是有名的演員。
+talk|v|談話；講話|Don't *talk* in the library.|不要在圖書館講話。
+baseball|n|棒球|He plays *baseball* after school.|他放學後打棒球。
+die|v|死亡|The plant *died* without water.|這株植物因為沒水枯死了。
+bite|v|咬|Does your dog *bite*?|你的狗會咬人嗎？
+hard-working|adj|勤奮的|He is a *hard-working* student.|他是勤奮的學生。
+ahead|adv|在前面|Go straight *ahead*.|往前直走。
+west|n|西方；西邊|The sun goes down in the *west*.|太陽從西方落下。
+honey|n|蜂蜜|I like *honey* in my tea.|我喜歡在茶裡加蜂蜜。
+act|v|行動；表演|He *acts* like a child.|他的舉動像個小孩。
+under|prep|在……底下|The dog is *under* the table.|狗在桌子底下。
+crazy|adj|瘋狂的|That's a *crazy* idea!|那真是瘋狂的主意！
+just|adv|剛剛；只是|I *just* got home.|我剛到家。
+castle|n|城堡|The king lived in a big *castle*.|國王住在一座大城堡裡。
+count|v|數；計算|The baby can *count* to ten.|這個寶寶會數到十。
+sugar|n|糖|No *sugar* in my tea, please.|我的茶不要加糖。
+shake|v|搖動；發抖|*Shake* the bottle before you drink.|飲用前請先搖一搖。
+clock|n|時鐘|The *clock* is five minutes slow.|這個時鐘慢了五分鐘。
+warm|adj|溫暖的|This jacket keeps me *warm*.|這件夾克讓我保暖。
+door|n|門|Someone is at the *door*.|門口有人。
+English|n|英文|We learn *English* at school.|我們在學校學英文。
+open|v|打開|*Open* your books to page ten.|把書翻到第十頁。
+couch|n|長沙發|Dad fell asleep on the *couch*.|爸爸在沙發上睡著了。
+gift|n|禮物|This *gift* is for you.|這份禮物是給你的。
+surprised|adj|感到驚訝的|I was *surprised* by the news.|這個消息讓我很驚訝。
+balcony|n|陽臺|She grows flowers on the *balcony*.|她在陽臺種花。
+dark|adj|黑暗的；深色的|It gets *dark* early in winter.|冬天天黑得早。
+chalk|n|粉筆|The teacher needs more *chalk*.|老師需要更多粉筆。
+born|adj|出生的|I was *born* in Hsinchu.|我在新竹出生。
+deep|adj|深的|How *deep* is this lake?|這座湖有多深？
+post office|n|郵局|I went to the *post office* to buy stamps.|我去郵局買郵票。
+year|n|年|Happy New *Year*!|新年快樂！
+watermelon|n|西瓜|We eat *watermelon* in summer.|我們夏天吃西瓜。
+lion|n|獅子|The *lion* is sleeping under a tree.|獅子在樹下睡覺。
+get|v|得到；變得|I *got* a gift from my aunt.|我收到阿姨送的禮物。
+secretary|n|祕書|The *secretary* answered the phone.|祕書接了電話。
+bell|n|鐘；鈴|The school *bell* is ringing.|學校的鐘在響。
+week|n|星期；週|I have two tests this *week*.|我這週有兩個考試。
+sandwich|n|三明治|He made me a *sandwich*.|他幫我做了一個三明治。
+glove|n|手套|I lost one of my *gloves*.|我弄丟了一隻手套。
+angry|adj|生氣的|Why are you *angry* with me?|你為什麼生我的氣？
+hurt|v|受傷；疼痛|My legs *hurt* after the hike.|健行後我的腿很痛。
+classroom|n|教室|We clean our *classroom* every day.|我們每天打掃教室。
+stupid|adj|愚蠢的|I made a *stupid* mistake.|我犯了愚蠢的錯誤。
+slim|adj|苗條的；修長的|The model is tall and *slim*.|那位模特兒又高又修長。
+goat|n|山羊|The *goat* ate my hat.|那隻山羊吃了我的帽子。
+planet|n|行星|Earth is our home *planet*.|地球是我們居住的星球。
+also|adv|也|She sings, and she *also* dances.|她會唱歌，也會跳舞。
+station|n|車站|Meet me at the train *station*.|在火車站跟我會合。
+sweater|n|毛衣|Grandma made this *sweater* for me.|這件毛衣是奶奶織給我的。
+afraid|adj|害怕的|My sister is *afraid* of the dark.|我妹妹怕黑。
+machine|n|機器|This *machine* makes coffee.|這臺機器會煮咖啡。
+handsome|adj|英俊的|The actor is very *handsome*.|那位演員很英俊。
+senior high school|n|高中|She studies at a *senior high school*.|她讀高中。
+Internet|n|網際網路|I found the answer on the *Internet*.|我在網路上找到答案。
+feel|v|感覺；覺得|I *feel* much better now.|我現在覺得好多了。
+flower|n|花|She gave me some *flowers*.|她送了我一些花。
+touch|v|觸摸|Please don't *touch* the paintings.|請勿觸摸畫作。
+shopkeeper|n|店主|The *shopkeeper* knows everyone here.|店主認識這裡的每個人。
+street|n|街道|There are many shops on this *street*.|這條街上有很多商店。
+next|adj|下一個的|Who is *next*?|下一位是誰？
+hit|v|打；撞到|The ball *hit* my head.|球打到我的頭。
+lead|v|帶領；通往|This road *leads* to the beach.|這條路通往海灘。
+student|n|學生|She is a good *student*.|她是好學生。
+centimeter|n|公分|The pencil is ten *centimeters* long.|這支鉛筆長十公分。
+sun|n|太陽|Don't look at the *sun*.|不要直視太陽。
+until|prep|直到|I waited *until* five o'clock.|我等到五點。
+national|adj|國家的；全國的|Today is a *national* holiday.|今天是國定假日。
+purple|adj|紫色的|Grapes are *purple*.|葡萄是紫色的。
+smell|v|聞；聞起來|The soup *smells* good.|這碗湯聞起來好香。
+guy|n|傢伙；男人|He is a nice *guy*.|他是個好人。
+cheer|v|歡呼；加油|We *cheered* for our team.|我們為自己的隊伍加油。
+Halloween|n|萬聖節|She dressed up as a cat for *Halloween*.|她萬聖節打扮成貓。
+careful|adj|小心的|Be *careful*! The floor is wet.|小心！地板濕濕的。
+finish|v|完成|I *finished* my homework at nine.|我九點寫完功課。
+maybe|adv|也許|*Maybe* he is sick.|也許他生病了。
+copy|v|抄寫；複製|*Copy* the words into your notebook.|把這些字抄到筆記本上。
+clerk|n|店員；職員|Ask the *clerk* for help.|請店員幫忙。
+comic|n|漫畫|He has many *comic* books.|他有很多漫畫書。
+hair|n|頭髮|She has short *hair*.|她留短髮。
+sidewalk|n|人行道|Please walk on the *sidewalk*.|請走人行道。
+teach|v|教|He *teaches* English in Taipei.|他在臺北教英文。
+of|prep|……的；屬於|She is a friend *of* mine.|她是我的一個朋友。
+park|n|公園|Let's take a walk in the *park*.|我們去公園散步吧。
+heat|n|熱；高溫|I can't stand the *heat* in summer.|我受不了夏天的高溫。
+hotel|n|飯店；旅館|Our *hotel* is near the beach.|我們的飯店靠近海灘。
+new|adj|新的|I need a *new* pencil case.|我需要一個新的鉛筆盒。
+nature|n|大自然|I love the sounds of *nature*.|我喜歡大自然的聲音。
+mask|n|口罩；面具|Please wear a *mask* in the hospital.|在醫院請戴口罩。
+top|n|頂端|There is a flag on the *top* of the building.|大樓頂端有一面旗子。
+first|adj|第一的；最先的|This is my *first* time here.|這是我第一次來這裡。
+beef|n|牛肉|This shop has great *beef* noodles.|這家店的牛肉麵很棒。
+drum|n|鼓|He plays the *drums* in a band.|他在樂團裡打鼓。
+paste|v|黏貼|*Paste* the picture on the card.|把圖片貼到卡片上。
+police|n|警察；警方|Call the *police*!|快報警！
+very|adv|非常|This movie is *very* good.|這部電影非常好看。
+clap|v|拍手|Everyone *clapped* for the singer.|大家為歌手拍手。
+fat|adj|胖的|My cat is getting *fat*.|我的貓越來越胖了。
+orange|n|柳橙；橘色|I ate an *orange* after lunch.|我午餐後吃了一顆柳橙。
+fill|v|裝滿；填滿|*Fill* the bottle with water.|把瓶子裝滿水。
+bowl|n|碗|I ate two *bowls* of rice.|我吃了兩碗飯。
+busy|adj|忙碌的|I'm *busy* right now.|我現在很忙。
+color|n|顏色|What *color* do you like?|你喜歡什麼顏色？
+music|n|音樂|I listen to *music* on the bus.|我在公車上聽音樂。
+order|v|點餐；訂購|Are you ready to *order*?|可以點餐了嗎？
+bring|v|帶來|Please *bring* your own cup.|請自備杯子。
+join|v|加入；參加|Do you want to *join* us?|你想加入我們嗎？
+able|adj|能夠……的|I am *able* to swim now.|我現在會游泳了。
+magic|adj|魔法的；神奇的|He showed us a *magic* trick.|他變了一個魔術給我們看。
+down|prep|往下|He ran *down* the stairs.|他跑下樓梯。
+news|n|新聞；消息|I have some good *news*.|我有好消息。
+point|n|分數；重點|Our team won by two *points*.|我們隊贏了兩分。
+jeans|n|牛仔褲|He wears *jeans* every day.|他每天穿牛仔褲。
+radio|n|收音機；廣播|I heard this song on the *radio*.|我在廣播上聽到這首歌。
+fox|n|狐狸|A *fox* ran into the woods.|一隻狐狸跑進樹林裡。
+together|adv|一起|Let's work *together*.|我們一起合作吧。
+minute|n|分鐘|Wait a *minute*, please.|請等一下。
+history|n|歷史|I like to read about *history*.|我喜歡讀歷史。
+there|adv|那裡|Put it over *there*.|把它放在那裡。
+where|adv|哪裡|*Where* are my shoes?|我的鞋子在哪裡？
+noise|n|噪音|What's that *noise*?|那是什麼聲音？
+why|adv|為什麼|*Why* are you crying?|你為什麼在哭？
+help|v|幫助|Can you *help* me?|你可以幫我嗎？
+than|conj|比|She is taller *than* me.|她比我高。
+action|n|行動；動作|We need to take *action* now.|我們現在必須採取行動。
+theater|n|劇院；電影院|The *theater* was full last night.|昨晚戲院客滿。
+comb|n|梳子|I can't find my *comb*.|我找不到梳子。
+young|adj|年輕的|You look so *young*!|你看起來好年輕！
+junior high school|n|國中|He is a *junior high school* student.|他是國中生。
+subject|n|科目；主題|English is my favorite *subject*.|英文是我最喜歡的科目。
+elephant|n|大象|The *elephant* has a long nose.|大象有長長的鼻子。
+whether|conj|是否|I don't know *whether* he will come.|我不知道他是否會來。
+quite|adv|相當|The test was *quite* easy.|這次考試相當簡單。
+eat|v|吃|What do you want to *eat*?|你想吃什麼？
+service|n|服務|The *service* here is excellent.|這裡的服務很棒。
+miss|v|想念；錯過|I *miss* my old school.|我想念以前的學校。
+camp|v|露營|We *camped* by the lake.|我們在湖邊露營。
+look|v|看；看起來|You *look* tired.|你看起來很累。
+ask|v|問；要求|May I *ask* a question?|我可以問一個問題嗎？
+arm|n|手臂|He broke his *arm*.|他手臂骨折了。
+at|prep|在（某時間、地點）|I get up *at* six.|我六點起床。
+out|adv|出去；在外面|Let's go *out* for dinner.|我們出去吃晚餐吧。
+pocket|n|口袋|My phone is in my *pocket*.|我的手機在口袋裡。
+near|prep|靠近|My school is *near* the station.|我的學校靠近車站。
+animal|n|動物|What *animal* do you like best?|你最喜歡什麼動物？
+slide|n|溜滑梯；投影片|The *slide* is too hot to play on.|溜滑梯太燙了，不能玩。
+fun|n|樂趣|We had a lot of *fun* at the party.|我們在派對上玩得很開心。
+basket|n|籃子|The *basket* is full of apples.|籃子裡裝滿了蘋果。
+fall|n|秋天|Leaves turn red in *fall*.|葉子在秋天變紅。
+a.m.|adv|上午|The store opens at nine *a.m.* every day.|那家店每天上午九點開門。
+walk|v|走路；散步|I *walk* to school with my friends.|我跟朋友走路上學。
+rope|n|繩子|Hold on to the *rope*.|抓緊繩子。
+away|adv|離開；在遠處|Go *away*!|走開！
+so|adv|如此；非常|You are *so* kind.|你人真好。
+topic|n|主題；話題|Let's change the *topic*.|我們換個話題吧。
+day|n|一天；白天|Have a nice *day*!|祝你有美好的一天！
+change|v|改變；更換|You can't *change* the past.|你無法改變過去。
+quick|adj|快的|We had a *quick* lunch.|我們很快地吃了午餐。
+how|adv|如何；怎麼|*How* do you go to school?|你怎麼上學？
+nurse|n|護理師|The *nurse* gave me some medicine.|護理師給了我一些藥。
+butter|n|奶油|I like bread with *butter*.|我喜歡麵包塗奶油。
+foreigner|n|外國人|Many *foreigners* visit this night market.|很多外國人來逛這個夜市。
+part|n|部分|This is the best *part* of the movie.|這是電影最棒的部分。
+lose|v|輸；遺失|We *lost* the game by one point.|我們以一分之差輸了比賽。
+festival|n|節日；節慶|We eat moon cakes at the Moon *Festival*.|我們在中秋節吃月餅。
+eye|n|眼睛|Close your *eyes*.|閉上眼睛。
+store|n|商店|The *store* closes at ten.|那家店十點打烊。
+fever|n|發燒|She has a high *fever*.|她發高燒。
+sir|n|先生（尊稱）|May I help you, *sir*?|先生，需要幫忙嗎？
+interesting|adj|有趣的|This book is really *interesting*.|這本書真有趣。
+in|prep|在……裡面|The keys are *in* the box.|鑰匙在盒子裡。
+seed|n|種子|We planted some flower *seeds*.|我們種了一些花的種子。
+visit|v|拜訪；參觀|We *visited* my grandma last week.|我們上週去探望奶奶。
+dentist|n|牙醫|I hate going to the *dentist*.|我討厭看牙醫。
+third|adj|第三的|We live on the *third* floor.|我們住在三樓。
+boil|v|煮沸；水煮|*Boil* the eggs for ten minutes.|把蛋煮十分鐘。
+life|n|生活；生命|*Life* in the country is quiet.|鄉下的生活很安靜。
+burn|v|燃燒；燒焦|Oh no, the toast is *burning*!|糟了，吐司燒焦了！
+robot|n|機器人|This *robot* can clean the floor.|這個機器人會清潔地板。
+sheep|n|綿羊|There are fifty *sheep* on the farm.|農場裡有五十隻綿羊。
+moment|n|片刻；時刻|Just a *moment*.|請稍等。
+lovely|adj|美好的；可愛的|What a *lovely* day!|多麼美好的一天！
+sad|adj|難過的|Don't be *sad*.|別難過。
+cold|adj|寒冷的|It's very *cold* outside.|外面很冷。
+pie|n|派|Mom made an apple *pie*.|媽媽做了蘋果派。
+show|v|展示；給……看|*Show* me your homework.|給我看你的作業。
+tail|n|尾巴|The dog has a short *tail*.|那隻狗有一條短尾巴。
+simple|adj|簡單的|The rules are very *simple*.|規則很簡單。
+windy|adj|風大的|It's too *windy* to play badminton.|風太大了，不能打羽球。
+row|n|一排|I sit in the first *row*.|我坐在第一排。
+treat|v|對待；請客|Dogs *treat* everyone as a friend.|狗把每個人都當朋友。
+shout|v|大叫；吼|You don't need to *shout*.|你不用大叫。
+with|prep|和……一起；用|Come *with* me.|跟我來。
+back|n|背；後面|My *back* hurts.|我背痛。
+on|prep|在……上面|The book is *on* the desk.|書在書桌上。
+case|n|情況；案件；盒子|In that *case*, I'll stay home.|這樣的話，我就待在家。
+please|adv|請|*Please* sit down.|請坐。
+date|n|日期；約會|What's the *date* today?|今天幾月幾號？
+leader|n|領導者；組長|She is the *leader* of our group.|她是我們這組的組長。
+large|adj|大的|I'd like a *large* black tea.|我要一杯大杯紅茶。
+cake|n|蛋糕|Who ate my *cake*?|誰吃了我的蛋糕？
+race|n|賽跑；比賽|The turtle won the *race*.|烏龜贏了賽跑。
+ride|v|騎；搭乘|Can you *ride* a horse?|你會騎馬嗎？
+pet|n|寵物|Do you have any *pets*?|你有養寵物嗎？
+sunny|adj|晴朗的|It's a nice *sunny* day.|今天是晴朗的好天氣。
+popcorn|n|爆米花|We always buy *popcorn* at the movies.|我們看電影時都會買爆米花。
+rainy|adj|下雨的|I like to read on *rainy* days.|我喜歡在雨天看書。
+husband|n|丈夫|Her *husband* is a pilot.|她先生是飛行員。
+cloudy|adj|多雲的|It will be *cloudy* tomorrow.|明天會是多雲。
+ready|adj|準備好的|Are you *ready* for the test?|你準備好考試了嗎？
+elementary school|n|國小|My sister is in *elementary school*.|我妹妹在讀國小。
+define|v|下定義|Can you *define* this word?|你可以解釋這個字的定義嗎？
+pond|n|池塘|There are fish in the *pond*.|池塘裡有魚。
+tomato|n|番茄|Cut the *tomato* into small pieces.|把番茄切成小塊。
+factory|n|工廠|This *factory* makes toys.|這間工廠生產玩具。
+either|adv|也（不）|I don't like it, *either*.|我也不喜歡。
+world|n|世界|I want to travel around the *world*.|我想環遊世界。
+happy|adj|快樂的|I'm so *happy* today.|我今天好開心。
+song|n|歌曲|This is my favorite *song*.|這是我最喜歡的歌。
+turtle|n|烏龜|The *turtle* walks slowly.|烏龜走得很慢。
+picture|n|圖片；照片|Look at the *picture* on the wall.|看牆上的那張圖。
+prize|n|獎；獎品|She won first *prize* in the contest.|她在比賽中得了第一名。
+land|n|陸地；土地|They bought a piece of *land*.|他們買了一塊地。
+cow|n|母牛；乳牛|*Cows* eat grass.|牛吃草。
+become|v|變成；成為|She wants to *become* a doctor.|她想成為醫生。
+math|n|數學|*Math* is not easy for me.|數學對我來說不簡單。
+toast|n|吐司|I eat *toast* with butter.|我吃塗奶油的吐司。
+piece|n|一片；一張；一塊|May I have a *piece* of paper?|可以給我一張紙嗎？
+hot dog|n|熱狗|I bought a *hot dog* at the ball game.|我在看球賽時買了一份熱狗。
+uncle|n|叔叔；舅舅|My *uncle* took us to the zoo.|叔叔帶我們去動物園。
+sell|v|賣|That shop *sells* old toys.|那家店賣舊玩具。
+bus|n|公車|The *bus* is late again.|公車又遲到了。
+pop|adj|流行的|She likes *pop* music.|她喜歡流行音樂。
+space|n|空間；太空|There is no *space* for a sofa.|沒有空間放沙發了。
+ear|n|耳朵|My left *ear* hurts.|我左耳痛。
+deal|v|處理；應付|How do you *deal* with stress?|你怎麼應付壓力？
+helpful|adj|有幫助的|Your advice was very *helpful*.|你的建議很有幫助。
+dance|v|跳舞|She *dances* very well.|她跳舞跳得很好。
+driver|n|司機|The bus *driver* said hello to us.|公車司機跟我們打招呼。
+north|n|北方；北邊|Keelung is in the *north* of Taiwan.|基隆在臺灣北部。
+could|aux|能；可以（can 的過去式）|I *could* swim when I was five.|我五歲時就會游泳了。
+end|v|結束|The movie *ends* at nine.|電影九點結束。
+doctor|n|醫生|You should see a *doctor*.|你應該去看醫生。
+housewife|n|家庭主婦|My mother is a *housewife*.|我媽媽是家庭主婦。
+box|n|箱子；盒子|What's in the *box*?|箱子裡是什麼？
+fly|v|飛|Penguins can't *fly*.|企鵝不會飛。
+shower|n|淋浴；陣雨|I take a *shower* every night.|我每晚都會淋浴。
+death|n|死亡|He was sad about the *death* of his dog.|他的狗死了，他很難過。
+zoo|n|動物園|We saw pandas at the *zoo*.|我們在動物園看到貓熊。
+worker|n|工人；員工|The *workers* are building a bridge.|工人正在蓋橋。
+afternoon|n|下午|I have a class this *afternoon*.|我今天下午有課。
+inside|prep|在……裡面；在室內|What's *inside* the bag?|袋子裡面是什麼？
+sea|n|海|We swam in the *sea*.|我們在海裡游泳。
+god|n|神|The ancient Greeks had many *gods*.|古希臘人有很多神。
+size|n|尺寸；大小|What *size* do you wear?|你穿幾號？
+dig|v|挖|The dog is *digging* a hole.|那隻狗在挖洞。
+farm|n|農場|They have a *farm* in Yilan.|他們在宜蘭有一座農場。
+e-mail|n|電子郵件|I'll send you an *e-mail*.|我會寄電子郵件給你。
+course|n|課程|I'm taking a computer *course*.|我正在上電腦課程。
+o'clock|adv|……點鐘|It's seven *o'clock*.|現在七點鐘。
+mailman|n|郵差|The *mailman* comes at ten.|郵差十點會來。
+love|v|愛；喜愛|I *love* my family.|我愛我的家人。
+sound|v|聽起來|That *sounds* like fun.|聽起來很好玩。
+neck|n|脖子|Giraffes have long *necks*.|長頸鹿有長長的脖子。
+cent|n|一分錢|The candy is only fifty *cents*.|這顆糖果只要五十分錢。
+ice|n|冰；冰塊|No *ice*, please.|請去冰。
+present|n|禮物；現在|I got a birthday *present* from Mom.|我收到媽媽送的生日禮物。
+menu|n|菜單|May I see the *menu*?|可以給我看菜單嗎？
+son|n|兒子|Their *son* is a soldier.|他們的兒子是軍人。
+meal|n|一餐；餐點|We had a big *meal* at the restaurant.|我們在餐廳大吃了一頓。
+summer|n|夏天|It is very hot in *summer*.|夏天很熱。
+cloud|n|雲|There isn't a *cloud* in the sky.|天空一朵雲也沒有。
+pick|v|挑選；摘|*Pick* a number from one to ten.|從一到十選一個數字。
+program|n|節目；程式|What's your favorite TV *program*?|你最喜歡的電視節目是什麼？
+breakfast|n|早餐|I had an egg for *breakfast*.|我早餐吃了一顆蛋。
+season|n|季節|Which *season* do you like best?|你最喜歡哪個季節？
+hungry|adj|飢餓的|I'm so *hungry*!|我好餓！
+often|adv|常常|How *often* do you exercise?|你多久運動一次？
+age|n|年齡|We are the same *age*.|我們同年紀。
+pound|n|磅；英鎊|The baby weighs eight *pounds*.|這個寶寶重八磅。
+same|adj|相同的|We go to the *same* school.|我們上同一所學校。
+gas|n|瓦斯；汽油|Turn off the *gas* after cooking.|煮完飯要關瓦斯。
+beach|n|海灘|We played volleyball on the *beach*.|我們在海灘打排球。
+frog|n|青蛙|The *frog* jumped into the water.|青蛙跳進水裡。
+bottle|n|瓶子|I drank a *bottle* of water.|我喝了一瓶水。
+marker|n|麥克筆|I need a red *marker*.|我需要一支紅色麥克筆。
+know|v|知道；認識|Do you *know* that girl?|你認識那個女孩嗎？
+cheap|adj|便宜的|This T-shirt is very *cheap*.|這件T恤很便宜。
+set|n|一組；一套|I bought a *set* of cups.|我買了一組杯子。
+power|n|力量；電力|The *power* went out last night.|昨晚停電了。
+laugh|v|笑|His joke made us *laugh*.|他的笑話讓我們大笑。
+waiter|n|男服務生|The *waiter* brought us the menu.|服務生拿菜單給我們。
+by|prep|藉由；在……旁邊|I go to school *by* bus.|我搭公車上學。
+towel|n|毛巾|I need a clean *towel*.|我需要一條乾淨的毛巾。
+rise|v|上升；升起|The sun *rises* in the east.|太陽從東邊升起。
+grade|n|年級；成績|My brother is in the ninth *grade*.|我哥哥讀九年級。
+for|prep|為了；給|This gift is *for* you.|這份禮物是給你的。
+room|n|房間；空間|Go clean your *room*.|去打掃你的房間。
+twice|adv|兩次|I brush my teeth *twice* a day.|我一天刷兩次牙。
+fire|n|火；火災|The *fire* started in the kitchen.|火是從廚房燒起來的。
+read|v|閱讀|I *read* before I go to bed.|我睡前會看書。
+or|conj|或者；還是|Tea *or* coffee?|茶還是咖啡？
+mouse|n|老鼠；滑鼠|A *mouse* is behind the box.|箱子後面有一隻老鼠。
+shoe|n|鞋子|Take off your *shoes*, please.|請脫鞋。
+postcard|n|明信片|She sent me a *postcard* from Paris.|她從巴黎寄了明信片給我。
+lawyer|n|律師|He wants to be a *lawyer*.|他想當律師。
+excuse|n|藉口；理由|That's not a good *excuse*.|那不是個好藉口。
+long|adj|長的|She has *long* hair.|她留著長髮。
+ground|n|地面|The *ground* is still wet.|地面還是濕的。
+arrive|v|到達|We *arrived* at the hotel at noon.|我們中午到達飯店。
+rich|adj|有錢的|If I were *rich*, I would travel around the world.|如果我很有錢，我會環遊世界。
+hear|v|聽到|Can you *hear* me?|你聽得到我說話嗎？
+monkey|n|猴子|The *monkey* took my banana.|猴子拿走了我的香蕉。
+bake|v|烘焙；烤|Grandma *bakes* great cookies.|奶奶烤的餅乾很棒。
+tired|adj|疲倦的|I'm too *tired* to study.|我累到沒辦法讀書。
+soldier|n|士兵；軍人|His grandfather was a *soldier*.|他爺爺以前是軍人。
+middle|n|中間|He sat in the *middle*.|他坐在中間。
+grass|n|草；草地|Keep off the *grass*.|請勿踐踏草地。
+game|n|遊戲；比賽|Who won the *game*?|誰贏了比賽？
+bottom|n|底部|My name is at the *bottom* of the page.|我的名字在頁面底端。
+taste|v|嚐起來；品嚐|This cake *tastes* great.|這蛋糕很好吃。
+refrigerator|n|冰箱|Put the milk in the *refrigerator*.|把牛奶放進冰箱。
+report|n|報告|My *report* is about sea animals.|我的報告主題是海洋動物。
+wash|v|洗|*Wash* your hands before you eat.|吃東西前要洗手。
+ever|adv|曾經|Have you *ever* been to Japan?|你去過日本嗎？
+yet|adv|還（沒）|I haven't eaten *yet*.|我還沒吃。
+main|adj|主要的|What is the *main* idea of this story?|這個故事的主旨是什麼？
+workbook|n|習作；練習本|Open your *workbook* to page six.|把習作翻到第六頁。
+habit|n|習慣|Reading before bed is a good *habit*.|睡前閱讀是好習慣。
+fool|n|傻瓜|Don't be a *fool*.|別當傻瓜。
+now|adv|現在|What are you doing *now*?|你現在在做什麼？
+cheat|v|作弊；欺騙|Never *cheat* on a test.|考試絕不能作弊。
+cheese|n|起司|I'd like a *cheese* sandwich.|我要一個起司三明治。
+queen|n|女王；王后|The *queen* wore a beautiful dress.|女王穿著美麗的禮服。
+care|v|關心；在乎|She really *cares* about animals.|她真的很關心動物。
+eve|n|前夕|We had a party on New Year's *Eve*.|我們在跨年夜辦了派對。
+American|adj|美國的；美國人的|I like *American* movies.|我喜歡美國電影。
+joke|n|笑話；玩笑|He told us a funny *joke*.|他跟我們說了一個好笑的笑話。
+exercise|v|運動|I *exercise* three times a week.|我每週運動三次。
+outside|adv|在外面|It's raining *outside*.|外面在下雨。
+quarter|n|四分之一；一刻鐘|It's a *quarter* past two.|現在兩點十五分。
+find|v|找到|I can't *find* my keys.|我找不到鑰匙。
+surf|v|衝浪；上網|He learned to *surf* last summer.|他去年夏天學會衝浪。
+sight|n|視力；景象|What a beautiful *sight*!|好美的景色！
+town|n|城鎮|He grew up in a small *town*.|他在小鎮長大。
+name|n|名字|What is your *name*?|你叫什麼名字？
+far|adj|遠的|Is your school *far* from here?|你的學校離這裡遠嗎？
+aunt|n|阿姨；姑姑|My *aunt* lives in Tainan.|我阿姨住在臺南。
+fan|n|粉絲；電風扇|I'm a big *fan* of that singer.|我是那位歌手的忠實粉絲。
+note|n|筆記；便條|She left a *note* on the table.|她在桌上留了一張便條。
+when|adv|何時；當……時|*When* is your birthday?|你的生日是什麼時候？
+tea|n|茶|Would you like some *tea*?|你想喝點茶嗎？
+welcome|v|歡迎|They *welcomed* us with a big smile.|他們帶著燦爛的笑容歡迎我們。
+dream|n|夢；夢想|I had a strange *dream* last night.|我昨晚做了一個奇怪的夢。
+nose|n|鼻子|The clown has a red *nose*.|小丑有紅色的鼻子。
+noodle|n|麵條|I had beef *noodles* for lunch.|我午餐吃牛肉麵。
+hand|n|手|Give me your *hand*.|把你的手給我。
+fish|n|魚|We had *fish* for dinner.|我們晚餐吃魚。
+past|n|過去|Let's not talk about the *past*.|我們別談過去的事了。
+train|n|火車|The *train* to Hsinchu is here.|往新竹的火車來了。
+glass|n|玻璃杯；玻璃|He drank a *glass* of milk.|他喝了一杯牛奶。
+airplane|n|飛機|The *airplane* is flying over the sea.|飛機正飛越大海。
+trip|n|旅行|Have a nice *trip*!|祝你旅途愉快！
+turn|v|轉彎；轉動|*Turn* left at the corner.|在轉角左轉。
+speak|v|說；講話|Can you *speak* English?|你會說英文嗎？
+key|n|鑰匙|I lost my *key* again.|我又弄丟鑰匙了。
+bakery|n|麵包店|The *bakery* opens at seven.|那家麵包店七點開門。
+safe|adj|安全的|This is a *safe* place to play.|這裡是安全的遊戲場所。
+round|adj|圓的|We sat at a *round* table.|我們坐在一張圓桌旁。
+people|n|人們|Many *people* like this park.|很多人喜歡這座公園。
+mile|n|英里|He runs two *miles* every day.|他每天跑兩英里。
+close|v|關閉|Please *close* the door.|請關門。
+give|v|給|*Give* me the book, please.|請把那本書給我。
+tall|adj|高的|My brother is very *tall*.|我哥哥很高。
+move|v|移動；搬家|They *moved* to Taipei last year.|他們去年搬到臺北。
+cup|n|杯子|I'd like a *cup* of coffee.|我想要一杯咖啡。
+may|aux|可以；可能|*May* I come in?|我可以進來嗎？
+joy|n|喜悅|Children bring *joy* to the family.|孩子為家庭帶來喜悅。
+sofa|n|沙發|The cat scratched our new *sofa*.|貓抓壞了我們的新沙發。
+wait|v|等待|*Wait* for me!|等等我！
+thin|adj|瘦的；薄的|The ice is too *thin* to walk on.|冰太薄了，不能在上面走。
+Easter|n|復活節|Kids look for eggs at *Easter*.|孩子們在復活節找彩蛋。
+gate|n|大門|I'll wait for you at the school *gate*.|我會在校門口等你。
+bicycle|n|腳踏車|She rides a *bicycle* to school.|她騎腳踏車上學。
+morning|n|早上|Good *morning*, everyone.|大家早安。
+pool|n|游泳池|The *pool* is open in summer.|游泳池夏天開放。
+blank|n|空白處；空格|Fill in the *blanks*.|請填入空格。
+buy|v|買|I want to *buy* a new phone.|我想買新手機。
+pig|n|豬|The *pig* is rolling in the mud.|豬在泥巴裡打滾。
+hunt|v|打獵|Lions *hunt* at night.|獅子在夜晚獵食。
+draw|v|畫|Can you *draw* a cat?|你會畫貓嗎？
+drawer|n|抽屜|The keys are in the *drawer*.|鑰匙在抽屜裡。
+kind|n|種類|What *kind* of music do you like?|你喜歡哪種音樂？
+area|n|地區；區域|This is a quiet *area*.|這是安靜的地區。
+smoke|v|抽菸；冒煙|You can't *smoke* here.|這裡不能抽菸。
+strawberry|n|草莓|We picked *strawberries* on the farm.|我們在農場採草莓。
+seesaw|n|蹺蹺板|Let's play on the *seesaw*.|我們去玩蹺蹺板吧。
+time|n|時間|What *time* is it?|現在幾點？
+even|adv|甚至；連|*Even* a child can do it.|連小孩都會做。
+stay|v|停留；保持|We *stayed* at home all day.|我們整天待在家。
+front|n|前面|There is a tree in *front* of my house.|我家前面有一棵樹。
+clothes|n|衣服|I need some new *clothes*.|我需要一些新衣服。
+bedroom|n|臥室|My *bedroom* is on the second floor.|我的臥室在二樓。
+peach|n|桃子|This *peach* is soft and sweet.|這顆桃子又軟又甜。
+salt|n|鹽|This soup needs more *salt*.|這碗湯需要再加點鹽。
+jog|v|慢跑|My mom *jogs* every morning.|我媽媽每天早上慢跑。
+drive|v|開車；駕駛|My brother is learning to *drive*.|我哥哥正在學開車。
+different|adj|不同的|The two brothers are very *different*.|這兩兄弟很不一樣。
+wish|v|希望；祝福|I *wish* you good luck.|祝你好運。
+total|n|總數|The *total* is five hundred dollars.|總共是五百元。
+sister|n|姊妹|My *sister* loves to dance.|我妹妹很愛跳舞。
+paint|v|油漆；用顏料畫|We *painted* the wall blue.|我們把牆漆成藍色。
+reporter|n|記者|The *reporter* asked many questions.|那位記者問了很多問題。
+about|prep|關於；大約|Tell me *about* your trip.|跟我說說你的旅行。
+night|n|夜晚|Good *night*.|晚安。
+call|v|打電話；叫|I'll *call* you tonight.|我今晚打電話給你。
+throat|n|喉嚨|I have a sore *throat*.|我喉嚨痛。
+roll|v|滾動|The ball *rolled* under the car.|球滾到車底下。
+way|n|方法；路|Is this the *way* to the station?|這是去車站的路嗎？
+level|n|程度；等級|This book is right for your *level*.|這本書很適合你的程度。
+finger|n|手指|I cut my *finger*.|我割到手指了。
+hope|v|希望|I *hope* you like it.|希望你喜歡。
+coffee|n|咖啡|My father drinks *coffee* every morning.|我爸爸每天早上喝咖啡。
+pumpkin|n|南瓜|She made *pumpkin* soup.|她煮了南瓜湯。
+letter|n|信；字母|I wrote a *letter* to my friend.|我寫了一封信給朋友。
+bright|adj|明亮的|The room is *bright* in the morning.|這個房間早上很明亮。
+knock|v|敲|Someone is *knocking* on the door.|有人在敲門。
+hard|adj|困難的；硬的|This bread is too *hard* to eat.|這個麵包硬到沒辦法吃。
+early|adj|早的|You are *early* today.|你今天真早。
+upload|v|上傳|I *uploaded* the photos last night.|我昨晚上傳了照片。
+horse|n|馬|She rode a white *horse*.|她騎了一匹白馬。
+will|aux|將會|I *will* call you tomorrow.|我明天會打電話給你。
+item|n|項目；物品|How many *items* did you buy?|你買了幾樣東西？
+leave|v|離開；留下|The train *leaves* at six.|火車六點開。
+friendly|adj|友善的|The people here are very *friendly*.|這裡的人很友善。
+off|prep|離開；從……掉下|He fell *off* his bike.|他從腳踏車上摔下來。
+officer|n|警官；官員|Excuse me, *officer*.|警察先生，不好意思。
+stranger|n|陌生人|Don't talk to *strangers*.|不要跟陌生人說話。
+enjoy|v|享受；喜歡|I *enjoy* listening to music.|我喜歡聽音樂。
+short|adj|短的；矮的|Her hair is very *short*.|她的頭髮很短。
+place|n|地方|This is a great *place* to eat.|這是吃飯的好地方。
+but|conj|但是|It's small *but* very useful.|它很小，但是很有用。
+ghost|n|鬼|Do you believe in *ghosts*?|你相信有鬼嗎？
+map|n|地圖|Find Taiwan on the *map*.|在地圖上找出臺灣。
+farmer|n|農夫|The *farmer* gets up very early.|這位農夫很早起。
+pot|n|鍋子；壺|The soup is in the *pot*.|湯在鍋子裡。
+health|n|健康|Smoking is bad for your *health*.|抽菸有害健康。
+and|conj|和；而且|I have a cat *and* a dog.|我有一隻貓和一隻狗。
+cap|n|棒球帽；便帽|He always wears a blue *cap*.|他總是戴著藍色棒球帽。
+envelope|n|信封|Put the letter in the *envelope*.|把信放進信封裡。
+evening|n|傍晚；晚上|We take a walk in the *evening*.|我們傍晚會去散步。
+if|conj|如果|*If* it rains, we will stay home.|如果下雨，我們就待在家。
+motorcycle|n|機車；摩托車|You must wear a helmet on a *motorcycle*.|騎機車一定要戴安全帽。
+shine|v|發光；照耀|The sun is *shining*.|陽光普照。
+tidy|adj|整齊的|Keep your room *tidy*.|保持房間整齊。
+hike|v|健行|We *hiked* up the hill.|我們健行上山。
+guava|n|芭樂|*Guavas* are cheap this month.|這個月芭樂很便宜。
+classmate|n|同學|He is my new *classmate*.|他是我的新同學。
+chair|n|椅子|There is a cat on the *chair*.|椅子上有一隻貓。
+fork|n|叉子|I need a *fork* for my salad.|我需要一支叉子吃沙拉。
+kitchen|n|廚房|Something smells good in the *kitchen*.|廚房裡有東西好香。
+quiz|n|小考|We have a *quiz* every Monday.|我們每週一都有小考。
+apartment|n|公寓|We live in a small *apartment*.|我們住在一間小公寓裡。
+dress|n|洋裝|She wore a yellow *dress*.|她穿了一件黃色洋裝。
+fisherman|n|漁夫|The *fisherman* caught a big fish.|漁夫抓到一條大魚。
+mail|n|郵件|Is there any *mail* for me?|有我的信嗎？
+wide|adj|寬的|The river is very *wide*.|這條河很寬。
+bathroom|n|浴室；廁所|Where is the *bathroom*?|廁所在哪裡？
+too|adv|也；太|I like cats, *too*.|我也喜歡貓。
+grow|v|成長；種植|Children *grow* so fast.|孩子長得真快。
+paper|n|紙；報告|This bag is made of *paper*.|這個袋子是紙做的。
+yummy|adj|好吃的|This cake is so *yummy*!|這個蛋糕好好吃！
+card|n|卡片；紙牌|I made a birthday *card* for Dad.|我做了一張生日卡給爸爸。
+wake|v|醒來；叫醒|I *wake* up at six every day.|我每天六點起床。
+thick|adj|厚的；濃的|That dictionary is very *thick*.|那本字典很厚。
+fine|adj|很好的；沒問題的|I'm *fine*, thank you.|我很好，謝謝。
+salesman|n|推銷員；業務員|The *salesman* showed us a new car.|業務員向我們介紹一輛新車。
+snowy|adj|下雪的；多雪的|It was a cold, *snowy* day.|那是寒冷的下雪天。
+metro|n|地鐵；捷運|We took the *metro* to the zoo.|我們搭捷運去動物園。
+class|n|班級；課|Our *class* has thirty students.|我們班有三十個學生。
+always|adv|總是|He is *always* late.|他總是遲到。
+along|prep|沿著|We walked *along* the river.|我們沿著河走。
+before|prep|在……之前|Wash your hands *before* dinner.|晚餐前要洗手。
+pants|n|長褲|These *pants* are too long.|這條長褲太長了。
+desk|n|書桌|My *desk* is next to the window.|我的書桌在窗戶旁邊。
+yesterday|adv|昨天|I was sick *yesterday*.|我昨天生病了。
+listen|v|聽|*Listen* to me carefully.|仔細聽我說。
+delicious|adj|美味的|The noodles are *delicious*.|這碗麵很好吃。
+boat|n|小船|We took a *boat* to the island.|我們搭船到島上。
+piano|n|鋼琴|She plays the *piano* every day.|她每天彈鋼琴。
+bug|n|蟲子|There's a *bug* in my soup!|我的湯裡有蟲！
+hamburger|n|漢堡|He ate three *hamburgers*!|他吃了三個漢堡！
+second|adj|第二的|This is my *second* cup of tea.|這是我的第二杯茶。
+chocolate|n|巧克力|She gave me a box of *chocolates*.|她送我一盒巧克力。
+church|n|教堂|They go to *church* every Sunday.|他們每週日上教堂。
+ruler|n|尺|Draw the line with a *ruler*.|用尺畫這條線。
+soccer|n|足球|They play *soccer* on weekends.|他們週末踢足球。
+notebook|n|筆記本|Write it down in your *notebook*.|把它寫在筆記本裡。
+ring|n|戒指|He gave her a *ring*.|他送她一枚戒指。
+cousin|n|堂（表）兄弟姊妹|My *cousin* is the same age as me.|我表弟跟我同年。
+see|v|看見|I can *see* the sea from here.|我從這裡看得到海。
+sentence|n|句子|Make a *sentence* with this word.|用這個字造一個句子。
+teacher|n|老師|Our *teacher* is very nice.|我們老師人很好。
+throw|v|丟；投|*Throw* the ball to me.|把球丟給我。
+say|v|說|What did you *say*?|你說什麼？
+art|n|藝術；美術|We have *art* class on Monday.|我們星期一有美術課。
+tooth|n|牙齒|The little boy lost a *tooth*.|小男孩掉了一顆牙。
+east|n|東方；東邊|The sun comes up in the *east*.|太陽從東方升起。
+tomorrow|adv|明天|See you *tomorrow*.|明天見。
+picnic|n|野餐|We had a *picnic* in the park.|我們在公園野餐。
+table|n|桌子|Dinner is on the *table*.|晚餐在桌上了。
+skirt|n|裙子|Her *skirt* is black.|她的裙子是黑色的。
+check|v|檢查；確認|*Check* your answers again.|再檢查一次答案。
+pack|v|打包|Did you *pack* your bag?|你打包好行李了嗎？
+sleep|v|睡覺|Cats *sleep* a lot.|貓很會睡。
+dish|n|盤子；菜餚|It's your turn to wash the *dishes*.|輪到你洗碗了。
+rule|n|規則|It is against the *rules*.|這樣違反規則。
+pear|n|梨子|Would you like a *pear*?|你要吃梨子嗎？
+without|prep|沒有|I can't live *without* music.|沒有音樂我活不下去。
+number|n|數字；號碼|What is your phone *number*?|你的電話號碼是幾號？
+road|n|道路|This *road* is very narrow.|這條路很窄。
+while|conj|當……的時候|He called *while* I was sleeping.|我在睡覺的時候他打電話來。
+study|v|讀書；研究|I have to *study* tonight.|我今晚必須讀書。
+ice cream|n|冰淇淋|Let's get some *ice cream*.|我們去買冰淇淋吧。
+spring|n|春天|Flowers bloom in *spring*.|花在春天綻放。
+really|adv|真的；非常|I *really* like this song.|我真的很喜歡這首歌。
+engineer|n|工程師|My uncle is an *engineer*.|我叔叔是工程師。
+telephone|n|電話|The *telephone* is ringing.|電話在響。
+bear|n|熊|The *bear* sleeps all winter.|熊整個冬天都在睡覺。
+already|adv|已經|I have *already* eaten.|我已經吃過了。
+island|n|島嶼|Taiwan is a beautiful *island*.|臺灣是一座美麗的島嶼。
+beside|prep|在……旁邊|She sat *beside* me.|她坐在我旁邊。
+gray|adj|灰色的|The sky turned *gray*.|天空變成灰色了。
+foot|n|腳；英尺|My left *foot* hurts.|我的左腳好痛。
+floor|n|地板；樓層|The cat is lying on the *floor*.|貓躺在地板上。
+tiger|n|老虎|The *tiger* is a dangerous animal.|老虎是危險的動物。
+put|v|放|*Put* your bag on the chair.|把包包放在椅子上。
+between|prep|在（兩者）之間|I sit *between* Tom and Amy.|我坐在 Tom 和 Amy 中間。
+clean|adj|乾淨的|Are your hands *clean*?|你的手乾淨嗎？
+fries|n|薯條|I'll have a burger and *fries*.|我要一個漢堡和薯條。
+snack|n|點心；零食|I need a *snack* after school.|放學後我需要吃點心。
+bee|n|蜜蜂|*Bees* make honey.|蜜蜂會製造蜂蜜。
+kill|v|殺死|The cold weather *killed* the plants.|寒冷的天氣凍死了這些植物。
+snake|n|蛇|I'm afraid of *snakes*.|我怕蛇。
+PE|n|體育課|We have *PE* on Friday.|我們星期五有體育課。
+blind|adj|失明的|The dog helps the *blind* man.|那隻狗幫助那位失明的男子。
+cute|adj|可愛的|Your cat is so *cute*!|你的貓好可愛！
+wallet|n|皮夾|I left my *wallet* at home.|我把皮夾忘在家裡了。
+somewhere|adv|在某處|I left my phone *somewhere*.|我把手機忘在某個地方了。
+real|adj|真的；真實的|Is that a *real* dog?|那是真的狗嗎？
+bridge|n|橋|Walk across the *bridge*.|走過那座橋。
+pizza|n|披薩|Let's order a *pizza*.|我們點一個披薩吧。
+department store|n|百貨公司|The *department store* is having a big sale.|百貨公司正在大特價。
+shorts|n|短褲|I wear *shorts* in summer.|我夏天穿短褲。
+king|n|國王|The *king* had three sons.|國王有三個兒子。
+into|prep|進入|She walked *into* the room.|她走進房間。
+think|v|想；認為|I *think* he is right.|我覺得他是對的。
+page|n|頁|Turn to *page* twenty.|翻到第二十頁。
+half|n|一半|I ate *half* of the pizza.|我吃了一半的披薩。
+sky|n|天空|The *sky* turned dark.|天空變暗了。
+bread|n|麵包|The *bread* just came out of the oven.|麵包剛出爐。
+grape|n|葡萄|These *grapes* are very sweet.|這些葡萄很甜。
+kick|v|踢|He *kicked* the ball to me.|他把球踢給我。
+inch|n|英寸|This is a ten-*inch* pizza.|這是十吋的披薩。
+left|n|左邊|The bank is on your *left*.|銀行在你的左手邊。
+happen|v|發生|What *happened* to your arm?|你的手臂怎麼了？
+wife|n|妻子|His *wife* is from Japan.|他太太是日本人。
+living room|n|客廳|We watch TV in the *living room*.|我們在客廳看電視。
+must|aux|必須|You *must* finish your homework first.|你必須先寫完功課。
+heavy|adj|重的|This bag is too *heavy*.|這個袋子太重了。
+hot|adj|熱的；燙的|It's so *hot* today!|今天好熱！
+small|adj|小的|The shirt is too *small* for me.|這件襯衫對我來說太小了。
+package|n|包裹|There is a *package* for you.|有你的包裹。
+boss|n|老闆；主管|My *boss* is very kind.|我的老闆人很好。
+bat|n|蝙蝠；球棒|*Bats* come out at night.|蝙蝠在夜晚出沒。
+pipe|n|水管；管子|Water is coming out of the *pipe*.|水從管子裡流出來。
+fast|adj|快的|He is a *fast* runner.|他跑得很快。
+swim|v|游泳|I can't *swim*.|我不會游泳。
+noon|n|中午|We eat lunch at *noon*.|我們中午吃午餐。
+win|v|贏|I hope we *win* the game.|我希望我們贏得比賽。
+since|prep|自從|I have lived here *since* 2020.|我從 2020 年就住在這裡。
+only|adv|只有|I *only* have ten dollars.|我只有十塊錢。
+fresh|adj|新鮮的|The fruit here is very *fresh*.|這裡的水果很新鮮。
+learn|v|學習|I want to *learn* French.|我想學法文。
+lie|v|說謊；躺|Don't *lie* to me.|別對我說謊。
+other|adj|其他的|Where are the *other* students?|其他學生在哪裡？
+rain|n|雨|We stayed home because of the *rain*.|因為下雨，我們待在家裡。
+plan|v|計畫；打算|We *plan* to visit Japan.|我們打算去日本玩。
+hide|v|躲藏；隱藏|The cat is *hiding* under the bed.|貓躲在床底下。
+leg|n|腿|My *legs* are tired.|我的腿好痠。
+dead|adj|死的|The flowers are *dead*.|這些花都枯死了。
+ticket|n|票|I bought two movie *tickets*.|我買了兩張電影票。
+fail|v|失敗；不及格|I don't want to *fail* the test.|我不想考不及格。
+soup|n|湯|This *soup* is too hot.|這碗湯太燙了。
+Christmas|n|聖誕節|What do you want for *Christmas*?|你聖誕節想要什麼？
+pink|adj|粉紅色的|She has a *pink* bag.|她有一個粉紅色的包包。
+bed|n|床|It's time for *bed*.|該上床睡覺了。
+knife|n|刀子|Cut the apple with a *knife*.|用刀子切蘋果。
+holiday|n|假日；節日|Is tomorrow a *holiday*?|明天放假嗎？
+shop|n|商店|That little *shop* sells flowers.|那間小店賣花。
+probably|adv|很可能|It will *probably* rain.|很可能會下雨。
+cookie|n|餅乾|These *cookies* are still warm.|這些餅乾還是熱的。
+oil|n|油|Put a little *oil* in the pan.|在鍋子裡放一點油。
+headache|n|頭痛|I have a *headache*.|我頭痛。
+rat|n|大老鼠|A *rat* ran across the kitchen.|一隻大老鼠跑過廚房。
+full|adj|滿的；飽的|I'm *full*. I can't eat any more.|我飽了，吃不下了。
+toe|n|腳趾|You stepped on my *toe*!|你踩到我的腳趾了！
+lake|n|湖|We walked around the *lake*.|我們繞著湖散步。
+because|conj|因為|I was late *because* I missed the bus.|因為沒趕上公車，我遲到了。
+rose|n|玫瑰|He gave her a red *rose*.|他送她一朵紅玫瑰。
+through|prep|穿過|We walked *through* the park.|我們穿過公園。
+mean|v|意思是；意指|What does this word *mean*?|這個字是什麼意思？
+after|prep|在……之後|Let's play *after* school.|我們放學後去玩吧。
+person|n|人|He is a very kind *person*.|他是非常善良的人。
+lamp|n|檯燈；燈|Turn on the *lamp*, please.|請打開檯燈。
+tonight|adv|今晚|What's on TV *tonight*?|今晚電視播什麼？
+dining room|n|飯廳|We eat dinner in the *dining room*.|我們在飯廳吃晚餐。
+scooter|n|滑板車；速克達|She goes to work by *scooter*.|她騎速克達上班。
+rest|v|休息|You should *rest* for a few days.|你應該休息幾天。
+thousand|num|千|This phone costs ten *thousand* dollars.|這支手機要一萬元。
+eleven|num|十一|My brother is *eleven* years old.|我弟弟十一歲。
+one|num|一|I have *one* brother.|我有一個弟弟。
+June|n|六月|School ends in *June*.|學期在六月結束。
+these|det|這些|*These* are my books.|這些是我的書。
+much|det|許多（不可數）|I don't have *much* time.|我沒有很多時間。
+seven|num|七|There are *seven* days in a week.|一星期有七天。
+May|n|五月|Mother's Day is in *May*.|母親節在五月。
+be|aux|是；成為|I want to *be* a singer.|我想成為歌手。
+whose|pron|誰的|*Whose* bag is this?|這是誰的包包？
+that|det|那個|What is *that*?|那是什麼？
+fifteen|num|十五|The bus comes every *fifteen* minutes.|公車每十五分鐘一班。
+ninety|num|九十|She got *ninety* on the quiz.|她小考考九十分。
+eighteen|num|十八|You can drive when you are *eighteen*.|你十八歲就可以開車。
+April|n|四月|It rains a lot in *April*.|四月常下雨。
+we|pron|我們|*We* are in the same class.|我們同班。
+Tuesday|n|星期二|We have PE on *Tuesday*.|我們星期二有體育課。
+six|num|六|School ends at *six*.|學校六點放學。
+zero|num|零|It is *zero* degrees outside.|外面是零度。
+Taiwan|n|臺灣|I was born in *Taiwan*.|我在臺灣出生。
+those|det|那些|Who are *those* people?|那些人是誰？
+January|n|一月|*January* is the first month of the year.|一月是一年的第一個月。
+million|num|百萬|Two *million* people live in this city.|這座城市住了兩百萬人。
+Mrs.|n|太太；夫人|*Mrs.* Chen has two sons.|陳太太有兩個兒子。
+black|adj|黑色的|My cat is *black*.|我的貓是黑色的。
+two|num|二|*Two* tickets, please.|請給我兩張票。
+less|det|較少的（不可數）|You should eat *less* sugar.|你應該少吃點糖。
+you|pron|你；你們|Are *you* ready?|你準備好了嗎？
+boy|n|男孩|The *boy* is playing with a ball.|那個男孩在玩球。
+a little|det|一點點（不可數）|I speak *a little* Japanese.|我會說一點點日文。
+four|num|四|A dog has *four* legs.|狗有四條腿。
+it|pron|它；牠|I like *it* very much.|我非常喜歡它。
+come|v|來|*Come* here and look at this.|過來看看這個。
+forty|num|四十|There are *forty* chairs in the room.|房間裡有四十張椅子。
+Miss|n|小姐（未婚）|*Miss* Lin is our new teacher.|林小姐是我們的新老師。
+father|n|父親；爸爸|My *father* is a good cook.|我爸爸很會煮菜。
+all|det|所有的；全部|*All* the students are here.|所有學生都到了。
+hi|int|嗨|*Hi*, my name is Ken.|嗨，我叫 Ken。
+Ms.|n|女士|*Ms.* Lee is on the phone.|李女士正在講電話。
+she|pron|她|*She* is my teacher.|她是我的老師。
+U.S.A.|n|美利堅合眾國|My cousin studies in the *U.S.A.*|我表哥在美國念書。
+five|num|五|Give me *five* minutes.|給我五分鐘。
+July|n|七月|We went to Japan in *July*.|我們七月去了日本。
+Monday|n|星期一|I don't like *Monday* mornings.|我不喜歡星期一早上。
+thirty|num|三十|The class is *thirty* minutes long.|這堂課有三十分鐘。
+no|adv|不；沒有|*No*, thank you.|不用了，謝謝。
+mother|n|母親；媽媽|My *mother* works in a hospital.|我媽媽在醫院工作。
+March|n|三月|My birthday is in *March*.|我的生日在三月。
+man|n|男人|Who is that *man*?|那個男人是誰？
+everything|pron|每件事；一切|*Everything* will be fine.|一切都會沒事的。
+yes|adv|是；好|*Yes*, I can help you.|好，我可以幫你。
+good-bye|int|再見|She said *good-bye* and left.|她說了再見就離開了。
+go|v|去|We *go* to school by bus.|我們搭公車上學。
+not|adv|不；沒有|I am *not* hungry.|我不餓。
+any|det|任何的|Do you have *any* questions?|你有任何問題嗎？
+I|pron|我|*I* am a student.|我是學生。
+twenty|num|二十|The book has *twenty* pages.|這本書有二十頁。
+hundred|num|百|There are two *hundred* students here.|這裡有兩百個學生。
+white|adj|白色的|The dog has *white* feet.|那隻狗的腳是白色的。
+R.O.C.|n|中華民國|*R.O.C.* is short for Republic of China.|R.O.C. 是中華民國的英文縮寫。
+more|det|更多的|Would you like some *more* tea?|你想再喝點茶嗎？
+nineteen|num|十九|My sister is *nineteen* years old.|我姊姊十九歲。
+green|adj|綠色的|The leaves are *green*.|葉子是綠色的。
+Wednesday|n|星期三|I have piano class on *Wednesday*.|我星期三有鋼琴課。
+ten|num|十|We waited for *ten* minutes.|我們等了十分鐘。
+book|n|書|This *book* is about cats.|這本書是關於貓的。
+September|n|九月|School starts in *September*.|學校九月開學。
+October|n|十月|Halloween is in *October*.|萬聖節在十月。
+everyone|pron|每個人|*Everyone* likes ice cream.|每個人都喜歡冰淇淋。
+eighty|num|八十|I got *eighty* on the test.|我考試考八十分。
+someone|pron|某人；有人|*Someone* took my umbrella.|有人拿走了我的雨傘。
+February|n|二月|*February* is the shortest month.|二月是最短的月份。
+both|det|兩者都|*Both* of my parents work.|我爸媽兩人都在工作。
+thirteen|num|十三|She is *thirteen* years old.|她十三歲。
+have|v|有；吃|I *have* two cats.|我有兩隻貓。
+hey|int|嘿|*Hey*! Wait for me!|嘿！等等我！
+most|det|大部分的；最多的|*Most* students like this teacher.|大部分的學生喜歡這位老師。
+hello|int|哈囉；你好|*Hello*, may I speak to Amy?|喂，我找 Amy。
+what|pron|什麼|*What* is your favorite food?|你最喜歡的食物是什麼？
+eight|num|八|The shop opens at *eight*.|那家店八點開門。
+each|det|每一個（各自）|*Each* student has a book.|每個學生各有一本書。
+seventy|num|七十|My grandfather is *seventy*.|我爺爺七十歲。
+few|det|很少（可數）|*Few* people know this place.|很少人知道這個地方。
+November|n|十一月|The weather is cool in *November*.|十一月天氣涼爽。
+nobody|pron|沒有人|*Nobody* knows the answer.|沒有人知道答案。
+sixty|num|六十|An hour has *sixty* minutes.|一小時有六十分鐘。
+a few|det|幾個；一些（可數）|I have *a few* questions.|我有幾個問題。
+America|n|美國；美洲|He is from *America*.|他來自美國。
+nine|num|九|He goes to bed at *nine*.|他九點上床睡覺。
+another|det|另一個；再一個|Can I have *another* cookie?|我可以再吃一塊餅乾嗎？
+the|det|這個；那個（特定的）|Please close *the* door.|請把門關上。
+OK|adj|可以的；沒問題的|Is everything *OK*?|一切都還好嗎？
+anyone|pron|任何人|Is *anyone* home?|有人在家嗎？
+a/an|det|一個|I have *a* dog and an old cat.|我有一隻狗和一隻老貓。
+Saturday|n|星期六|I sleep late on *Saturday*.|我星期六會睡晚一點。
+twelve|num|十二|There are *twelve* months in a year.|一年有十二個月。
+this|det|這個|*This* is my sister.|這是我妹妹。
+fourteen|num|十四|There are *fourteen* girls in my class.|我們班有十四個女生。
+can|aux|能；會|She *can* speak three languages.|她會說三種語言。
+nothing|pron|沒有東西；沒什麼|There is *nothing* in the box.|箱子裡什麼都沒有。
+which|pron|哪一個|*Which* one do you want?|你要哪一個？
+seventeen|num|十七|I found *seventeen* mistakes.|我找到十七個錯誤。
+girl|n|女孩|The *girl* in red is my cousin.|穿紅衣服的女孩是我表妹。
+sixteen|num|十六|My cousin just turned *sixteen*.|我表哥剛滿十六歲。
+pen|n|原子筆；鋼筆|Write your name with a *pen*.|請用原子筆寫名字。
+Sunday|n|星期日|We visit Grandma every *Sunday*.|我們每週日去看奶奶。
+China|n|中國|*China* is a very large country.|中國是很大的國家。
+something|pron|某事；某物|I have *something* to tell you.|我有事要告訴你。
+yellow|adj|黃色的|Bananas are *yellow*.|香蕉是黃色的。
+woman|n|女人|That *woman* is my teacher.|那位女士是我的老師。
+some|det|一些|I need *some* help.|我需要一些幫忙。
+do|v|做|What did you *do* yesterday?|你昨天做了什麼？
+dog|n|狗|I walk my *dog* every evening.|我每天傍晚遛狗。
+December|n|十二月|Christmas is in *December*.|聖誕節在十二月。
+every|det|每一個|I drink milk *every* day.|我每天喝牛奶。
+Thursday|n|星期四|The test is on *Thursday*.|考試在星期四。
+red|adj|紅色的|Stop when the light is *red*.|紅燈時要停下來。
+cat|n|貓|My *cat* likes to sleep on my bed.|我的貓喜歡睡在我床上。
+he|pron|他|*He* is my best friend.|他是我最好的朋友。
+anything|pron|任何事物|I didn't say *anything*.|我什麼都沒說。
+who|pron|誰|*Who* is that boy?|那個男孩是誰？
+several|det|幾個；數個|I called you *several* times.|我打了好幾次電話給你。
+they|pron|他們；她們；它們|*They* are my classmates.|他們是我的同學。
+August|n|八月|Father's Day in Taiwan is in *August*.|臺灣的父親節在八月。
+three|num|三|A triangle has *three* sides.|三角形有三個邊。
+fifty|num|五十|This pen costs *fifty* dollars.|這支筆要五十元。
+many|det|許多（可數）|How *many* books do you have?|你有多少本書？
+Mr.|n|先生|*Mr.* Wang lives next door.|王先生住在隔壁。
+Friday|n|星期五|Let's see a movie on *Friday*.|我們星期五去看電影吧。
+blue|adj|藍色的|The sky is *blue*.|天空是藍色的。`},
+{id:'b',name:'單字表 B',sub:'高中程度（測試用）',raw:`achieve|v|達成|She worked hard to *achieve* her goal.|她努力達成自己的目標。
+ancient|adj|古老的；古代的|We visited an *ancient* city in Italy.|我們參觀了義大利的一座古城。
+approach|v|接近；靠近|A stranger *approached* me at the station.|車站裡有個陌生人向我走來。
+benefit|n|好處；益處|Regular exercise has many *benefits*.|規律運動有很多好處。
+challenge|n|挑戰|Learning a new language is a real *challenge*.|學新語言是一大挑戰。
+complain|v|抱怨|He always *complains* about the food.|他老是抱怨食物不好吃。
+creative|adj|有創意的|This job needs *creative* people.|這份工作需要有創意的人。
+culture|n|文化|I am interested in Japanese *culture*.|我對日本文化很感興趣。
+depend|v|取決於；依靠|It *depends* on the weather.|這要看天氣而定。
+encourage|v|鼓勵|My teacher *encouraged* me to try again.|老師鼓勵我再試一次。
+environment|n|環境|We must protect the *environment*.|我們必須保護環境。
+gradually|adv|逐漸地|The rain *gradually* stopped.|雨漸漸停了。
+improve|v|改善；進步|Your English has *improved* a lot.|你的英文進步很多。
+influence|n|影響|Friends have a strong *influence* on us.|朋友對我們有很大的影響。
+obvious|adj|明顯的|It was *obvious* that he was lying.|他顯然在說謊。
+patient|adj|有耐心的|Be *patient* with your little sister.|對你妹妹要有耐心。
+reduce|v|減少|We should *reduce* plastic waste.|我們應該減少塑膠垃圾。
+require|v|需要；要求|This game *requires* four players.|這個遊戲需要四個人玩。
+suffer|v|受苦；罹患|She *suffers* from bad headaches.|她飽受嚴重頭痛之苦。
+talent|n|才華；天分|He has a *talent* for drawing.|他很有畫畫的天分。`},
+{id:'c',name:'單字表 C',sub:'多益程度（測試用）',raw:`invoice|n|發票；請款單|Please send the *invoice* by Friday.|請在星期五前寄出請款單。
+deadline|n|截止期限|The *deadline* for the report is Monday.|這份報告的截止日是星期一。
+colleague|n|同事|I had lunch with my *colleagues*.|我跟同事一起吃了午餐。
+contract|n|合約|Both sides signed the *contract*.|雙方都簽了合約。
+delivery|n|遞送；送貨|We offer free *delivery* on large orders.|大量訂購享免費送貨。
+departure|n|出發；離開|The *departure* time has changed.|出發時間改了。
+employee|n|員工|The company has fifty *employees*.|這間公司有五十名員工。
+refund|n|退款|You can get a full *refund* within seven days.|七天內可以全額退款。
+schedule|n|時程表；行程|Let me check my *schedule* first.|我先看一下我的行程。
+shipment|n|運送的貨物|The *shipment* arrived two days late.|那批貨晚了兩天才到。
+warranty|n|保固|This laptop comes with a two-year *warranty*.|這台筆電有兩年保固。
+negotiate|v|協商；談判|They are *negotiating* a better price.|他們正在談更好的價格。
+postpone|v|延後|The meeting was *postponed* until next week.|會議延到下星期。
+attend|v|出席；參加|All managers must *attend* the training.|所有經理都必須參加培訓。
+approve|v|批准；核准|My boss *approved* the plan.|老闆批准了這個計畫。
+available|adj|有空的；可取得的|Are you *available* this afternoon?|你今天下午有空嗎？
+annual|adj|每年的；年度的|The *annual* party is in December.|年度派對在十二月舉行。
+temporary|adj|暫時的|This is only a *temporary* office.|這只是臨時辦公室。
+promptly|adv|立即地；準時地|She replied to my e-mail *promptly*.|她立刻回了我的電子郵件。
+budget|n|預算|We don't have the *budget* for new computers.|我們沒有買新電腦的預算。`}];
+for(const l of LISTS)l.words=l.raw.trim().split('\n').map(s=>{const [w,pos,zh,ex,exzh]=s.split('|');return{id:l.id+':'+w,w,pos,zh,ex,exzh}});
+// 老師可以調整的數字
+const NEW_PER_DAY=10, QUIZ_N=10, QUIZ_PASS=8, PER_TICKET=7;
+const POS={v:'v. 動詞',n:'n. 名詞',adj:'adj. 形容詞',adv:'adv. 副詞',prep:'prep. 介系詞',conj:'conj. 連接詞',pron:'pron. 代名詞',det:'限定詞',num:'數詞',aux:'助動詞',int:'感嘆詞'};
+const KEY='davin-vocab-v1',$=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// 一天從凌晨 4 點開始算，熬夜背也算同一天
+const today=()=>{const d=new Date(Date.now()-4*36e5);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const dstr=n=>{const d=new Date(n*864e5);return`${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}`};
+// lists[id]={cards,day}：每個單字表各記各的；獎章、貓咪券、連續天數、got（今天領過的獎章）是共用的
+const blank=()=>({v:2,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null});
+let store=true,S=blank();
+const valid=o=>o&&(o.v===1?o.cards&&typeof o.cards==='object':o.v===2&&o.lists&&typeof o.lists==='object')&&Array.isArray(o.tickets)&&Number.isFinite(o.medals);
+// 讀進度：只收認得的欄位。v1 是只有一個單字表的舊版，整份放進單字表 A
+function tidy(o){const s=blank(),src=o.v===1?{a:{cards:o.cards,day:o.day}}:o.lists;
+  for(const l of LISTS){const f=src[l.id];if(!f)continue;const t=s.lists[l.id];
+    for(const x of l.words){const c=f.cards?.[x.w];if(c&&[c.i,c.e,c.d,c.l].every(Number.isFinite))t.cards[x.w]={i:c.i,e:c.e,d:c.d,l:c.l}}
+    const D=f.day;if(D&&Number.isFinite(D.d))t.day={d:D.d,neu:+D.neu||0,rev:+D.rev||0,prac:+D.prac||0,quiz:+D.quiz||0}}
+  const G=o.v===1?o.day:o.got;if(G&&Number.isFinite(G.d))s.got={d:G.d,done:{...G.done}};
+  s.name=String(o.name||'').slice(0,20);s.medals=o.medals;s.streak=+o.streak||0;s.last=+o.last||0;if(s.lists[o.cur])s.cur=o.cur;
+  s.tickets=o.tickets.map(t=>({d:+t.d||0,n:+t.n||0,name:String(t.name||'')}));return s}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=tidy(o);localStorage.setItem(KEY+'-t','1')}catch{store=false}
+// 進度碼：D3.長度.基準日.其他資料.各表（每字 6 碼：間隔2 日期2 倍率1 忘記次數1；沒學過是 -）
+const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_~';
+const e2=n=>{n=Math.max(0,Math.min(4095,Math.round(n)));return B64[n>>6]+B64[n&63]},e1=n=>B64[Math.max(0,Math.min(63,Math.round(n)))],d2=(s,i)=>B64.indexOf(s[i])*64+B64.indexOf(s[i+1]);
+function enc(){const t=today(),{lists,...m}=S;m.days={};
+  const c=LISTS.map(l=>{const f=lists[l.id];m.days[l.id]=f.day;return l.id+':'+l.words.map(x=>{const k=f.cards[x.w];return k?e2(k.i)+e2(k.d-t+2048)+e1((k.e-1.3)*20)+e1(k.l):'-'}).join('').replace(/-+$/,'')}).join('.');
+  const b=t+'.'+btoa(unescape(encodeURIComponent(JSON.stringify(m)))).replace(/=+$/,'')+'.'+c;return'D3.'+b.length+'.'+b}
+function dec(s){s=s.replace(/\s+/g,'');if(!s.startsWith('D3.'))return JSON.parse(decodeURIComponent(escape(atob(s))));
+  const [,n,t,m,...c]=s.split('.');if(s.length-4-n.length!==+n)return null;const o=JSON.parse(decodeURIComponent(escape(atob(m))));o.lists={};
+  for(const y of c){const [id,v]=y.split(':'),l=LISTS.find(l=>l.id===id);if(!l)continue;const cards={};let i=0;
+    for(const x of l.words){if(i>=v.length)break;if(v[i]==='-'){i++;continue}cards[x.w]={i:d2(v,i),d:d2(v,i+2)-2048+ +t,e:1.3+B64.indexOf(v[i+4])/20,l:B64.indexOf(v[i+5])};i+=6}
+    o.lists[id]={cards,day:o.days?.[id]}}return o}
+const L=()=>S.lists[S.cur],list0=()=>LISTS.find(l=>l.id===S.cur);
+let W=list0().words;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{store=false}};
+const roll=()=>{const t=today();if(L().day?.d!==t)L().day={d:t,neu:0,rev:0,prac:0,quiz:0};if(S.got?.d!==t)S.got={d:t,done:{}}};
+const learned=l=>Object.keys(S.lists[l.id].cards).length,total=()=>LISTS.reduce((n,l)=>n+learned(l),0);
+const seen=()=>W.filter(x=>L().cards[x.w]),unseen=()=>W.filter(x=>!L().cards[x.w]);
+const due=()=>seen().filter(x=>L().cards[x.w].d<=today());
+const newLeft=()=>Math.min(Math.max(0,NEW_PER_DAY-L().day.neu),unseen().length);
+
+/* 間隔複習：i=間隔天數（0=今天還要再看），e=倍率，d=下次日期，l=忘記次數 */
+function next(c,r){
+  const o={i:c?.i||0,e:c?.e||2.5,l:c?.l||0};
+  if(r===0){if(o.i>0){o.l++;o.e=Math.max(1.3,o.e-.2)}o.i=0}
+  else if(!o.i)o.i=[0,0,1,3][r];
+  else{const h=Math.max(o.i+1,Math.round(o.i*1.2)),g=Math.max(h+1,Math.round(o.i*o.e)),z=Math.max(g+1,Math.round(o.i*o.e*1.3));
+    if(r===1)o.e=Math.max(1.3,o.e-.15);if(r===3)o.e+=.15;o.i=Math.min(180,[0,h,g,z][r])}
+  o.d=today()+o.i;return o}
+
+function tasks(){roll();const D=L().day,left=unseen().length,fin=!left&&!D.neu,todo=due().length+newLeft();
+  const goal=Math.min(NEW_PER_DAY,left+D.neu);
+  return[fin?{k:'a',t:'多練 10 張最不熟的字',p:`${Math.min(10,D.prac)}/10`,ok:D.prac>=10}:{k:'a',t:`學 ${goal} 個新單字`,p:`${Math.min(goal,D.neu)}/${goal}`,ok:D.neu>=goal},
+    {k:'b',t:'把今天的卡片全部清完',p:todo?`剩 ${todo} 張`:'清空',ok:!todo&&D.neu+D.rev+D.prac>0},
+    {k:'c',t:`小測驗 ${QUIZ_N} 題答對 ${QUIZ_PASS} 題`,p:D.quiz?`最高 ${D.quiz} 題`:'還沒考',ok:D.quiz>=QUIZ_PASS}]}
+function award(){let n=0;for(const t of tasks())if(t.ok&&!S.got.done[t.k]){S.got.done[t.k]=1;S.medals++;n++}
+  if(n){const d=L().day.d;if(S.last!==d){S.streak=S.last===d-1?S.streak+1:1;S.last=d}
+    toast(`拿到 ${n} 枚獎章！`+(avail()>=PER_TICKET?'可以換貓咪券了':''))}save()}
+const avail=()=>S.medals-PER_TICKET*S.tickets.length;
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)};
+
+/* 美式發音：預錄檔，每台裝置聽起來都一樣 */
+const synth=window.speechSynthesis;try{synth?.getVoices()}catch{}
+const AU=new Audio(),clip={};let want='';
+// 每 10 個字的發音併成一個檔；VO[表:單字]=[檔名, 單字起點, 單字終點（例句起點）, 例句終點]，單位是位元組
+const VO={"b:achieve":["voice-b1",0,6717,19338],"b:ancient":["voice-b1",19338,25479,40116],"b:approach":["voice-b1",40116,46545,62046],"b:benefit":["voice-b1",62046,68619,85416],"b:challenge":["voice-b1",85416,91557,108498],"b:complain":["voice-b1",108498,114927,128124],"b:creative":["voice-b1",128124,134697,148902],"b:culture":["voice-b1",148902,155043,170688],"b:depend":["voice-b1",170688,176829,186714],"b:encourage":["voice-b1",186714,193719,209652],"b:environment":["voice-b2",0,7725,19914],"b:gradually":["voice-b2",19914,26775,37668],"b:improve":["voice-b2",37668,44385,57294],"b:influence":["voice-b2",57294,64011,77928],"b:obvious":["voice-b2",77928,84501,97410],"b:patient":["voice-b2",97410,103551,116748],"b:reduce":["voice-b2",116748,123033,135078],"b:require":["voice-b2",135078,141363,154128],"b:suffer":["voice-b2",154128,159837,171738],"b:talent":["voice-b2",171738,177447,188484],"c:invoice":["voice-c1",0,6429,19914],"c:deadline":["voice-c1",19914,26055,39972],"c:colleague":["voice-c1",39972,45969,58014],"c:contract":["voice-c1",58014,64875,76920],"c:delivery":["voice-c1",76920,83061,99282],"c:departure":["voice-c1",99282,106287,118476],"c:employee":["voice-c1",118476,125193,137670],"c:refund":["voice-c1",137670,143955,160464],"c:schedule":["voice-c1",160464,166605,179082],"c:shipment":["voice-c1",179082,185367,198276],"c:warranty":["voice-c2",0,6573,22506],"c:negotiate":["voice-c2",22506,30087,44004],"c:postpone":["voice-c2",44004,51297,66366],"c:attend":["voice-c2",66366,72363,87432],"c:approve":["voice-c2",87432,94005,104898],"c:available":["voice-c2",104898,111327,123084],"c:annual":["voice-c2",123084,128793,141990],"c:temporary":["voice-c2",141990,148707,161760],"c:promptly":["voice-c2",161760,168189,181962],"c:budget":["voice-c2",181962,187959,202164],"a:believe":["a1",0,6141,16314],"a:borrow":["a1",16314,22167,32052],"a:lend":["a1",32052,37617,47790],"a:dangerous":["a1",47790,54651,66984],"a:decide":["a1",66984,73269,87618],"a:enough":["a1",87618,93183,102924],"a:experience":["a1",102924,110361,125574],"a:famous":["a1",125574,131715,144480],"a:favorite":["a1",144480,150765,162378],"a:follow":["a1",162378,168087,180420],"a:invite":["a1",180420,186849,203502],"a:knowledge":["a1",203502,209787,221112],"a:language":["a1",221112,227541,239874],"a:lonely":["a1",239874,245871,258780],"a:neighbor":["a1",258780,264345,275382],"a:notice":["a1",275382,281667,293424],"a:polite":["a1",293424,299421,311178],"a:prepare":["a1",311178,317319,331524],"a:problem":["a1",331524,337521,349854],"a:quiet":["a1",349854,355563,367896],"a:remember":["a2",0,5997,16602],"a:forget":["a2",16602,22599,35796],"a:share":["a2",35796,40929,51678],"a:strange":["a2",51678,58251,70872],"a:successful":["a2",70872,77877,91506],"a:surprise":["a2",91506,98223,109836],"a:terrible":["a2",109836,115401,128166],"a:trouble":["a2",128166,133731,144768],"a:understand":["a2",144768,152061,163242],"a:useful":["a2",163242,169383,179844],"a:abroad":["a2",179844,186273,198462],"a:agree":["a2",198462,204459,212328],"a:allow":["a2",212328,217893,229218],"a:almost":["a2",229218,235647,245820],"a:appear":["a2",245820,251529,264582],"a:attack":["a2",264582,270723,282624],"a:bored":["a2",282624,288333,302106],"a:weather":["a2",302106,307383,317124],"a:weekend":["a2",317124,323697,336750],"a:worry":["a2",336750,342171,352632],"a:boring":["a3",0,5853,22650],"a:celebrate":["a3",22650,29367,40836],"a:chance":["a3",40836,46689,58302],"a:choose":["a3",58302,64443,76632],"a:collect":["a3",76632,82629,93090],"a:comfortable":["a3",93090,99375,112716],"a:common":["a3",112716,118425,130902],"a:convenient":["a3",130902,137907,153120],"a:correct":["a3",153120,159261,169002],"a:cover":["a3",169002,174423,184596],"a:dictionary":["a3",184596,191313,203214],"a:difficult":["a3",203214,209931,222120],"a:excellent":["a3",222120,228549,239442],"a:excited":["a3",239442,246159,259356],"a:exciting":["a3",259356,266361,276246],"a:expect":["a3",276246,283107,294432],"a:expensive":["a3",294432,301725,315930],"a:explain":["a3",315930,322791,334116],"a:finally":["a3",334116,340257,352158],"a:foreign":["a3",352158,358011,370344],"a:garbage":["a4",0,6285,17754],"a:healthy":["a4",17754,23319,36804],"a:hobby":["a4",36804,42369,54702],"a:honest":["a4",54702,60699,73176],"a:hospital":["a4",73176,79749,93234],"a:hurry":["a4",93234,98655,110844],"a:important":["a4",110844,117849,131478],"a:interested":["a4",131478,138483,149520],"a:interview":["a4",149520,156093,168714],"a:knee":["a4",168714,173847,184020],"a:lazy":["a4",184020,190017,201198],"a:library":["a4",201198,207771,221688],"a:matter":["a4",221688,227109,237570],"a:medicine":["a4",237570,243999,256908],"a:mistake":["a4",256908,263337,273798],"a:modern":["a4",273798,279795,292704],"a:mountain":["a4",292704,299421,311898],"a:museum":["a4",311898,318471,330948],"a:noisy":["a4",330948,337089,348702],"a:newspaper":["a4",348702,355995,372792],"a:perhaps":["a5",0,6141,17178],"a:popular":["a5",17178,23751,36948],"a:possible":["a5",36948,43377,56286],"a:practice":["a5",56286,62715,76776],"a:price":["a5",76776,82629,94818],"a:proud":["a5",94818,100671,111420],"a:public":["a5",111420,117273,130758],"a:reach":["a5",130758,136467,146208],"a:relative":["a5",146208,153069,168858],"a:restaurant":["a5",168858,175863,189348],"a:save":["a5",189348,195057,208254],"a:serious":["a5",208254,214539,226728],"a:special":["a5",226728,232869,245778],"a:stomach":["a5",245778,251487,259932],"a:temple":["a5",259932,265641,277974],"a:traffic":["a5",277974,284115,296880],"a:umbrella":["a5",296880,303165,313194],"a:vacation":["a5",313194,320199,333972],"a:vegetable":["a5",333972,340545,353886],"a:wonderful":["a5",353886,360171,373512],"a:nail":["a6",0,5565,14586],"a:bag":["a6",14586,20007,28020],"a:however":["a6",28020,33585,50094],"a:here":["a6",50094,55083,63096],"a:tell":["a6",63096,68373,76098],"a:toy":["a6",76098,81231,93420],"a:dinner":["a6",93420,98697,106422],"a:list":["a6",106422,111699,123600],"a:lemon":["a6",123600,129165,139770],"a:typhoon":["a6",139770,146487,157956],"a:shape":["a6",157956,163377,177294],"a:sweet":["a6",177294,183003,193608],"a:good":["a6",193608,198885,207618],"a:truck":["a6",207618,212895,224220],"a:across":["a6",224220,230649,241830],"a:sure":["a6",241830,246963,255984],"a:bath":["a6",255984,261261,273594],"a:sometimes":["a6",273594,280311,291492],"a:face":["a6",291492,297201,307230],"a:shy":["a6",307230,312363,323976],"a:stamp":["a7",0,5709,16602],"a:play":["a7",16602,21879,30324],"a:beautiful":["a7",30324,36753,46638],"a:goose":["a7",46638,52203,62520],"a:word":["a7",62520,67941,77826],"a:butterfly":["a7",77826,84687,98460],"a:tennis":["a7",98460,104313,116214],"a:feed":["a7",116214,121779,131088],"a:singer":["a7",131088,136365,147114],"a:hat":["a7",147114,152247,160548],"a:well":["a7",160548,165537,173838],"a:baby":["a7",173838,179403,188712],"a:idea":["a7",188712,194709,204450],"a:build":["a7",204450,209871,220188],"a:plant":["a7",220188,225753,235206],"a:spend":["a7",235206,240915,250800],"a:like":["a7",250800,256077,266538],"a:loud":["a7",266538,272103,281988],"a:ant":["a7",281988,287265,297438],"a:science":["a7",297438,303579,316344],"a:nice":["a8",0,5565,14730],"a:homework":["a8",14730,21015,30612],"a:ham":["a8",30612,36033,45774],"a:airport":["a8",45774,52203,63528],"a:let":["a8",63528,68517,75378],"a:make":["a8",75378,81087,90252],"a:gram":["a8",90252,95961,106998],"a:jump":["a8",106998,112419,124608],"a:free":["a8",124608,130029,139770],"a:playground":["a8",139770,146487,158100],"a:rock":["a8",158100,163809,173982],"a:head":["a8",173982,178827,186840],"a:winter":["a8",186840,192837,204882],"a:cook":["a8",204882,210159,221916],"a:hour":["a8",221916,227193,237366],"a:stop":["a8",237366,242931,251664],"a:hen":["a8",251664,256941,267978],"a:should":["a8",267978,273111,282564],"a:funny":["a8",282564,287841,298878],"a:around":["a8",298878,304731,314472],"a:hill":["a9",0,5277,14298],"a:hold":["a9",14298,19863,27732],"a:interest":["a9",27732,34449,46782],"a:wave":["a9",46782,52491,63672],"a:earthquake":["a9",63672,70389,83442],"a:job":["a9",83442,89007,98316],"a:wear":["a9",98316,103305,112758],"a:seat":["a9",112758,118323,127776],"a:try":["a9",127776,133197,141210],"a:tie":["a9",141210,146487,157668],"a:live":["a9",157668,163089,170382],"a:child":["a9",170382,175947,186408],"a:chopsticks":["a9",186408,193557,203586],"a:sale":["a9",203586,208863,218748],"a:birthday":["a9",218748,225033,234630],"a:food":["a9",234630,240339,251520],"a:straight":["a9",251520,257517,266250],"a:poor":["a9",266250,271383,282132],"a:as":["a9",282132,286833,298158],"a:watch":["a9",298158,303867,315480],"a:office":["a10",0,6285,18330],"a:insect":["a10",18330,24615,35940],"a:group":["a10",35940,41505,51534],"a:actually":["a10",51534,58107,70728],"a:medium":["a10",70728,76869,86610],"a:drink":["a10",86610,92319,100476],"a:giant":["a10",100476,106473,118518],"a:basketball":["a10",118518,125667,136128],"a:steak":["a10",136128,141981,151866],"a:still":["a10",151866,157287,165588],"a:papaya":["a10",165588,172161,182334],"a:glad":["a10",182334,188043,198360],"a:below":["a10",198360,203925,214962],"a:plate":["a10",214962,220527,230556],"a:p.m.":["a10",230556,236553,254358],"a:mud":["a10",254358,259779,271248],"a:country":["a10",271248,277245,287130],"a:movie":["a10",287130,292839,304164],"a:lucky":["a10",304164,309729,318318],"a:bow":["a10",318318,323451,336216],"a:pull":["a11",0,5421,15882],"a:pray":["a11",15882,21303,32916],"a:married":["a11",32916,38625,54126],"a:shirt":["a11",54126,59691,69864],"a:never":["a11",69864,75285,86178],"a:screen":["a11",86178,92031,104652],"a:strong":["a11",104652,110505,120966],"a:spider":["a11",120966,127107,138144],"a:dozen":["a11",138144,143709,154170],"a:sharp":["a11",154170,159735,172500],"a:above":["a11",172500,178497,190110],"a:dear":["a11",190110,195243,205848],"a:body":["a11",205848,211557,222738],"a:download":["a11",222738,229023,241500],"a:bird":["a11",241500,246921,257958],"a:late":["a11",257958,263379,272832],"a:tree":["a11",272832,278109,288714],"a:gym":["a11",288714,293847,305892],"a:dot":["a11",305892,311457,323934],"a:big":["a11",323934,329067,339240],"a:pretty":["a12",0,5853,14154],"a:duck":["a12",14154,19575,30756],"a:cross":["a12",30756,36465,51678],"a:tip":["a12",51678,56811,68280],"a:thing":["a12",68280,73413,85170],"a:brown":["a12",85170,90879,100044],"a:mad":["a12",100044,105465,114630],"a:guitar":["a12",114630,120771,132960],"a:grandmother":["a12",132960,139533,152730],"a:line":["a12",152730,158295,167172],"a:cost":["a12",167172,173025,183054],"a:pair":["a12",183054,188331,198504],"a:belt":["a12",198504,204069,214242],"a:else":["a12",214242,219663,229980],"a:ugly":["a12",229980,235545,247734],"a:future":["a12",247734,254019,265632],"a:wrong":["a12",265632,271197,280650],"a:begin":["a12",280650,286359,296820],"a:up":["a12",296820,301665,310254],"a:behind":["a12",310254,316827,328872],"a:restroom":["a13",0,6573,19770],"a:bun":["a13",19770,25047,35508],"a:taxi":["a13",35508,41793,50958],"a:T-shirt":["a13",50958,57675,67848],"a:low":["a13",67848,72837,82722],"a:video":["a13",82722,88719,100332],"a:later":["a13",100332,105753,112470],"a:mind":["a13",112470,118323,128784],"a:city":["a13",128784,134061,145098],"a:home":["a13",145098,150519,160548],"a:glasses":["a13",160548,167265,179742],"a:window":["a13",179742,185595,195768],"a:chicken":["a13",195768,201765,212658],"a:ship":["a13",212658,217935,229548],"a:need":["a13",229548,234969,244278],"a:answer":["a13",244278,250131,258864],"a:badminton":["a13",258864,265869,279642],"a:trick":["a13",279642,285207,296244],"a:dry":["a13",296244,301665,312558],"a:brave":["a13",312558,318555,330456],"a:pleasure":["a14",0,5853,16026],"a:write":["a14",16026,21447,31620],"a:heart":["a14",31620,37185,48942],"a:salad":["a14",48942,54651,64968],"a:old":["a14",64968,70677,78690],"a:high":["a14",78690,83679,95580],"a:computer":["a14",95580,102153,113190],"a:again":["a14",113190,118899,127344],"a:square":["a14",127344,132909,143658],"a:house":["a14",143658,149367,160404],"a:team":["a14",160404,165825,174702],"a:over":["a14",174702,180123,192024],"a:spell":["a14",192024,197733,206898],"a:question":["a14",206898,213183,220764],"a:mouth":["a14",220764,226473,238374],"a:school":["a14",238374,244083,255696],"a:pin":["a14",255696,260829,273882],"a:market":["a14",273882,280167,292068],"a:rice":["a14",292068,298065,309534],"a:family":["a14",309534,315387,328728],"a:jacket":["a15",0,6141,15738],"a:example":["a15",15738,22311,32628],"a:right":["a15",32628,38049,44190],"a:guess":["a15",44190,49755,58920],"a:today":["a15",58920,64485,74226],"a:smile":["a15",74226,80223,88668],"a:sign":["a15",88668,94089,106134],"a:south":["a15",106134,111843,122160],"a:height":["a15",122160,127725,136602],"a:candle":["a15",136602,142311,151332],"a:garden":["a15",151332,157329,173262],"a:kid":["a15",173262,178539,191016],"a:then":["a15",191016,196149,207762],"a:great":["a15",207762,213615,222636],"a:type":["a15",222636,227913,239094],"a:cry":["a15",239094,244515,255120],"a:hang":["a15",255120,260253,270426],"a:teenager":["a15",270426,276855,289188],"a:bank":["a15",289188,294609,304638],"a:soon":["a15",304638,310059,316920],"a:lesson":["a16",0,5853,18474],"a:spoon":["a16",18474,24471,34788],"a:usually":["a16",34788,41217,52398],"a:wind":["a16",52398,57675,67992],"a:least":["a16",67992,73845,84162],"a:photo":["a16",84162,89871,100620],"a:kiss":["a16",100620,106041,116646],"a:money":["a16",116646,122067,131232],"a:business":["a16",131232,137373,151002],"a:blow":["a16",151002,156567,167028],"a:last":["a16",167028,173025,184206],"a:kite":["a16",184206,189915,200664],"a:light":["a16",200664,206229,218706],"a:puppy":["a16",218706,224415,237036],"a:tape":["a16",237036,242313,251046],"a:candy":["a16",251046,256611,270240],"a:from":["a16",270240,275229,283386],"a:lunch":["a16",283386,289095,298980],"a:trash":["a16",298980,304833,314574],"a:band":["a16",314574,320283,332184],"a:work":["a17",0,5565,15594],"a:reason":["a17",15594,21735,32196],"a:doll":["a17",32196,37761,49950],"a:air":["a17",49950,54795,66984],"a:Chinese":["a17",66984,73557,84738],"a:raise":["a17",84738,90735,104508],"a:apple":["a17",104508,110073,121398],"a:sit":["a17",121398,126531,134400],"a:television":["a17",134400,140973,152586],"a:take":["a17",152586,158007,168180],"a:carry":["a17",168180,173457,185070],"a:uniform":["a17",185070,191931,203112],"a:meat":["a17",203112,208677,219282],"a:fight":["a17",219282,224847,235740],"a:easy":["a17",235740,241305,252918],"a:daughter":["a17",252918,258627,267504],"a:violin":["a17",267504,273933,289434],"a:thank":["a17",289434,294855,303876],"a:sing":["a17",303876,309009,318462],"a:story":["a17",318462,324315,332040],"a:wall":["a18",0,5277,15882],"a:pencil":["a18",15882,21879,32052],"a:meet":["a18",32052,37617,47934],"a:seldom":["a18",47934,53787,65256],"a:rabbit":["a18",65256,71253,81714],"a:actress":["a18",81714,88287,100044],"a:clear":["a18",100044,105321,115782],"a:zebra":["a18",115782,121635,132960],"a:eraser":["a18",132960,139389,150138],"a:want":["a18",150138,155559,164580],"a:weak":["a18",164580,170145,184782],"a:push":["a18",184782,190347,197640],"a:string":["a18",197640,203493,213954],"a:cut":["a18",213954,219087,233436],"a:sick":["a18",233436,238713,251478],"a:rainbow":["a18",251478,257475,267648],"a:milk":["a18",267648,273213,283962],"a:moon":["a18",283962,289383,301140],"a:fruit":["a18",301140,306849,315438],"a:run":["a18",315438,320571,330600],"a:belong":["a19",0,5853,18474],"a:autumn":["a19",18474,24183,37380],"a:during":["a19",37380,43089,53406],"a:climb":["a19",53406,59259,70152],"a:snow":["a19",70152,75573,86034],"a:little":["a19",86034,91599,101772],"a:repeat":["a19",101772,108201,118662],"a:glue":["a19",118662,124083,134544],"a:visitor":["a19",134544,140541,152874],"a:bookstore":["a19",152874,159303,169764],"a:slow":["a19",169764,175329,188814],"a:pass":["a19",188814,194379,203256],"a:dirty":["a19",203256,208821,217842],"a:corner":["a19",217842,223551,234012],"a:tool":["a19",234012,239289,253206],"a:swing":["a19",253206,258771,270672],"a:party":["a19",270672,276381,286554],"a:choice":["a19",286554,292407,301860],"a:enter":["a19",301860,307713,317454],"a:bean":["a19",317454,322875,333048],"a:block":["a20",0,5853,17754],"a:parent":["a20",17754,23319,34932],"a:own":["a20",34932,40065,48942],"a:month":["a20",48942,54363,65256],"a:sorry":["a20",65256,70821,80130],"a:wet":["a20",80130,85263,94860],"a:file":["a20",94860,100281,110022],"a:player":["a20",110022,115587,127776],"a:mop":["a20",127776,133197,143514],"a:unhappy":["a20",143514,150087,160692],"a:sail":["a20",160692,165969,176718],"a:friend":["a20",176718,182283,191736],"a:catch":["a20",191736,197301,206754],"a:club":["a20",206754,212175,222060],"a:coat":["a20",222060,227625,239238],"a:pork":["a20",239238,244947,254976],"a:waitress":["a20",254976,261837,274890],"a:fix":["a20",274890,280455,289908],"a:yard":["a20",289908,295329,307086],"a:meeting":["a20",307086,312795,323112],"a:test":["a21",0,5421,16026],"a:ago":["a21",16026,21735,31908],"a:use":["a21",31908,37905,48510],"a:a lot":["a21",48510,54651,62088],"a:drop":["a21",62088,67797,76674],"a:circle":["a21",76674,82527,93708],"a:fry":["a21",93708,99129,109014],"a:egg":["a21",109014,114003,124320],"a:blanket":["a21",124320,130605,144954],"a:car":["a21",144954,150375,161268],"a:mark":["a21",161268,167121,180894],"a:smart":["a21",180894,186747,195624],"a:wise":["a21",195624,201477,215250],"a:juice":["a21",215250,221103,233148],"a:stand":["a21",233148,239001,249894],"a:once":["a21",249894,255459,264336],"a:socks":["a21",264336,270333,281226],"a:cellphone":["a21",281226,287655,299412],"a:start":["a21",299412,305265,314142],"a:lip":["a21",314142,319275,330168],"a:water":["a22",0,5565,16314],"a:earth":["a22",16314,21591,32916],"a:root":["a22",32916,38337,51102],"a:hate":["a22",51102,56523,66552],"a:except":["a22",66552,73125,84738],"a:bad":["a22",84738,90015,98172],"a:star":["a22",98172,103737,114918],"a:to":["a22",114918,119907,129504],"a:fact":["a22",129504,135213,146106],"a:banana":["a22",146106,151959,162132],"a:shoulder":["a22",162132,167841,178734],"a:side":["a22",178734,184443,198936],"a:cool":["a22",198936,204357,215106],"a:keep":["a22",215106,220527,230268],"a:brother":["a22",230268,235833,244854],"a:member":["a22",244854,250419,261168],"a:voice":["a22",261168,267021,276762],"a:angle":["a22",276762,282327,292932],"a:thirsty":["a22",292932,299361,313278],"a:center":["a22",313278,319275,334056],"a:bench":["a23",0,5709,17034],"a:businessman":["a23",17034,23895,35508],"a:dollar":["a23",35508,41073,52110],"a:button":["a23",52110,57675,66552],"a:supermarket":["a23",66552,74421,87762],"a:grandfather":["a23",87762,94767,108396],"a:blackboard":["a23",108396,115113,124134],"a:sports":["a23",124134,130419,140448],"a:camera":["a23",140448,146013,158202],"a:pay":["a23",158202,163191,172212],"a:brush":["a23",172212,177777,188958],"a:true":["a23",188958,194379,204408],"a:break":["a23",204408,209973,218850],"a:error":["a23",218850,224271,236028],"a:though":["a23",236028,241017,254214],"a:stairs":["a23",254214,260355,269952],"a:kilogram":["a23",269952,276093,288426],"a:scared":["a23",288426,294279,304452],"a:send":["a23",304452,309873,319038],"a:sore":["a23",319038,324315,332760],"a:writer":["a24",0,5709,15018],"a:river":["a24",15018,20295,32340],"a:actor":["a24",32340,38625,48942],"a:talk":["a24",48942,54507,65256],"a:baseball":["a24",65256,71685,83730],"a:die":["a24",83730,89007,100908],"a:bite":["a24",100908,106473,115350],"a:hard-working":["a24",115350,122931,134544],"a:ahead":["a24",134544,140109,147978],"a:west":["a24",147978,153399,164724],"a:honey":["a24",164724,170001,180318],"a:act":["a24",180318,185595,195336],"a:under":["a24",195336,200901,212226],"a:crazy":["a24",212226,218223,227676],"a:just":["a24",227676,232953,240966],"a:castle":["a24",240966,246819,258432],"a:count":["a24",258432,263997,274890],"a:sugar":["a24",274890,280311,293076],"a:shake":["a24",293076,298641,310974],"a:clock":["a24",310974,316683,328872],"a:warm":["a25",0,5709,17034],"a:door":["a25",17034,22311,31908],"a:English":["a25",31908,37905,47646],"a:open":["a25",47646,53499,64680],"a:couch":["a25",64680,70677,82722],"a:gift":["a25",82722,88431,97740],"a:surprised":["a25",97740,104601,115926],"a:balcony":["a25",115926,122211,135552],"a:dark":["a25",135552,141261,153450],"a:chalk":["a25",153450,159159,170772],"a:born":["a25",170772,176481,186222],"a:deep":["a25",186222,191643,201384],"a:post office":["a25",201384,208965,223602],"a:year":["a25",223602,228735,236172],"a:watermelon":["a25",236172,243465,255366],"a:lion":["a25",255366,261075,274128],"a:get":["a25",274128,279405,289722],"a:secretary":["a25",289722,296295,308340],"a:bell":["a25",308340,313329,323358],"a:week":["a25",323358,328923,339672],"a:sandwich":["a26",0,6429,15882],"a:glove":["a26",15882,21447,31908],"a:angry":["a26",31908,37617,47790],"a:hurt":["a26",47790,53211,64968],"a:classroom":["a26",64968,71397,84018],"a:stupid":["a26",84018,90447,101196],"a:slim":["a26",101196,106761,117798],"a:goat":["a26",117798,123219,132816],"a:planet":["a26",132816,138525,149274],"a:also":["a26",149274,155559,169332],"a:station":["a26",169332,175617,186942],"a:sweater":["a26",186942,192507,204408],"a:afraid":["a26",204408,210837,224898],"a:machine":["a26",224898,231327,241932],"a:handsome":["a26",241932,248073,259686],"a:senior high school":["a26",259686,268131,281760],"a:Internet":["a26",281760,288477,301242],"a:feel":["a26",301242,306519,316548],"a:flower":["a26",316548,322401,332862],"a:touch":["a26",332862,338571,350904],"a:shopkeeper":["a27",0,7005,21066],"a:street":["a27",21066,27063,38676],"a:next":["a27",38676,44529,51822],"a:hit":["a27",51822,57099,66120],"a:lead":["a27",66120,71685,82578],"a:student":["a27",82578,88863,98316],"a:centimeter":["a27",98316,105033,119094],"a:sun":["a27",119094,124227,132672],"a:until":["a27",132672,138525,151002],"a:national":["a27",151002,157719,170628],"a:purple":["a27",170628,176337,184638],"a:smell":["a27",184638,190059,199224],"a:guy":["a27",199224,204501,213522],"a:cheer":["a27",213522,218799,228252],"a:Halloween":["a27",228252,234681,249030],"a:careful":["a27",249030,254883,267072],"a:finish":["a27",267072,272781,284826],"a:maybe":["a27",284826,290823,299124],"a:copy":["a27",299124,305265,317310],"a:clerk":["a27",317310,323019,332904],"a:comic":["a28",0,5853,16314],"a:hair":["a28",16314,21159,29316],"a:sidewalk":["a28",29316,35889,47358],"a:teach":["a28",47358,53067,65256],"a:of":["a28",65256,69957,79554],"a:park":["a28",79554,85119,96588],"a:heat":["a28",96588,102009,113622],"a:hotel":["a28",113622,119619,130944],"a:new":["a28",130944,136077,146970],"a:nature":["a28",146970,153255,164724],"a:mask":["a28",164724,170577,184206],"a:top":["a28",184206,189627,203976],"a:first":["a28",203976,209685,221010],"a:beef":["a28",221010,226431,239196],"a:drum":["a28",239196,244761,256374],"a:paste":["a28",256374,262227,272976],"a:police":["a28",272976,279261,286842],"a:very":["a28",286842,292263,302724],"a:clap":["a28",302724,308001,319470],"a:fat":["a28",319470,324747,334632],"a:orange":["a29",0,6285,18618],"a:fill":["a29",18618,23607,34068],"a:bowl":["a29",34068,39489,50670],"a:busy":["a29",50670,56235,65544],"a:color":["a29",65544,70821,79842],"a:music":["a29",79842,85983,97884],"a:order":["a29",97884,103449,112758],"a:bring":["a29",112758,118179,128496],"a:join":["a29",128496,133917,143370],"a:able":["a29",143370,148935,158964],"a:magic":["a29",158964,165393,176718],"a:down":["a29",176718,182427,192168],"a:news":["a29",192168,197877,207186],"a:point":["a29",207186,212895,224220],"a:jeans":["a29",224220,230505,242406],"a:radio":["a29",242406,248691,260448],"a:fox":["a29",260448,266301,277482],"a:together":["a29",277482,283335,292068],"a:minute":["a29",292068,297777,306942],"a:history":["a29",306942,313083,324264],"a:there":["a30",0,4989,12282],"a:where":["a30",12282,17271,25428],"a:noise":["a30",25428,31281,39150],"a:why":["a30",39150,44283,52584],"a:help":["a30",52584,58005,65442],"a:than":["a30",65442,70287,79452],"a:action":["a30",79452,85305,96486],"a:theater":["a30",96486,102195,114096],"a:comb":["a30",114096,119517,129114],"a:young":["a30",129114,134247,142260],"a:junior high school":["a30",142260,150705,164190],"a:subject":["a30",164190,170619,184680],"a:elephant":["a30",184680,191109,203298],"a:whether":["a30",203298,208575,219036],"a:quite":["a30",219036,224601,235638],"a:eat":["a30",235638,240771,249504],"a:service":["a30",249504,255645,266970],"a:miss":["a30",266970,272535,282132],"a:camp":["a30",282132,287553,297006],"a:look":["a30",297006,302139,310008],"a:ask":["a31",0,5277,15162],"a:arm":["a31",15162,20583,29172],"a:at":["a31",29172,33441,41886],"a:out":["a31",41886,47163,56616],"a:pocket":["a31",56616,62757,74082],"a:near":["a31",74082,79071,90540],"a:animal":["a31",90540,96249,107718],"a:slide":["a31",107718,113571,126912],"a:fun":["a31",126912,132045,144234],"a:basket":["a31",144234,150807,162564],"a:fall":["a31",162564,167841,178302],"a:a.m.":["a31",178302,184011,203400],"a:walk":["a31",203400,208821,220866],"a:rope":["a31",220866,226143,235452],"a:away":["a31",235452,241017,247302],"a:so":["a31",247302,252435,261168],"a:topic":["a31",261168,267309,277338],"a:day":["a31",277338,282327,290052],"a:change":["a31",290052,296049,306654],"a:quick":["a31",306654,311931,320376],"a:how":["a32",0,5133,14442],"a:nurse":["a32",14442,20151,32052],"a:butter":["a32",32052,37617,47790],"a:foreigner":["a32",47790,53787,69144],"a:part":["a32",69144,74709,88194],"a:lose":["a32",88194,93903,106236],"a:festival":["a32",106236,112377,127446],"a:eye":["a32",127446,132435,140016],"a:store":["a32",140016,145725,156474],"a:fever":["a32",156474,162039,171348],"a:sir":["a32",171348,176193,185358],"a:interesting":["a32",185358,192507,204408],"a:in":["a32",204408,209253,219426],"a:seed":["a32",219426,224991,236892],"a:visit":["a32",236892,242601,256086],"a:dentist":["a32",256086,262659,274848],"a:third":["a32",274848,280413,291018],"a:boil":["a32",291018,296583,308196],"a:life":["a32",308196,313761,325086],"a:burn":["a32",325086,330507,342408],"a:robot":["a33",0,6141,18618],"a:sheep":["a33",18618,23895,36660],"a:moment":["a33",36660,42513,50094],"a:lovely":["a33",50094,55803,63960],"a:sad":["a33",63960,69381,76386],"a:cold":["a33",76386,82095,92988],"a:pie":["a33",92988,98409,108726],"a:show":["a33",108726,113859,122448],"a:tail":["a33",122448,127869,138762],"a:simple":["a33",138762,144615,155220],"a:windy":["a33",155220,161073,173838],"a:row":["a33",173838,179115,189432],"a:treat":["a33",189432,195141,208194],"a:shout":["a33",208194,213759,222924],"a:with":["a33",222924,227769,234198],"a:back":["a33",234198,239475,247344],"a:on":["a33",247344,252333,261930],"a:case":["a33",261930,267927,279108],"a:please":["a33",279108,285105,293262],"a:date":["a33",293262,298683,307848],"a:leader":["a34",0,5709,16602],"a:large":["a34",16602,22599,34212],"a:cake":["a34",34212,39777,48222],"a:race":["a34",48222,54075,63672],"a:ride":["a34",63672,69381,78258],"a:pet":["a34",78258,83679,92556],"a:sunny":["a34",92556,97977,107286],"a:popcorn":["a34",107286,113859,128640],"a:rainy":["a34",128640,134205,146826],"a:husband":["a34",146826,153111,163572],"a:cloudy":["a34",163572,169425,179454],"a:ready":["a34",179454,184731,194904],"a:elementary school":["a34",194904,203349,218850],"a:define":["a34",218850,225135,235164],"a:pond":["a34",235164,240729,250758],"a:tomato":["a34",250758,256899,271680],"a:factory":["a34",271680,277965,288282],"a:either":["a34",288282,293847,303156],"a:world":["a34",303156,309153,321342],"a:happy":["a34",321342,327195,336792],"a:song":["a35",0,5421,16458],"a:turtle":["a35",16458,22023,31908],"a:picture":["a35",31908,38049,48654],"a:prize":["a35",48654,54795,68712],"a:land":["a35",68712,74565,85026],"a:cow":["a35",85026,90015,98316],"a:become":["a35",98316,104313,115782],"a:math":["a35",115782,121203,132384],"a:toast":["a35",132384,138237,148122],"a:piece":["a35",148122,153831,165012],"a:hot dog":["a35",165012,172305,185358],"a:uncle":["a35",185358,191355,202392],"a:sell":["a35",202392,207381,218850],"a:bus":["a35",218850,224127,234444],"a:pop":["a35",234444,239865,249750],"a:space":["a35",249750,256035,268224],"a:ear":["a35",268224,273213,282378],"a:deal":["a35",282378,287799,297828],"a:helpful":["a35",297828,303969,316158],"a:dance":["a35",316158,321867,332040],"a:driver":["a36",0,5853,18618],"a:north":["a36",18618,24327,37956],"a:could":["a36",37956,43089,54270],"a:end":["a36",54270,59547,69432],"a:doctor":["a36",69432,75573,85026],"a:housewife":["a36",85026,91455,101916],"a:box":["a36",101916,107769,115926],"a:fly":["a36",115926,121203,130656],"a:shower":["a36",130656,136221,147690],"a:death":["a36",147690,152967,166452],"a:zoo":["a36",166452,171729,182766],"a:worker":["a36",182766,188763,200952],"a:afternoon":["a36",200952,207813,219282],"a:inside":["a36",219282,225711,235020],"a:sea":["a36",235020,240153,249174],"a:god":["a36",249174,254883,267504],"a:size":["a36",267504,273501,282954],"a:dig":["a36",282954,288231,298548],"a:farm":["a36",298548,304113,314862],"a:e-mail":["a36",314862,321003,330312],"a:course":["a37",0,5997,17610],"a:o'clock":["a37",17610,23751,32484],"a:mailman":["a37",32484,38337,48654],"a:love":["a37",48654,54075,63096],"a:sound":["a37",63096,68805,78114],"a:neck":["a37",78114,83535,93852],"a:cent":["a37",93852,99129,112326],"a:ice":["a37",112326,117891,126624],"a:present":["a37",126624,132621,145242],"a:menu":["a37",145242,151239,160548],"a:son":["a37",160548,165681,176430],"a:meal":["a37",176430,181851,194328],"a:summer":["a37",194328,199605,210498],"a:cloud":["a37",210498,216495,228252],"a:pick":["a37",228252,233673,245286],"a:program":["a37",245286,251571,264912],"a:breakfast":["a37",264912,271485,282810],"a:season":["a37",282810,288807,300132],"a:hungry":["a37",300132,305841,313566],"a:often":["a37",313566,319275,330744],"a:age":["a38",0,5853,14874],"a:pound":["a38",14874,20439,31476],"a:same":["a38",31476,37041,46926],"a:gas":["a38",46926,52635,64968],"a:beach":["a38",64968,70677,82722],"a:frog":["a38",82722,88431,101484],"a:bottle":["a38",101484,107193,117942],"a:marker":["a38",117942,124083,133824],"a:know":["a38",133824,138813,147402],"a:cheap":["a38",147402,152823,164004],"a:set":["a38",164004,169137,178446],"a:power":["a38",178446,184011,195336],"a:laugh":["a38",195336,200757,210786],"a:waiter":["a38",210786,216495,228540],"a:by":["a38",228540,233961,243990],"a:towel":["a38",243990,249555,258720],"a:rise":["a38",258720,264861,276762],"a:grade":["a38",276762,282471,294948],"a:for":["a38",294948,299937,309246],"a:room":["a38",309246,314811,323256],"a:twice":["a39",0,5997,18186],"a:fire":["a39",18186,23751,35940],"a:read":["a39",35940,41505,52974],"a:or":["a39",52974,57819,65544],"a:mouse":["a39",65544,71253,83586],"a:shoe":["a39",83586,88719,99468],"a:postcard":["a39",99468,106473,119958],"a:lawyer":["a39",119958,125667,135552],"a:excuse":["a39",135552,142701,153018],"a:long":["a39",153018,158439,166596],"a:ground":["a39",166596,172593,182190],"a:arrive":["a39",182190,188619,200952],"a:rich":["a39",200952,206517,223602],"a:hear":["a39",223602,228591,235740],"a:monkey":["a39",235740,241449,252486],"a:bake":["a39",252486,257907,269520],"a:tired":["a39",269520,275373,285978],"a:soldier":["a39",285978,292119,304884],"a:middle":["a39",304884,310161,318750],"a:grass":["a39",318750,324747,333048],"a:game":["a40",0,5565,13290],"a:bottom":["a40",13290,19143,33636],"a:taste":["a40",33636,39633,49662],"a:refrigerator":["a40",49662,57531,71160],"a:report":["a40",71160,77733,91794],"a:wash":["a40",91794,97359,109260],"a:ever":["a40",109260,114393,125574],"a:yet":["a40",125574,130563,139584],"a:main":["a40",139584,145149,158778],"a:workbook":["a40",158778,165351,177684],"a:habit":["a40",177684,183537,199038],"a:fool":["a40",199038,204459,212328],"a:now":["a40",212328,217317,226194],"a:cheat":["a40",226194,231903,242076],"a:cheese":["a40",242076,248073,258678],"a:queen":["a40",258678,264099,276144],"a:care":["a40",276144,281421,293466],"a:eve":["a40",293466,298743,311220],"a:American":["a40",311220,317793,328830],"a:joke":["a40",328830,334539,346008],"a:exercise":["a41",0,7869,20922],"a:outside":["a41",20922,27495,36804],"a:quarter":["a41",36804,42657,52542],"a:find":["a41",52542,58107,67848],"a:surf":["a41",67848,73557,84882],"a:sight":["a41",84882,90303,99180],"a:town":["a41",99180,104745,115782],"a:name":["a41",115782,121203,128496],"a:far":["a41",128496,133917,145098],"a:aunt":["a41",145098,150375,160980],"a:fan":["a41",160980,166257,177150],"a:note":["a41",177150,182715,194040],"a:when":["a41",194040,199029,207906],"a:tea":["a41",207906,213183,222492],"a:welcome":["a41",222492,228777,242118],"a:dream":["a41",242118,247827,260592],"a:nose":["a41",260592,266445,277338],"a:noodle":["a41",277338,282903,294228],"a:hand":["a41",294228,299793,307662],"a:fish":["a41",307662,313083,322392],"a:past":["a42",0,5565,17322],"a:train":["a42",17322,23031,34644],"a:glass":["a42",34644,40641,50958],"a:airplane":["a42",50958,57387,71160],"a:trip":["a42",71160,76437,84594],"a:turn":["a42",84594,90015,99468],"a:speak":["a42",99468,105321,114486],"a:key":["a42",114486,119763,129792],"a:bakery":["a42",129792,135933,148122],"a:safe":["a42",148122,153831,165444],"a:round":["a42",165444,171153,181614],"a:people":["a42",181614,187467,198936],"a:mile":["a42",198936,204645,216978],"a:close":["a42",216978,222975,232428],"a:give":["a42",232428,237849,247590],"a:tall":["a42",247590,252867,263904],"a:move":["a42",263904,269469,281802],"a:cup":["a42",281802,286935,297252],"a:may":["a42",297252,302241,309966],"a:joy":["a42",309966,315387,328008],"a:sofa":["a43",0,5997,18186],"a:wait":["a43",18186,23607,30468],"a:thin":["a43",30468,35601,48654],"a:Easter":["a43",48654,54795,66840],"a:gate":["a43",66840,72405,84450],"a:bicycle":["a43",84450,90879,103212],"a:morning":["a43",103212,109065,119382],"a:pool":["a43",119382,124947,136272],"a:blank":["a43",136272,141837,149994],"a:buy":["a43",149994,155415,165876],"a:pig":["a43",165876,171153,183198],"a:hunt":["a43",183198,188619,197928],"a:draw":["a43",197928,203205,211794],"a:drawer":["a43",211794,217359,227532],"a:kind":["a43",227532,233385,243846],"a:area":["a43",243846,249267,259008],"a:smoke":["a43",259008,264861,273594],"a:strawberry":["a43",273594,279879,292356],"a:seesaw":["a43",292356,298353,308814],"a:time":["a43",308814,314379,322248],"a:even":["a44",0,5709,15882],"a:stay":["a44",15882,21447,32340],"a:front":["a44",32340,37905,50958],"a:clothes":["a44",50958,57387,67272],"a:bedroom":["a44",67272,73269,87186],"a:peach":["a44",87186,93039,105372],"a:salt":["a44",105372,110937,121542],"a:jog":["a44",121542,127251,139872],"a:drive":["a44",139872,145869,157914],"a:different":["a44",157914,164343,177252],"a:wish":["a44",177252,182673,191694],"a:total":["a44",191694,197115,210744],"a:sister":["a44",210744,216597,227778],"a:paint":["a44",227778,233343,243084],"a:reporter":["a44",243084,249513,262566],"a:about":["a44",262566,268419,277584],"a:night":["a44",277584,283005,289434],"a:call":["a44",289434,294711,303588],"a:throat":["a44",303588,309297,318606],"a:roll":["a44",318606,324171,335352],"a:way":["a45",0,4989,16890],"a:level":["a45",16890,22455,34644],"a:finger":["a45",34644,40065,48510],"a:hope":["a45",48510,53787,62520],"a:coffee":["a45",62520,68229,82578],"a:pumpkin":["a45",82578,88719,98316],"a:letter":["a45",98316,103737,114774],"a:bright":["a45",114774,120483,132240],"a:knock":["a45",132240,137949,149850],"a:hard":["a45",149850,155559,167028],"a:early":["a45",167028,172593,181470],"a:upload":["a45",181470,187899,201240],"a:horse":["a45",201240,207093,216834],"a:will":["a45",216834,221967,231996],"a:item":["a45",231996,237993,249174],"a:leave":["a45",249174,254739,265488],"a:friendly":["a45",265488,271341,284394],"a:off":["a45",284394,289383,298692],"a:officer":["a45",298692,305265,315150],"a:stranger":["a45",315150,321723,332472],"a:enjoy":["a46",0,5997,18042],"a:short":["a46",18042,23607,33780],"a:place":["a46",33780,39633,50814],"a:but":["a46",50814,55803,66984],"a:ghost":["a46",66984,72837,82866],"a:map":["a46",82866,88287,98604],"a:farmer":["a46",98604,104457,116502],"a:pot":["a46",116502,122067,131952],"a:health":["a46",131952,137517,149562],"a:and":["a46",149562,154119,164580],"a:cap":["a46",164580,169713,180750],"a:envelope":["a46",180750,187179,198648],"a:evening":["a46",198648,204789,215970],"a:if":["a46",215970,219807,232860],"a:motorcycle":["a46",232860,240441,255510],"a:shine":["a46",255510,261219,269952],"a:tidy":["a46",269952,275661,284538],"a:hike":["a46",284538,290103,298980],"a:guava":["a46",298980,304689,316014],"a:classmate":["a46",316014,322587,333048],"a:chair":["a47",0,5277,15450],"a:fork":["a47",15450,21159,32484],"a:kitchen":["a47",32484,38337,51102],"a:quiz":["a47",51102,56667,68856],"a:apartment":["a47",68856,75717,87186],"a:dress":["a47",87186,93183,103356],"a:fisherman":["a47",103356,109929,121398],"a:mail":["a47",121398,126819,136704],"a:wide":["a47",136704,142413,152442],"a:bathroom":["a47",152442,158871,167604],"a:too":["a47",167604,172881,181902],"a:grow":["a47",181902,187323,198360],"a:paper":["a47",198360,204213,215538],"a:yummy":["a47",215538,220815,230556],"a:card":["a47",230556,236265,248742],"a:wake":["a47",248742,254307,266352],"a:thick":["a47",266352,271773,283962],"a:fine":["a47",283962,289383,298548],"a:salesman":["a47",298548,304977,317742],"a:snowy":["a47",317742,323451,335208],"a:metro":["a48",0,6141,17322],"a:class":["a48",17322,23031,34932],"a:always":["a48",34932,41361,50094],"a:along":["a48",50094,55947,65544],"a:before":["a48",65544,71541,83010],"a:pants":["a48",83010,88575,98460],"a:desk":["a48",98460,103881,116214],"a:yesterday":["a48",116214,122787,132528],"a:listen":["a48",132528,138381,147978],"a:delicious":["a48",147978,154695,165012],"a:boat":["a48",165012,170577,181326],"a:piano":["a48",181326,187035,199656],"a:bug":["a48",199656,204789,214674],"a:hamburger":["a48",214674,221247,231564],"a:second":["a48",231564,237417,250038],"a:chocolate":["a48",250038,256611,269376],"a:church":["a48",269376,275229,287274],"a:ruler":["a48",287274,292983,303444],"a:soccer":["a48",303444,309585,320910],"a:notebook":["a48",320910,327195,337656],"a:ring":["a49",0,5133,13578],"a:cousin":["a49",13578,19287,34212],"a:see":["a49",34212,39345,50238],"a:sentence":["a49",50238,56955,68856],"a:teacher":["a49",68856,74997,86034],"a:throw":["a49",86034,91599,100764],"a:say":["a49",100764,105753,113334],"a:art":["a49",113334,119043,130656],"a:tooth":["a49",130656,136221,147402],"a:east":["a49",147402,152823,163860],"a:tomorrow":["a49",163860,170001,178014],"a:picnic":["a49",178014,184011,194904],"a:table":["a49",194904,200469,210642],"a:skirt":["a49",210642,216495,225516],"a:check":["a49",225516,230793,240822],"a:pack":["a49",240822,246099,254832],"a:sleep":["a49",254832,260541,269274],"a:dish":["a49",269274,274551,287316],"a:rule":["a49",287316,292737,302766],"a:pear":["a49",302766,308043,316344],"a:without":["a50",0,5709,16890],"a:number":["a50",16890,22455,31764],"a:road":["a50",31764,37329,48222],"a:while":["a50",48222,53643,64392],"a:study":["a50",64392,70101,80562],"a:ice cream":["a50",80562,87567,97740],"a:spring":["a50",97740,103593,114198],"a:really":["a50",114198,119907,129648],"a:engineer":["a50",129648,135933,146970],"a:telephone":["a50",146970,153543,163572],"a:bear":["a50",163572,168705,179166],"a:already":["a50",179166,185307,193896],"a:island":["a50",193896,200181,213522],"a:beside":["a50",213522,219807,228828],"a:gray":["a50",228828,234249,243846],"a:foot":["a50",243846,248979,258000],"a:floor":["a50",258000,263565,275466],"a:tiger":["a50",275466,281319,296100],"a:put":["a50",296100,301377,310974],"a:between":["a50",310974,317403,329016],"a:clean":["a51",0,5709,14298],"a:fries":["a51",14298,20439,31332],"a:snack":["a51",31332,37185,48222],"a:bee":["a51",48222,53355,61224],"a:kill":["a51",61224,66501,78690],"a:snake":["a51",78690,84543,93996],"a:PE":["a51",93996,100137,110598],"a:blind":["a51",110598,116595,128496],"a:cute":["a51",128496,134205,143802],"a:wallet":["a51",143802,149655,160548],"a:somewhere":["a51",160548,166257,176718],"a:real":["a51",176718,182139,191448],"a:bridge":["a51",191448,197157,206466],"a:pizza":["a51",206466,212751,222348],"a:department store":["a51",222348,230937,246726],"a:shorts":["a51",246726,252723,262752],"a:king":["a51",262752,268029,278058],"a:into":["a51",278058,283767,293220],"a:think":["a51",293220,298497,307662],"a:page":["a51",307662,313371,322968],"a:half":["a52",0,5277,16170],"a:sky":["a52",16170,21735,30900],"a:bread":["a52",30900,36465,48942],"a:grape":["a52",48942,54651,66120],"a:kick":["a52",66120,71397,80994],"a:inch":["a52",80994,86559,97596],"a:left":["a52",97596,103161,113190],"a:happen":["a52",113190,118899,128208],"a:wife":["a52",128208,133629,144234],"a:living room":["a52",144234,151239,163860],"a:must":["a52",163860,169137,181614],"a:heavy":["a52",181614,186891,196488],"a:hot":["a52",196488,202053,211218],"a:small":["a52",211218,216783,228684],"a:package":["a52",228684,234969,244998],"a:boss":["a52",244998,250563,261168],"a:bat":["a52",261168,266445,276042],"a:pipe":["a52",276042,281607,293508],"a:fast":["a52",293508,299217,308814],"a:swim":["a52",308814,314379,322104],"a:noon":["a53",0,5421,14730],"a:win":["a53",14730,19863,29748],"a:since":["a53",29748,35169,50094],"a:only":["a53",50094,55803,66696],"a:fresh":["a53",66696,72261,83874],"a:learn":["a53",83874,89295,98604],"a:lie":["a53",98604,103881,111462],"a:other":["a53",111462,116739,126480],"a:rain":["a53",126480,132045,145530],"a:plan":["a53",145530,151095,161700],"a:hide":["a53",161700,167121,179166],"a:leg":["a53",179166,184587,193752],"a:dead":["a53",193752,199173,208050],"a:ticket":["a53",208050,213903,224508],"a:fail":["a53",224508,229785,240822],"a:soup":["a53",240822,246099,255120],"a:Christmas":["a53",255120,261405,272010],"a:pink":["a53",272010,277431,286452],"a:bed":["a53",286452,291585,300174],"a:knife":["a53",300174,305883,315912],"a:holiday":["a54",0,5997,16026],"a:shop":["a54",16026,21591,33636],"a:probably":["a54",33636,40209,49662],"a:cookie":["a54",49662,55227,66120],"a:oil":["a54",66120,71397,81858],"a:headache":["a54",81858,87711,95724],"a:rat":["a54",95724,101145,113478],"a:full":["a54",113478,118755,132096],"a:toe":["a54",132096,137229,146970],"a:lake":["a54",146970,152391,162132],"a:because":["a54",162132,168273,181038],"a:rose":["a54",181038,187035,198360],"a:through":["a54",198360,203781,213090],"a:mean":["a54",213090,218511,227820],"a:after":["a54",227820,233673,243558],"a:person":["a54",243558,249699,261024],"a:lamp":["a54",261024,266589,276474],"a:tonight":["a54",276474,282183,292356],"a:dining room":["a54",292356,299361,311838],"a:scooter":["a54",311838,317691,329160],"a:rest":["a55",0,5421,16746],"a:thousand":["a55",16746,23175,37524],"a:eleven":["a55",37524,43521,55998],"a:one":["a55",55998,60843,69432],"a:June":["a55",69432,74997,84738],"a:these":["a55",84738,90447,98748],"a:much":["a55",98748,104313,113766],"a:seven":["a55",113766,119043,130944],"a:May":["a55",130944,135933,145962],"a:be":["a55",145962,151095,160548],"a:whose":["a55",160548,166257,174990],"a:that":["a55",174990,179979,186696],"a:fifteen":["a55",186696,193125,206754],"a:ninety":["a55",206754,213039,224076],"a:eighteen":["a55",224076,230217,242838],"a:April":["a55",242838,248691,259440],"a:we":["a55",259440,264573,274602],"a:Tuesday":["a55",274602,280743,291492],"a:six":["a55",291492,296913,306654],"a:zero":["a55",306654,312363,324120],"a:Taiwan":["a56",0,6429,16458],"a:those":["a56",16458,22455,31332],"a:January":["a56",31332,38049,52830],"a:million":["a56",52830,58827,71592],"a:Mrs.":["a56",71592,77877,90066],"a:black":["a56",90066,95631,104076],"a:two":["a56",104076,109353,118806],"a:less":["a56",118806,124227,133968],"a:you":["a56",133968,139101,145962],"a:boy":["a56",145962,151095,162420],"a:a little":["a56",162420,167985,179166],"a:four":["a56",179166,184587,194760],"a:it":["a56",194760,199029,208194],"a:come":["a56",208194,213183,222780],"a:forty":["a56",222780,228489,240534],"a:Miss":["a56",240534,246099,258144],"a:father":["a56",258144,263853,274458],"a:all":["a56",274458,279447,289476],"a:hi":["a56",289476,294465,303774],"a:Ms.":["a56",303774,309195,318936],"a:she":["a57",0,4989,13722],"a:U.S.A.":["a57",13722,20727,37092],"a:five":["a57",37092,42801,52254],"a:July":["a57",52254,58395,69432],"a:Monday":["a57",69432,75285,86034],"a:thirty":["a57",86034,91599,103932],"a:no":["a57",103932,108921,116790],"a:mother":["a57",116790,122067,133680],"a:March":["a57",133680,139677,150282],"a:man":["a57",150282,155703,163428],"a:everything":["a57",163428,169713,179310],"a:yes":["a57",179310,184875,194760],"a:good-bye":["a57",194760,201045,212082],"a:go":["a57",212082,217359,227388],"a:not":["a57",227388,232953,241398],"a:any":["a57",241398,246675,256704],"a:I":["a57",256704,261693,269706],"a:twenty":["a57",269706,275703,286452],"a:hundred":["a57",286452,292305,304062],"a:white":["a57",304062,309627,319944],"a:R.O.C.":["a58",0,7149,27258],"a:more":["a58",27258,32535,42708],"a:nineteen":["a58",42708,49425,63198],"a:green":["a58",63198,68907,77496],"a:Wednesday":["a58",77496,83925,96690],"a:ten":["a58",96690,101823,112572],"a:book":["a58",112572,117849,128454],"a:September":["a58",128454,135027,146064],"a:October":["a58",146064,152637,164394],"a:everyone":["a58",164394,170535,180708],"a:eighty":["a58",180708,186273,197022],"a:someone":["a58",197022,202875,213624],"a:February":["a58",213624,220053,232674],"a:both":["a58",232674,238239,248556],"a:thirteen":["a58",248556,254985,265590],"a:have":["a58",265590,270723,279600],"a:hey":["a58",279600,284589,293898],"a:most":["a58",293898,299751,311508],"a:hello":["a58",311508,317073,328254],"a:what":["a58",328254,333243,343992],"a:eight":["a59",0,5277,15882],"a:each":["a59",15882,21303,30756],"a:seventy":["a59",30756,37185,48798],"a:few":["a59",48798,54075,64824],"a:November":["a59",64824,70965,82722],"a:nobody":["a59",82722,89295,99900],"a:sixty":["a59",99900,106185,117366],"a:a few":["a59",117366,123507,133392],"a:America":["a59",133392,139821,148842],"a:nine":["a59",148842,154407,164580],"a:another":["a59",164580,170145,180750],"a:the":["a59",180750,185163,194616],"a:OK":["a59",194616,200613,210498],"a:anyone":["a59",210498,216495,224220],"a:a/an":["a59",224220,231657,243270],"a:Saturday":["a59",243270,249411,260880],"a:twelve":["a59",260880,266733,277770],"a:this":["a59",277770,282903,291636],"a:fourteen":["a59",291636,298209,311838],"a:can":["a59",311838,317115,329592],"a:nothing":["a60",0,5853,16458],"a:which":["a60",16458,21879,30180],"a:seventeen":["a60",30180,37329,49086],"a:girl":["a60",49086,54363,66984],"a:sixteen":["a60",66984,73701,85746],"a:pen":["a60",85746,90879,100764],"a:Sunday":["a60",100764,106617,119958],"a:China":["a60",119958,125667,139440],"a:something":["a60",139440,145437,156042],"a:yellow":["a60",156042,161607,170772],"a:woman":["a60",170772,176193,187086],"a:some":["a60",187086,192075,200232],"a:do":["a60",200232,205221,214962],"a:dog":["a60",214962,220671,233436],"a:December":["a60",233436,239577,250326],"a:every":["a60",250326,255891,267072],"a:Thursday":["a60",267072,273501,284394],"a:red":["a60",284394,289671,300564],"a:cat":["a60",300564,305841,318894],"a:he":["a60",318894,323883,333336],"a:anything":["a61",0,6285,15162],"a:who":["a61",15162,20295,28020],"a:several":["a61",28020,33585,44622],"a:they":["a61",44622,49611,59208],"a:August":["a61",59208,65349,80994],"a:three":["a61",80994,86415,98748],"a:fifty":["a61",98748,104457,116502],"a:many":["a61",116502,122067,132240],"a:Mr.":["a61",132240,138237,151722],"a:Friday":["a61",151722,157719,169476],"a:blue":["a61",169476,174897,183198]},packs={};
+const pack=n=>packs[n]??=fetch(`${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete packs[n];throw e});
+const pre=f=>{if(clip[f])return clip[f];const s=f.endsWith('-s'),v=VO[s?f.slice(0,-2):f];if(!v)return Promise.reject(0);
+  return pack(v[0]).then(b=>clip[f]??=URL.createObjectURL(new Blob([b.slice(v[s?2:1],v[s?3:2])],{type:'audio/mpeg'})))};
+const warm=(...f)=>f.forEach(x=>{const c=pre(x);if(c.catch)c.catch(()=>{})});
+function play(f,t){want=f;const go=u=>{if(want!==f)return;try{synth?.cancel()}catch{}AU.src=u;AU.play().catch(e=>{if(e.name!=='AbortError')tts(t)})};
+  const c=pre(f);typeof c==='string'?go(c):c.then(go,()=>{if(want===f)tts(t)})}
+// 預錄檔載不到時，才用裝置內建的語音
+function tts(t){if(!synth||!window.SpeechSynthesisUtterance)return toast('這個瀏覽器不能發音，請改用 Safari 或 Chrome 開啟');
+  try{synth.cancel();const u=new SpeechSynthesisUtterance(t),us=synth.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
+  u.lang='en-US';u.rate=.9;const v=us.find(v=>/natural|enhanced|premium|google us/i.test(v.name))||us.find(v=>/samantha|ava|allison|aria|jenny|zira/i.test(v.name))||us.find(v=>v.default)||us[0];if(v)u.voice=v;
+  u.onerror=e=>{if(!/cancel|interrupt/.test(e.error))toast('發音失敗，請改用 Safari 或 Chrome 開啟')};synth.speak(u)}catch{toast('發音失敗，請改用 Safari 或 Chrome 開啟')}}
+
+const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>';
+const sayB=(t,l,f=t)=>`<button class="say" data-say="${esc(t)}" data-f="${esc(f)}" aria-label="播放發音：${esc(t)}">${SPK}${l||''}</button>`;
+const medal=on=>`<svg class="md" width="36" height="43" viewBox="0 0 40 48" aria-hidden="true">${on?'<path d="M9 2h9l4 15h-9zM31 2h-9l-4 15h9z" fill="#d8432e"/><circle cx="20" cy="30" r="15" fill="#d99a12"/><circle cx="20" cy="29" r="13.5" fill="#ffcb3d"/><g fill="#8a5a00"><ellipse cx="20" cy="33" rx="5.5" ry="4.5"/><circle cx="12.5" cy="27.500" r="2.400"/><circle cx="17.200" cy="23.500" r="2.500"/><circle cx="22.800" cy="23.500" r="2.500"/><circle cx="27.500" cy="27.500" r="2.400"/></g>':'<circle cx="20" cy="29" r="13.5" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 4"/>'}</svg>`;
+
+const eyes=a=>a?'<g fill="#ffcb3d"><ellipse cx="60" cy="62" rx="7" ry="8"/><ellipse cx="92" cy="62" rx="7" ry="8"/></g><g fill="#0b1530"><ellipse cx="60" cy="62" rx="2.5" ry="6.5"/><ellipse cx="92" cy="62" rx="2.5" ry="6.5"/></g>':'<path d="M52 62q8 7 16 0M84 62q8 7 16 0" fill="none" stroke="var(--cat2)" stroke-width="3" stroke-linecap="round"/>';
+const head=a=>`<path d="M38 52 40 14q1-5 5-2l20 16h22l20-16q4-3 5 2l2 38q0 38-38 38T38 52z" fill="var(--cat)"/><path d="m46 24 11 9-10 8zM106 24l-11 9 10 8z" fill="#ff9d8a"/>${eyes(a)}<path d="M72 72h8l-4 5z" fill="#ff9d8a"/><path d="M76 77q-5 7-10 2M76 77q5 7 10 2M50 74l-22-3M50 79l-21 5M102 74l22-3M102 79l21 5" fill="none" stroke="var(--cat2)" stroke-width="2" stroke-linecap="round"/>`;
+const cat=a=>`<svg class="cat" width="230" height="138" viewBox="0 0 250 150" aria-hidden="true"><path d="M222 104q22 8 16 38" fill="none" stroke="var(--cat)" stroke-width="15" stroke-linecap="round"/><path d="M60 118q-6-62 80-66 92-2 92 66z" fill="var(--cat)"/>${head(a)}<rect x="44" y="104" width="30" height="17" rx="8.5" fill="var(--cat2)"/><rect x="82" y="104" width="30" height="17" rx="8.5" fill="var(--cat2)"/></svg>`;
+const LOGO='<img class="lg" src="logo.png" alt="Davin English">';
+// 貓咪券輪流出現老師家的兩隻貓：單數張黑貓、雙數張賓士貓
+const PIC=i=>i%2?'<img class="pic k2" src="cat2.jpg" alt="賓士貓">':'<img class="pic k1" src="cat1.jpg" alt="黑貓">';
+const INLINE=/\bLine\//i.test(navigator.userAgent);
+let view='home',Q=[],cur=null,flip=false,mode='study',undo=null,Z=null,q='',lim=100;
+const NAV=[['home','今日單字'],['words','單字表'],['cats','貓咪券'],['set','設定']];
+function draw(){roll();document.body.className=view==='study'||view==='quiz'?'focus':'';$('#nav').innerHTML=NAV.map(([k,t])=>`<button data-go="${k}" ${view===k?'aria-current="page"':''}>${t}</button>`).join('');V[view]()}
+const go=v=>{view=v;draw();scrollTo(0,0)};
+
+const V={
+home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.done[t.k]),todo=due().length+newLeft();
+ app.innerHTML=`<h1>${S.name?esc(S.name)+'，':''}${all?'今天的任務完成了':'今天來學單字'}</h1>
+ <p>${S.streak&&S.last>=today()-1?`已經連續 ${S.streak} 天`:'每完成一個任務，拿一枚獎章'}</p>
+ <button class="chip" data-go="words"><span>${list0().name}　${list0().sub}</span><u>更換</u></button>
+ ${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>這樣背的進度可能不會留下來。請按右下角的「⋮」，選「以預設瀏覽器開啟」，再開始背。</p>':''}${store?'':'<p class="box">這個瀏覽器不會保存進度。請用 Safari 或 Chrome 開啟，並關掉無痕模式。</p>'}
+ <section class="box shelf">${cat(all||a>=PER_TICKET)}
+ <h2>${a>=PER_TICKET?'集滿了，可以換貓咪券':`再 ${PER_TICKET-n} 枚獎章換一張貓咪圖`}</h2>
+ <div class="meds" role="img" aria-label="目前 ${a} 枚獎章">${Array.from({length:PER_TICKET},(_,i)=>medal(i<n)).join('')}</div>
+ ${a>PER_TICKET?`<p class="soft">目前共有 ${a} 枚獎章</p>`:''}
+ ${a>=PER_TICKET?'<button class="go" data-act="redeem">兌換貓咪券</button>':''}
+ </section>
+ <section class="box"><h2 style="margin-bottom:10px">每日任務</h2>${T.map(t=>`<div class="task">${medal(S.got.done[t.k])}<b>${t.t}</b><span class="soft">${t.ok?'完成':S.got.done[t.k]?'今天已領':t.p}</span></div>`).join('')}
+ <div class="stack" style="margin-top:10px">
+ ${todo?`<button class="go" data-act="study">開始背單字（${todo} 張）</button>`:''}
+ <button class="${todo?'alt':'go'}" data-act="quiz" ${seen().length<QUIZ_N?'disabled':''}>${seen().length<QUIZ_N?`學滿 ${QUIZ_N} 個字就能測驗`:'小測驗'}</button>
+ ${!todo&&seen().length?'<button class="alt" data-act="practice">多練 10 張最不熟的字</button>':''}</div></section>`},
+
+study(){if(!cur){app.innerHTML=`<div class="box stack" style="margin-top:60px"><h1>${mode==='practice'?'練習完成':'今天的卡片清空了'}</h1><p>${L().day.quiz>=QUIZ_PASS?'今天的測驗也通過了，明天見。':S.got.done.c?'接著考小測驗，看看記住多少。':'接著考小測驗，再拿一枚獎章。'}</p><button class="go" data-act="${L().day.quiz>=QUIZ_PASS?'home':'quiz'}">${L().day.quiz>=QUIZ_PASS?'回到今日單字':'開始小測驗'}</button><button class="alt" data-act="${undo?'undo':'home'}">${undo?'復原上一張':'回到今日單字'}</button></div>`;return}
+ const x=cur,c=L().cards[x.w],lab=['忘了','模糊','記得','很熟'],ex=x.ex.replace(/\*/g,'');warm(x.id,x.id+'-s');if(Q[0])warm(Q[0].id);
+ app.innerHTML=`<div class="row"><button data-act="home">結束</button><span>還剩 ${Q.length+1} 張</span><button data-act="undo" ${undo?'':'disabled'}>復原</button></div>
+ <section class="box face" style="margin-top:6px">${!c?'<span class="soft">新單字</span>':''}<div class="word" lang="en">${x.w}</div>${sayB(x.w,'聽發音',x.id)}
+ ${flip?`<div class="zh">${x.zh}</div><div class="soft">${POS[x.pos]}</div><div><p class="ex" lang="en">${x.ex.replace(/\*(.+?)\*/g,'<b>$1</b>')}</p><p>${x.exzh}</p></div>${sayB(ex,'聽例句',x.id+'-s')}`:'<p class="soft">先在心裡說出中文</p>'}</section>
+ ${!flip?`<button class="go" style="margin-top:14px" data-act="flip">我想好了，翻面</button>${!c&&mode==='study'?'<button class="skip" data-act="skip">這個字早就會了，跳過</button>':''}`:mode==='practice'?'<button class="go" style="margin-top:14px" data-act="nextp">下一張</button>':`<div class="rate">${lab.map((t,r)=>{const n=next(c,r).i,k=Math.min(Q.length,r?6:3);return`<button data-rate="${r}">${t}<small>${n?n+' 天後':k?`隔 ${k} 張`:'馬上再看'}</small></button>`}).join('')}</div><p style="margin-top:10px;font-size:15px;text-align:center">按鈕下面是這個字下次出現的時間</p>`}`},
+
+quiz(){if(Z.n>=Z.qs.length){const ok=Z.score>=QUIZ_PASS;app.innerHTML=`<div class="box stack" style="margin-top:40px"><h1>答對 ${Z.score} 題</h1><p>${ok?'通過今天的測驗了。':S.got.done.c?'可以再考一次。':`答對 ${QUIZ_PASS} 題就能拿獎章，可以再考一次。`}</p>${Z.bad.length?`<div><b>答錯的字</b>${Z.bad.map(x=>`<div class="wl">${sayB(x.w,'',x.id)}<span lang="en">${x.w}</span><span>${x.zh}</span></div>`).join('')}</div>`:''}<button class="go" data-act="${ok?'home':'quiz'}">${ok?'回到今日單字':'再考一次'}</button>${ok?'':'<button class="alt" data-act="home">回到今日單字</button>'}</div>`;return}
+ const {x,o,en}=Z.qs[Z.n];if(en)warm(x.id);app.innerHTML=`<div class="row"><button data-act="home">結束</button><div class="bar"><i style="width:${Z.n/Z.qs.length*100}%"></i></div><span>${Z.n+1}/${Z.qs.length}</span></div>
+ <section class="box face" style="min-height:200px"><div class="${en?'word':'zh'}">${en?x.w:x.zh}</div>${en?sayB(x.w,'聽發音',x.id):`<span class="soft">${POS[x.pos]}</span>`}</section>
+ <div class="opt">${o.map((y,i)=>`<button data-pick="${i}" ${Z.pick!=null?'disabled style="opacity:1"':''} class="${Z.pick!=null?(y===x?'ok':i===Z.pick?'no':''):''}">${en?y.zh:y.w}${Z.pick!=null?(y===x?'　正確答案':i===Z.pick?'　你選的':''):''}</button>`).join('')}</div>
+ ${Z.pick!=null?'<button class="go" style="margin-top:14px" data-act="nextq">下一題</button>':''}`},
+
+words(){const t=today();app.innerHTML=`<h1>單字表</h1><p>選一個來背。每個表的進度分開記，換過去再換回來都還在。</p>
+ ${LISTS.map(l=>{const on=l.id===S.cur,n=learned(l),d=Object.values(S.lists[l.id].cards).filter(c=>c.d<=t).length;return`<section class="box wb${on?' on':''}" data-list="${l.id}"><div class="row"><h2>${l.name}</h2>${on?'<span class="tag">使用中</span>':''}</div><p class="soft">${l.sub}</p>
+ <div class="row" style="margin:10px 0 4px"><div class="bar"><i style="width:${n/l.words.length*100}%"></i></div><span>${n}/${l.words.length} 字</span></div><p class="soft">${!n?'還沒開始':d?`有 ${d} 個字該複習`:'今天沒有要複習的字'}</p>
+ <div class="two">${on?'<button class="go" data-act="home">去背單字</button>':`<button class="go" data-act="pick" data-id="${l.id}">${n?'接著背這個':'開始背這個'}</button>`}<button class="alt" data-act="clear" data-id="${l.id}" ${n?'':'disabled'}>重新開始</button></div></section>`}).join('')}
+ <h2 style="margin-top:28px">「${list0().name}」的單字</h2><div style="margin-top:10px"><input id="find" type="search" placeholder="搜尋英文或中文" aria-label="搜尋單字" value="${esc(q)}"></div><section class="box" id="list"></section>`;list()},
+
+cats(){const a=avail();app.innerHTML=`<h1>貓咪券</h1><p>截圖用 LINE 傳給 Davin 老師，就會收到貓咪圖。</p>
+ ${a>=PER_TICKET?'<button class="go" style="margin-top:16px" data-act="redeem">兌換一張新的貓咪券</button>':''}
+ ${S.tickets.length?[...S.tickets].map((t,i)=>`<section class="box ticket">${LOGO}${PIC(i)}<strong>貓咪券 第 ${i+1} 張</strong><p>${esc(t.name||'（還沒填名字）')}</p><p class="soft">${dstr(t.d)} 兌換，當時已學 ${t.n} 字</p></section>`).reverse().join(''):`<section class="box ticket"><div class="duo">${PIC(0)}${PIC(1)}</div><strong>牠們在等你</strong><p>${a>=PER_TICKET?"獎章集滿了，快去換第一張貓咪券。":`再集 ${PER_TICKET-a} 枚獎章就能換第一張貓咪券。`}</p></section>`}`},
+
+set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（會印在貓咪券上）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
+ <section class="box stack"><h2>換手機或換電腦</h2><p class="soft">進度只存在這台裝置的這個瀏覽器。換裝置前先複製進度碼，到新裝置貼上。</p><button class="go" data-act="copy">複製進度碼</button><textarea id="code" rows="3" aria-label="進度碼" placeholder="在這裡貼上進度碼"></textarea><button class="alt" data-act="load">用進度碼還原</button></section>
+ <section class="box stack"><h2>重新開始</h2><p class="soft">會清掉這台裝置上所有單字表的進度、獎章和貓咪券。只想重背一個表的話，到「單字表」按「重新開始」。</p><button class="alt" data-act="reset">清除全部進度</button></section>`}
+};
+function list(){const k=q.trim().toLowerCase(),all=W.filter(x=>!k||x.w.toLowerCase().includes(k)||x.zh.includes(k)),r=all.slice(0,lim);
+ $('#list').innerHTML=r.map(x=>{const c=L().cards[x.w];return`<div class="wl">${sayB(x.w,'',x.id)}<div><b lang="en">${x.w}</b> <span class="soft">${x.pos}.</span><br>${x.zh}</div><span class="soft">${!c?'未學':!c.i?'學習中':c.d<=today()?'該複習':c.d-today()+' 天後'}</span></div>`}).join('')+(all.length>lim?`<button class="alt" style="margin-top:12px" data-act="more">再看 100 個（共 ${all.length} 個）</button>`:'')||'<p>找不到這個字。</p>'}
+function startStudy(){mode='study';undo=null;const n=unseen().slice(0,newLeft()),d=shuf(due());Q=[];while(d.length||n.length){if(d.length)Q.push(...d.splice(0,2));if(n.length)Q.push(n.shift())}cur=Q.shift()||null;flip=false;go('study')}
+function rate(r){roll();undo={s:JSON.stringify(S),Q:[...Q],cur,flip};const x=cur,c=L().cards[x.w];if(c)L().day.rev++;else L().day.neu++;
+ const n=L().cards[x.w]=next(c,r);if(!n.i)Q.splice(Math.min(Q.length,r?6:3),0,x);cur=Q.shift()||null;flip=false;award();go('study')}
+const sense=x=>x.zh.replace(/（.*?）/g,'').split('；'),clash=(a,b)=>sense(a).some(s=>sense(b).includes(s))||a.w.toLowerCase()===b.w.toLowerCase();
+function startQuiz(){const pool=shuf(seen()).slice(0,QUIZ_N);Z={n:0,score:0,bad:[],pick:null,qs:pool.map((x,i)=>{const same=shuf(W.filter(y=>y!==x&&y.pos===x.pos)),rest=shuf(W.filter(y=>y.pos!==x.pos));return{x,en:i%2===0,o:shuf([x,...[...same,...rest].reduce((a,y)=>{if(a.length<3&&![x,...a].some(z=>clash(z,y)))a.push(y);return a},[])])}})};go('quiz')}
+// 換單字表：收掉背到一半的那一輪，記錄都已經存好了
+function use(id){S.cur=id;W=list0().words;Q=[];cur=null;undo=null;Z=null;flip=false;q='';lim=100;save()}
+const A={home:()=>go('home'),study:startStudy,quiz:startQuiz,
+ practice(){mode='practice';undo=null;Q=[...seen()].sort((a,b)=>L().cards[b.w].l-L().cards[a.w].l||L().cards[a.w].i-L().cards[b.w].i).slice(0,10);cur=Q.shift();flip=false;go('study')},
+ flip(){flip=true;draw()},nextp(){roll();L().day.prac++;cur=Q.shift()||null;flip=false;award();go('study')},
+ // 跳過：60 天後才再出現一次，不算今天學的新字，另外補一個新字進來
+ skip(){roll();undo={s:JSON.stringify(S),Q:[...Q],cur,flip};L().cards[cur.w]={i:60,e:2.5,l:0,d:today()+60};
+  const x=unseen().find(y=>!Q.includes(y));if(x)Q.push(x);cur=Q.shift()||null;flip=false;award();toast('跳過了，60 天後再確認一次');go('study')},
+ undo(){if(!undo)return;S=JSON.parse(undo.s);Q=undo.Q;cur=undo.cur;flip=undo.flip;undo=null;save();draw()},
+ nextq(){Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){roll();L().day.quiz=Math.max(L().day.quiz,Z.score);award()}go('quiz')},
+ redeem(){if(avail()<PER_TICKET)return;if(!S.name.trim()){toast('先填名字，老師才知道是誰的券');go('set');$('#name').focus();return}S.tickets.push({d:today(),n:total(),name:S.name.trim()});save();go('cats')},
+ async copy(){const c=enc();$('#code').value=c;try{await navigator.clipboard.writeText(c);toast('已複製進度碼')}catch{$('#code').select();toast('請長按下面的進度碼複製')}},
+ load(b){let o;try{o=dec($('#code').value.trim())}catch{}
+  if(!valid(o))return toast('進度碼不完整，請重新複製一次');if(!confirm2(b,'load','再按一次，蓋掉這台的進度'))return;
+  S=tidy(o);use(S.cur);toast('進度還原了');go('home')},
+ pick(b){use(b.dataset.id);toast(`換到「${list0().name}」了`);draw()},
+ more(){lim+=100;list()},
+ clear(b){const l=LISTS.find(l=>l.id===b.dataset.id);if(!confirm2(b,'clear','再按一次，清除這個表'))return;
+  S.lists[l.id]={cards:{},day:null};if(l.id===S.cur)use(l.id);save();toast(`「${l.name}」重新開始了，獎章都還在`);draw()},
+ reset(b){if(confirm2(b,'reset','再按一次，全部清除')){S=blank();use(S.cur);toast('已重新開始');go('home')}}};
+function confirm2(b,k,t){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t;return false}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.say)play(d.f,d.say);else if(d.go)go(d.go);else if(d.rate)rate(+d.rate);
+ else if(d.pick){const z=Z.qs[Z.n];Z.pick=+d.pick;if(z.o[Z.pick]===z.x)Z.score++;else Z.bad.push(z.x);draw()}
+ else if(d.act)A[d.act](b)});
+document.addEventListener('input',e=>{if(e.target.id==='name'){S.name=e.target.value;save()}if(e.target.id==='find'){q=e.target.value;lim=100;list()}});
+document.addEventListener('keydown',e=>{if(view!=='study'||!cur||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+ if(e.key===' '||e.key==='Enter'){if(e.target.closest?.('button')&&e.key==='Enter')return;if(e.target.closest?.('[data-say],nav,[data-rate]'))return;e.preventDefault();if(!flip)A.flip();else if(mode==='practice')A.nextp()}
+ else if(flip&&mode==='study'&&/^[1-4]$/.test(e.key))rate(e.key-1);else if(e.key==='r')play(cur.id,cur.w)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&L().day&&L().day.d!==today()&&view==='home')draw()});
+draw();
+}
+</script></body></html>

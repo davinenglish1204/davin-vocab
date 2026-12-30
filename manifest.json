@@ -1,0 +1,1 @@
+{"name": "Davin 單字喵", "short_name": "單字喵", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f48f4b", "theme_color": "#285282", "icons": [{"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}]}
