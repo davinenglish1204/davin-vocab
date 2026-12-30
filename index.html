@@ -58,7 +58,7 @@ nav button{flex:1;max-width:150px;font-size:15px;padding:8px 4px}nav [aria-curre
 .go.gold::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #fff6d6,0 0 22px 7px #ffb800;opacity:0;pointer-events:none;animation:glow 2.6s ease-in-out infinite}
 @keyframes shine{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}@keyframes glow{0%,100%{opacity:0}50%{opacity:1}}
 .shelf .gold{margin-top:20px}
-.go.danger{background:#c62828;color:#fff}.go.danger[data-sure]{background:#8e1515}.shelf h2{word-break:keep-all;font-size:clamp(17px,5.1vw,21px);padding-right:34px}.shelf .meds{margin-top:10px}
+.go.danger{background:#c62828;color:#fff}.go.danger[data-sure]{background:#8e1515}.hi #nav{display:none}.hello{padding-top:26px}.hello h1{line-height:1.3}.hello .shelf{margin-top:118px;padding-top:44px}.shelf h2{word-break:keep-all;font-size:clamp(17px,5.1vw,21px);padding-right:34px}.shelf .meds{margin-top:10px}
 #toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--go);color:var(--goi);padding:14px 20px;border-radius:14px;font-weight:700;z-index:5;box-shadow:0 6px 20px #0005}
 </style>
 <header class="brand"><div class="sign"><img src="logo.png" alt="Davin English"></div></header>
@@ -6307,8 +6307,11 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 // 一天從凌晨 4 點開始算，熬夜背也算同一天
 const today=()=>{const d=new Date(Date.now()-4*36e5);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
 const dstr=n=>{const d=new Date(n*864e5);return`${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}`};
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
 // lists[id]={cards,day}：每個單字表各記各的；喵喵獎章、貓咪券、連續天數、got（今天領過的喵喵獎章）是共用的
-const blank=()=>({v:2,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0,say:true});
+// uid：隨機代號，分辨同暱稱的學生；log：還沒傳到老師試算表的簽到；sent：最近一次傳成功是哪天
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');
+const blank=()=>({v:2,uid:newId(),log:{},sent:0,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0,say:true});
 let store=true,S=blank();
 const valid=o=>o&&(o.v===1?o.cards&&typeof o.cards==='object':o.v===2&&o.lists&&typeof o.lists==='object')&&Array.isArray(o.tickets)&&Number.isFinite(o.medals);
 // 讀進度：只收認得的欄位。v1 是只有一個單字表的舊版，整份放進單字表 A
@@ -6318,13 +6321,14 @@ function tidy(o){const s=blank(),src=o.v===1?{a:{cards:o.cards,day:o.day}}:o.lis
     const D=f.day;if(D&&Number.isFinite(D.d))t.day={d:D.d,neu:+D.neu||0,rev:+D.rev||0,prac:+D.prac||0,quiz:+D.quiz||0}}
   const G=o.v===1?o.day:o.got;if(G&&Number.isFinite(G.d))s.got={d:G.d,done:{...G.done}};
   s.name=String(o.name||'').slice(0,20);s.medals=o.medals;s.streak=+o.streak||0;s.last=+o.last||0;if(s.lists[o.cur])s.cur=o.cur;
-  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;if(o.say===false)s.say=false;
+  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;if(o.say===false)s.say=false;if(/^[a-z0-9]{12}$/.test(o.uid))s.uid=o.uid;s.sent=+o.sent||0;
+  for(const k in o.log||{}){const g=o.log[k];if(+k>today()-31&&g&&g.d===iso(+k))s.log[k]={d:g.d,a:+!!g.a,b:+!!g.b,c:+!!g.c,streak:+g.streak||0,total:+g.total||0,list:String(g.list||'').slice(0,30)}}
   s.tickets=o.tickets.map(t=>({d:+t.d||0,n:+t.n||0,name:String(t.name||''),...(+t.c>0?{c:+t.c}:{})}));return s}
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=tidy(o);localStorage.setItem(KEY+'-t','1')}catch{store=false}
 // 進度碼：D3.長度.基準日.其他資料.各表（每字 6 碼：間隔2 日期2 倍率1 忘記次數1；沒學過是 -）
 const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_~';
 const e2=n=>{n=Math.max(0,Math.min(4095,Math.round(n)));return B64[n>>6]+B64[n&63]},e1=n=>B64[Math.max(0,Math.min(63,Math.round(n)))],d2=(s,i)=>B64.indexOf(s[i])*64+B64.indexOf(s[i+1]);
-function enc(){const t=today(),{lists,...m}=S;m.days={};
+function enc(){const t=today(),{lists,log,...m}=S;m.days={};
   const c=LISTS.map(l=>{const f=lists[l.id];m.days[l.id]=f.day;return l.id+':'+l.words.map(x=>{const k=f.cards[x.w];return k?e2(k.i)+e2(k.d-t+2048)+e1((k.e-1.3)*20)+e1(k.l):'-'}).join('').replace(/-+$/,'')}).join('.');
   const b=t+'.'+btoa(unescape(encodeURIComponent(JSON.stringify(m)))).replace(/=+$/,'')+'.'+c;return'D3.'+b.length+'.'+b}
 function dec(s){s=s.replace(/\s+/g,'');if(!s.startsWith('D3.'))return JSON.parse(decodeURIComponent(escape(atob(s))));
@@ -6361,9 +6365,22 @@ function tasks(){roll();const D=L().day,left=unseen().length,fin=!left&&!D.neu,t
   return[fin?{k:'a',t:'多練 10 張最不熟的字',p:`${Math.min(10,D.prac)}/10`,ok:D.prac>=10}:{k:'a',t:`學 ${goal} 個新單字`,p:`${Math.min(goal,D.neu)}/${goal}`,ok:D.neu>=goal},
     {k:'b',t:'把今天的卡片全部清完',p:todo?`剩 ${todo} 張`:'清空',ok:!todo&&D.neu+D.rev+D.prac>0},
     {k:'c',t:`小測驗 ${quizN()} 題答對 ${passN(quizN())} 題`,p:D.quiz?`最高 ${Math.round(D.quiz*10)} 分`:'還沒考',ok:D.quiz>=8}]}
+/* 簽到：有學習的日子，把暱稱、三個任務、連續天數和累計單字傳到老師的試算表。傳失敗就留著，下次再補 */
+const SHEET=location.hostname.endsWith('.github.io')?'https://script.google.com/macros/s/AKfycbwZLH-kTOXCk6WaQb71gBh9GC8LtrPyGSEPjMr_51XfHYpJsreMLx9BtZtyfHsOyDlk/exec':window.SHEET_TEST||'';
+let sendT=0,sendAt=0,sending=false;
+const pack1=()=>JSON.stringify(Object.keys(S.log).sort().slice(-31).map(k=>({...S.log[k],id:S.uid,name:S.name.trim()})));
+function note(now){if(!SHEET)return;const g=S.got.done;S.log[today()]={d:iso(today()),a:+!!g.a,b:+!!g.b,c:+!!g.c,streak:S.streak,total:total(),list:list0().name};later(now||S.sent!==today()?1500:60000)}
+function later(ms){const at=Date.now()+ms;if(sendT&&sendAt<=at)return;clearTimeout(sendT);sendAt=at;sendT=setTimeout(send,ms)}
+async function send(){clearTimeout(sendT);sendT=0;if(!SHEET||sending||!S.name.trim()||!Object.keys(S.log).length)return;
+  sending=true;const old={...S.log},u=S.uid;
+  try{const r=await fetch(SHEET,{method:'POST',body:pack1(),signal:AbortSignal.timeout?.(30000)}),j=await r.json();
+    if(j.ok&&S.uid===u){for(const k in old)if(JSON.stringify(S.log[k])===JSON.stringify(old[k]))delete S.log[k];S.sent=today();save()}}catch{}
+  sending=false}
+// 離開網頁前把還沒傳的補傳；不等回覆，下次打開會再確認一次
+const bye=()=>{if(SHEET&&S.name.trim()&&Object.keys(S.log).length)try{navigator.sendBeacon(SHEET,pack1())}catch{}};
 function award(){let n=0;for(const t of tasks())if(t.ok&&!S.got.done[t.k]){S.got.done[t.k]=1;S.medals++;n++}
   if(n){const d=L().day.d;if(S.last!==d){S.streak=S.last===d-1?S.streak+1:1;S.last=d}
-    toast(`拿到 ${n} 枚喵喵獎章！`+(avail()>=PER_TICKET?'可以換貓咪券了':''))}save()}
+    toast(`拿到 ${n} 枚喵喵獎章！`+(avail()>=PER_TICKET?'可以換貓咪券了':''))}note(n>0);save()}
 // c：換那張券用掉幾枚；沒有記的是以前 7 枚換一張時換的
 const avail=()=>S.medals-S.tickets.reduce((n,t)=>n+(t.c||7),0);
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)};
@@ -6399,7 +6416,7 @@ const PIC=i=>i%2?'<img class="pic k2" src="cat2.jpg" alt="賓士貓">':'<img cla
 const INLINE=/\bLine\//i.test(navigator.userAgent);
 let view='home',Q=[],cur=null,flip=false,mode='study',undo=null,Z=null,q='',lim=100;
 const NAV=[['home','今日單字'],['words','單字表'],['cats','貓咪券'],['set','設定']];
-function draw(){roll();document.body.className=view==='study'||view==='quiz'?'focus':'';$('#nav').innerHTML=NAV.map(([k,t])=>`<button data-go="${k}" ${view===k?'aria-current="page"':''}>${t}</button>`).join('');V[view]()}
+function draw(){roll();if(!S.name.trim()&&view!=='set'){document.body.className='focus hi';V.hello();return}document.body.className=view==='study'||view==='quiz'?'focus':'';$('#nav').innerHTML=NAV.map(([k,t])=>`<button data-go="${k}" ${view===k?'aria-current="page"':''}>${t}</button>`).join('');V[view]()}
 const go=v=>{hush();view=v;draw();scrollTo(0,0)};
 
 const V={
@@ -6420,6 +6437,10 @@ home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.d
  <button class="${todo?'alt':'go'}" data-act="quiz" ${seen().length<5?'disabled':''}>${seen().length<5?`學滿 5 個字就能測驗`:'小測驗'}</button>
  ${!todo&&seen().length?'<button class="alt" data-act="practice">多練 10 張最不熟的字</button>':''}</div></section>`},
 
+hello(){app.innerHTML=`<div class="hello">${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>進度可能不會留下來。請先按右下角的「⋮」，選「以預設瀏覽器開啟」，再填暱稱。</p>':''}
+ <h1>歡迎來到<br>Davin 單字喵</h1><section class="box shelf stack">${cat(1)}<label for="nick"><b>你的暱稱</b><br><span class="soft">填老師認得出來的，例如「小明 國二」。不用填全名。</span></label>
+ <input id="nick" maxlength="20" autocomplete="off" enterkeyhint="go"><button class="go" data-act="hi">開始</button><p class="soft">老師會看到你的暱稱和每天的學習紀錄：完成哪些任務、學了幾個字。</p></section>
+ <button class="skip" data-go="set">換手機了，我有進度碼</button></div>`},
 study(){if(!cur){app.innerHTML=`<div class="box stack" style="margin-top:60px"><h1>${mode==='practice'?'練習完成':'今天的卡片清空了'}</h1><p>${L().day.quiz>=8?'今天的測驗也通過了，明天見。':S.got.done.c?'接著考小測驗，看看記住多少。':'接著考小測驗，再拿一枚喵喵獎章。'}</p><button class="go" data-act="${L().day.quiz>=8?'home':'quiz'}">${L().day.quiz>=8?'回到今日單字':'開始小測驗'}</button><button class="alt" data-act="${undo?'undo':'home'}">${undo?'復原上一張':'回到今日單字'}</button></div>`;return}
  const x=cur,c=L().cards[x.w],lab=['忘了','模糊','記得','很熟'],ex=x.ex.replace(/\*/g,'');warm(x.id,x.id+'-s');if(Q[0])warm(Q[0].id);
  app.innerHTML=`<div class="row"><button data-act="home">結束</button><span>還剩 ${Q.length+1} 張</span><button data-act="undo" ${undo?'':'disabled'}>復原</button></div>
@@ -6443,7 +6464,7 @@ cats(){const a=avail();app.innerHTML=`<h1>貓咪券</h1><p>截圖用 LINE 傳給
  ${a>=PER_TICKET?'<button class="go gold" style="margin-top:16px" data-act="redeem">兌換一張新的貓咪券</button>':''}
  ${S.tickets.length?[...S.tickets].map((t,i)=>`<section class="box ticket">${LOGO}${PIC(i)}<strong>貓咪券 第 ${i+1} 張</strong><p>${esc(t.name||'（還沒填名字）')}</p><p class="soft">${dstr(t.d)} 兌換，當時已學 ${t.n} 字</p></section>`).reverse().join(''):`<section class="box ticket"><div class="duo">${PIC(0)}${PIC(1)}</div><strong class="goal">${a>=PER_TICKET?"喵喵獎章集滿了，<br>快去換第一張貓咪照片":`再集 ${PER_TICKET-a} 枚喵喵獎章，<br>就能換第一張貓咪照片`}</strong></section>`}`},
 
-set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（會印在貓咪券上）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
+set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（會印在貓咪券上，老師也會在簽到紀錄看到）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
  <section class="box"><h2>每天學幾個新單字</h2><p class="soft">選適合自己的就好，不管選哪個，拿到的喵喵獎章都一樣多。</p><div class="pace" role="group" aria-label="每天新單字量">${PACE.map(([n,t,c])=>`<button data-act="pace" data-n="${n}" aria-pressed="${S.plan.g===n}"><b>${n} 個</b><span>${t}</span><small>約 ${c} 張</small></button>`).join('')}</div>
  <p class="soft">${today()<S.plan.from?`今天已經開始背了，今天還是 ${S.plan.was} 個，明天起改成 ${S.plan.g} 個。`:'「約幾張」是每天要看的卡片，包含複習舊的字。'}</p></section>
  <section class="box"><h2>翻面後自動唸例句</h2><p class="soft">在圖書館或車上不方便出聲時可以關掉，要聽再按「聽例句」。</p><div class="pace two" role="group" aria-label="翻面後自動唸例句">${[[1,'自動唸'],[0,'不要唸']].map(([v,t])=>`<button data-act="say" data-on="${v}" aria-pressed="${S.say===!!v}"><b>${t}</b></button>`).join('')}</div></section>
@@ -6459,7 +6480,7 @@ const sense=x=>x.zh.replace(/（.*?）/g,'').split('；'),clash=(a,b)=>sense(a).
 function startQuiz(){const pool=shuf(seen()).slice(0,quizN());Z={n:0,score:0,bad:[],pick:null,qs:pool.map((x,i)=>{const same=shuf(W.filter(y=>y!==x&&y.pos===x.pos)),rest=shuf(W.filter(y=>y.pos!==x.pos));return{x,en:i%2===0,o:shuf([x,...[...same,...rest].reduce((a,y)=>{if(a.length<3&&![x,...a].some(z=>clash(z,y)))a.push(y);return a},[])])}})};go('quiz')}
 // 換單字表：收掉背到一半的那一輪，記錄都已經存好了
 function use(id){S.cur=id;W=list0().words;Q=[];cur=null;undo=null;Z=null;flip=false;q='';lim=100;save()}
-const A={home:()=>go('home'),study:startStudy,quiz:startQuiz,
+const A={hi(){const n=$('#nick').value.trim();if(!n){toast('先填暱稱，老師才知道是你');$('#nick').focus();return}S.name=n;save();go('home')},home:()=>go('home'),study:startStudy,quiz:startQuiz,
  practice(){mode='practice';undo=null;Q=[...seen()].sort((a,b)=>L().cards[b.w].l-L().cards[a.w].l||L().cards[a.w].i-L().cards[b.w].i).slice(0,10);cur=Q.shift();flip=false;go('study')},
  flip(){flip=true;draw();if(S.say)play(cur.id+'-s',cur.ex.replace(/\*/g,''),true)},nextp(){roll();L().day.prac++;cur=Q.shift()||null;flip=false;award();go('study')},
  // 跳過：60 天後才再出現一次，不算今天學的新字，另外補一個新字進來
@@ -6478,17 +6499,17 @@ const A={home:()=>go('home'),study:startStudy,quiz:startQuiz,
  more(){lim+=100;list()},
  clear(b){const l=LISTS.find(l=>l.id===b.dataset.id);if(!confirm2(b,'clear','再按一次清除'))return;
   S.lists[l.id]={cards:{},day:null};if(l.id===S.cur)use(l.id);save();toast(`「${l.name}」的進度清除了，喵喵獎章都還在`);draw()},
- reset(b){if(confirm2(b,'reset','再按一次，全部清除')){S=blank();use(S.cur);toast('已重新開始');go('home')}}};
+ reset(b){if(confirm2(b,'reset','再按一次，全部清除')){const{uid,log}=S;S=blank();S.uid=uid;S.log=log;use(S.cur);toast('已重新開始');go('home')}}};
 function confirm2(b,k,t){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t;return false}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.say)play(d.f,d.say);else if(d.go)go(d.go);else if(d.rate)rate(+d.rate);
  else if(d.pick){const z=Z.qs[Z.n];Z.pick=+d.pick;if(z.o[Z.pick]===z.x)Z.score++;else Z.bad.push(z.x);draw()}
  else if(d.act)A[d.act](b)});
 document.addEventListener('input',e=>{if(e.target.id==='name'){S.name=e.target.value;save()}if(e.target.id==='find'){q=e.target.value;lim=100;list()}});
-document.addEventListener('keydown',e=>{if(view!=='study'||!cur||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+document.addEventListener('keydown',e=>{if(e.target.id==='nick'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();A.hi();return}if(view!=='study'||!cur||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
  if(e.key===' '||e.key==='Enter'){if(e.target.closest?.('button')&&e.key==='Enter')return;if(e.target.closest?.('[data-say],nav,[data-rate]'))return;e.preventDefault();if(!flip)A.flip();else if(mode==='practice')A.nextp()}
  else if(flip&&mode==='study'&&/^[1-4]$/.test(e.key))rate(e.key-1);else if(e.key==='r')play(cur.id,cur.w)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&L().day&&L().day.d!==today()&&view==='home')draw()});
-fromLink();draw();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bye();else if(SHEET)later(1500);if(!document.hidden&&L().day&&L().day.d!==today()&&view==='home')draw()});
+addEventListener('online',()=>later(1500));later(2500);fromLink();draw();
 }
 </script></body></html>
