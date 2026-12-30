@@ -6333,18 +6333,28 @@ const DEX=[
  {id:'grit',k:'a',n:'不屈不撓',b:'玳瑁貓',s:'沒過？那就再來一次。',h:'小測驗沒通過，再挑戰到通過',ok:()=>again},
  {id:'shop',k:'a',n:'三日不打烊',b:'三花貓',s:'今天也有開門，歡迎光臨。',h:'連續學習 3 天',ok:()=>S.streak>=3},
  {id:'gym',k:'a',n:'一週鐵貓',b:'英國短毛貓',s:'話不多，但每天都會來。',h:'連續學習 7 天',ok:()=>S.streak>=7},
+ {id:'d14',k:'a',n:'雙週不斷電',b:'美國捲耳貓',s:'十四天了，我的燈還亮著。',h:'連續學習 14 天',ok:()=>S.streak>=14},
+ {id:'d30',k:'a',n:'滿月貓',b:'日本短尾貓',s:'一整個月，每天都有你陪我看月亮。',h:'連續學習 30 天',ok:()=>S.streak>=30},
+ {id:'d100',k:'a',n:'百日傳說',b:'金色長毛貓',s:'一百天。從今天起，王座分你一半。',h:'連續學習 100 天',ok:()=>S.streak>=100},
  {id:'home',k:'a',n:'歡迎回家',b:'虎斑貓',s:'你回來啦，魚幫你留著了。',h:'休息幾天也沒關係，牠會等你回來',ok:()=>back},
  {id:'early',k:'a',n:'早起的貓有魚吃',b:'緬因貓',s:'早起背單字，魚都比較大條。',h:'早上 8 點前清完當天的卡片',ok:()=>{const t=new Date().getHours();return!!S.got?.done.b&&t>=4&&t<8}},
  {id:'w100',k:'a',n:'百字達成',b:'橘白貓',s:'一百個單字，熱騰騰上桌。',h:'學完 100 個單字',ok:()=>total()>=100},
  {id:'w500',k:'a',n:'小小學者',b:'俄羅斯藍貓',s:'書裡的字，越來越多都認識了。',h:'學完 500 個單字',ok:()=>total()>=500},
  {id:'w1000',k:'a',n:'飛向宇宙',b:'無毛貓',s:'一千個單字，夠我飛到月球了。',h:'學完 1,000 個單字',ok:()=>total()>=1000},
+ {id:'w2000',k:'a',n:'尋寶大師',b:'灰白貓',s:'兩千個單字，比金幣還值錢。',h:'學完 2,000 個單字',ok:()=>total()>=2000},
  {id:'lib',k:'a',n:'圖書館長',b:'黑貓',s:'這一整疊，你全部讀完了。',h:'把一份單字表全部學完',ok:()=>LISTS.some(l=>l.words.every(x=>S.lists[l.id].cards[x.w]))},
  {id:'tea',k:'c',n:'珍珠奶茶',b:'奶茶貓',s:'珍珠要慢慢嚼，單字也是。',h:'換到第 1 張貓咪券',ok:()=>S.tickets.length>=1},
  {id:'spa',k:'c',n:'泡溫泉',b:'波斯貓',s:'泡一下，休息也是進步的一部分。',h:'換到第 2 張貓咪券',ok:()=>S.tickets.length>=2},
  {id:'bike',k:'c',n:'騎腳踏車',b:'孟加拉貓',s:'慢慢騎，也會到很遠的地方。',h:'換到第 3 張貓咪券',ok:()=>S.tickets.length>=3},
  {id:'rain',k:'c',n:'雨天撐傘',b:'異瞳白貓',s:'下雨天，最適合在家背單字。',h:'換到第 4 張貓咪券',ok:()=>S.tickets.length>=4},
  {id:'post',k:'c',n:'快遞員',b:'灰白虎斑貓',s:'你的單字到了，請簽收。',h:'換到第 5 張貓咪券',ok:()=>S.tickets.length>=5},
- {id:'nap',k:'c',n:'睡吊床',b:'布偶貓',s:'今天背完了，一起睡一下。',h:'換到第 6 張貓咪券',ok:()=>S.tickets.length>=6}];
+ {id:'nap',k:'c',n:'睡吊床',b:'布偶貓',s:'今天背完了，一起睡一下。',h:'換到第 6 張貓咪券',ok:()=>S.tickets.length>=6},
+ {id:'ramen',k:'c',n:'吃拉麵',b:'乳牛貓',s:'單字要趁熱背，麵也要趁熱吃。',h:'換到第 7 張貓咪券',ok:()=>S.tickets.length>=7},
+ {id:'garden',k:'c',n:'園丁',b:'阿比西尼亞貓',s:'每天澆一點水，就會開花。',h:'換到第 8 張貓咪券',ok:()=>S.tickets.length>=8},
+ {id:'photo',k:'c',n:'攝影師',b:'金吉拉貓',s:'來，看鏡頭，笑一個。',h:'換到第 9 張貓咪券',ok:()=>S.tickets.length>=9},
+ {id:'paint',k:'c',n:'小畫家',b:'德文捲毛貓',s:'畫錯沒關係，再畫一張就好。',h:'換到第 10 張貓咪券',ok:()=>S.tickets.length>=10},
+ {id:'surf',k:'c',n:'衝浪',b:'玩具虎貓',s:'浪來了就站起來，掉下去再爬上來。',h:'換到第 11 張貓咪券',ok:()=>S.tickets.length>=11},
+ {id:'camp',k:'c',n:'露營',b:'挪威森林貓',s:'熱可可給你，今天辛苦了。',h:'換到第 12 張貓咪券',ok:()=>S.tickets.length>=12}];
 const blank=()=>({v:2,uid:newId(),log:{},sent:0,dex:{},flop:0,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0,say:true});
 let store=true,S=blank();
 const valid=o=>o&&(o.v===1?o.cards&&typeof o.cards==='object':o.v===2&&o.lists&&typeof o.lists==='object')&&Array.isArray(o.tickets)&&Number.isFinite(o.medals);
