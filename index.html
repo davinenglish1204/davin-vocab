@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Davin 單字喵</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="單字喵"><meta name="theme-color" content="#285282"><meta name="robots" content="noindex">
-<meta name="claude:search" content="國中英文單字練習網頁，像 Anki 的間隔複習單字卡。學生翻卡、聽美式發音、按四個記得程度，可切換多個單字表，進度分開記錄，可選每天新單字量，每天完成三個任務拿喵喵獎章，集滿十枚換貓咪券。上方有 Davin English 標誌，橘色與深藍色畫面，首頁趴著一隻藍貓，貓咪券上有黑貓和賓士貓的插畫。English vocabulary flashcards, spaced repetition, medals.">
+<meta name="claude:search" content="國中英文單字練習網頁，像 Anki 的間隔複習單字卡。學生翻卡、聽美式發音、按四個記得程度，可切換多個單字表，進度分開記錄，可選每天新單字量，每天完成三個任務拿喵喵獎章，集滿十枚換貓咪券。上方有 Davin English 標誌，橘色與深藍色畫面，首頁趴著一隻賓士貓，貓咪券上有黑貓和賓士貓的插畫。English vocabulary flashcards, spaced repetition, medals.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f48f4b,#13233f);--ink:light-dark(#10264a,#f4f1ea);--card:light-dark(#fffdf9,#1f3159);--cink:light-dark(#14264d,#f4f1ea);--soft:light-dark(#4d5b7c,#b9c3dc);--line:light-dark(#dfd9ce,#3a4d79);--go:light-dark(#285282,#f48f4b);--goi:light-dark(#fff,#14264d);--hot:light-dark(#b34700,#ffb06b);--cat:light-dark(#285282,#f48f4b);--cat2:light-dark(#fff,#14264d)}
@@ -33,8 +33,8 @@ body:not(.focus) main{padding-top:36px}
 .ticket .lg{display:block;height:58px;width:auto;margin:0 auto 12px;background:#fff;border-radius:12px;padding:6px 14px}
 .pic{display:block;width:100%;height:min(29vh,240px);object-fit:contain;border-radius:16px;margin-bottom:12px}.pic.k1{background:#fff}.pic.k2{background:#f9f6f0;object-fit:cover}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .pic{height:150px}
-.shelf{position:relative;margin-top:104px;padding-top:26px}
-.cat{position:absolute;right:14px;bottom:calc(100% - 30px);width:230px;height:138px;pointer-events:none}
+.shelf{position:relative;margin-top:112px;padding-top:48px}
+.cat{position:absolute;right:12px;bottom:calc(100% - 41px);width:243px;height:143px;pointer-events:none}
 .meds{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 8px;overflow:hidden}
 .task{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .task b{display:block;line-height:1.35}.md{display:block;width:100%;max-width:36px;height:43px;margin:auto}
@@ -54,7 +54,7 @@ nav button{flex:1;max-width:150px;font-size:15px;padding:8px 4px}nav [aria-curre
 .pace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pace button{border:2px solid var(--line);padding:10px 2px;line-height:1.35;display:grid}.pace b{font-size:19px}.pace span{font-size:15px}.pace small{font-weight:400;font-size:13px}.pace.two{grid-template-columns:1fr 1fr;margin-bottom:0}.pace [aria-pressed=true]{background:var(--go);color:var(--goi);border-color:var(--go)}
 .skip{display:block;margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
 .wl{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.wl .say{padding:0;justify-content:center}
-.ticket{text-align:center;border:3px dashed var(--hot)}.ticket svg{width:130px}.ticket strong{font-size:28px;font-weight:900;display:block}.ticket .goal{font-size:23px;line-height:1.5;margin-top:4px}.shelf h2{text-wrap:balance}
+.ticket{text-align:center;border:3px dashed var(--hot)}.ticket svg{width:130px}.ticket strong{font-size:28px;font-weight:900;display:block}.ticket .goal{font-size:23px;line-height:1.5;margin-top:4px}.shelf h2{word-break:keep-all}
 #toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--go);color:var(--goi);padding:14px 20px;border-radius:14px;font-weight:700;z-index:5;box-shadow:0 6px 20px #0005}
 </style>
 <header class="brand"><div class="sign"><img src="logo.png" alt="Davin English"></div></header>
@@ -6387,9 +6387,8 @@ const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="c
 const sayB=(t,l,f=t)=>`<button class="say" data-say="${esc(t)}" data-f="${esc(f)}" aria-label="播放發音：${esc(t)}">${SPK}${l||''}</button>`;
 const medal=on=>`<svg class="md" width="36" height="43" viewBox="0 0 40 48" aria-hidden="true">${on?'<path d="M9 2h9l4 15h-9zM31 2h-9l-4 15h9z" fill="#d8432e"/><circle cx="20" cy="30" r="15" fill="#d99a12"/><circle cx="20" cy="29" r="13.5" fill="#ffcb3d"/><g fill="#8a5a00"><ellipse cx="20" cy="33" rx="5.5" ry="4.5"/><circle cx="12.5" cy="27.500" r="2.400"/><circle cx="17.200" cy="23.500" r="2.500"/><circle cx="22.800" cy="23.500" r="2.500"/><circle cx="27.500" cy="27.500" r="2.400"/></g>':'<circle cx="20" cy="29" r="13.5" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 4"/>'}</svg>`;
 
-const eyes=a=>a?'<g fill="#ffcb3d"><ellipse cx="60" cy="62" rx="7" ry="8"/><ellipse cx="92" cy="62" rx="7" ry="8"/></g><g fill="#0b1530"><ellipse cx="60" cy="62" rx="2.5" ry="6.5"/><ellipse cx="92" cy="62" rx="2.5" ry="6.5"/></g>':'<path d="M52 62q8 7 16 0M84 62q8 7 16 0" fill="none" stroke="var(--cat2)" stroke-width="3" stroke-linecap="round"/>';
-const head=a=>`<path d="M38 52 40 14q1-5 5-2l20 16h22l20-16q4-3 5 2l2 38q0 38-38 38T38 52z" fill="var(--cat)"/><path d="m46 24 11 9-10 8zM106 24l-11 9 10 8z" fill="#ff9d8a"/>${eyes(a)}<path d="M72 72h8l-4 5z" fill="#ff9d8a"/><path d="M76 77q-5 7-10 2M76 77q5 7 10 2M50 74l-22-3M50 79l-21 5M102 74l22-3M102 79l21 5" fill="none" stroke="var(--cat2)" stroke-width="2" stroke-linecap="round"/>`;
-const cat=a=>`<svg class="cat" width="230" height="138" viewBox="0 0 250 150" aria-hidden="true"><path d="M222 104q22 8 16 38" fill="none" stroke="var(--cat)" stroke-width="15" stroke-linecap="round"/><path d="M60 118q-6-62 80-66 92-2 92 66z" fill="var(--cat)"/>${head(a)}<rect x="44" y="104" width="30" height="17" rx="8.5" fill="var(--cat2)"/><rect x="82" y="104" width="30" height="17" rx="8.5" fill="var(--cat2)"/></svg>`;
+// 首頁趴在卡片上的貓：平常睡覺，今天任務全完成或可以換券時睜開眼睛。兩張圖大小和位置相同
+const cat=a=>`<img class="cat" src="cat-${a?'awake':'sleep'}.webp" width="243" height="143" alt="">`;new Image().src='cat-awake.webp';
 const LOGO='<img class="lg" src="logo.png" alt="Davin English">';
 // 貓咪券輪流出現老師家的兩隻貓：單數張黑貓、雙數張賓士貓
 const PIC=i=>i%2?'<img class="pic k2" src="cat2.jpg" alt="賓士貓">':'<img class="pic k1" src="cat1.jpg" alt="黑貓">';
@@ -6406,7 +6405,7 @@ home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.d
  <button class="chip" data-go="words"><span>${list0().name}　${list0().sub}</span><u>更換</u></button>
  ${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>這樣背的進度可能不會留下來。請按右下角的「⋮」，選「以預設瀏覽器開啟」，再開始背。</p>':''}${store?'':'<p class="box">這個瀏覽器不會保存進度。請用 Safari 或 Chrome 開啟，並關掉無痕模式。</p>'}
  <section class="box shelf">${cat(all||a>=PER_TICKET)}
- <h2>${a>=PER_TICKET?'集滿了，可以換貓咪券':`再 ${PER_TICKET-n} 枚喵喵獎章換一張貓咪圖`}</h2>
+ <h2>${a>=PER_TICKET?'集滿了，可以換貓咪券':`再 ${PER_TICKET-n} 枚喵喵獎章<wbr>換一張貓咪圖`}</h2>
  <div class="meds" role="img" aria-label="目前 ${a} 枚喵喵獎章">${Array.from({length:PER_TICKET},(_,i)=>medal(i<n)).join('')}</div>
  ${a>PER_TICKET?`<p class="soft">目前共有 ${a} 枚喵喵獎章</p>`:''}
  ${a>=PER_TICKET?'<button class="go" data-act="redeem">兌換貓咪券</button>':''}
