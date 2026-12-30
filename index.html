@@ -51,7 +51,7 @@ nav button{flex:1;max-width:150px;font-size:15px;padding:8px 4px}nav [aria-curre
 .opt .ok{border-color:#1c8a4d}.opt .no{border-color:#c8322b}
 .chip{display:flex;gap:10px;align-items:center;margin-top:10px;background:var(--card);color:var(--cink);font-size:15px;min-height:44px;padding:6px 14px}.chip u{color:var(--hot);flex:none}
 .wb.on{outline:4px solid var(--go)}.tag{background:var(--go);color:var(--goi);font-size:14px;font-weight:700;border-radius:9px;padding:3px 10px;flex:none}.wb .go{min-height:50px;font-size:17px}.two{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:12px}.two button{padding:8px}
-.pace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pace button{border:2px solid var(--line);padding:10px 2px;line-height:1.35;display:grid}.pace b{font-size:19px}.pace span{font-size:15px}.pace small{font-weight:400;font-size:13px}.pace [aria-pressed=true]{background:var(--go);color:var(--goi);border-color:var(--go)}
+.pace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pace button{border:2px solid var(--line);padding:10px 2px;line-height:1.35;display:grid}.pace b{font-size:19px}.pace span{font-size:15px}.pace small{font-weight:400;font-size:13px}.pace.two{grid-template-columns:1fr 1fr;margin-bottom:0}.pace [aria-pressed=true]{background:var(--go);color:var(--goi);border-color:var(--go)}
 .skip{display:block;margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
 .wl{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.wl .say{padding:0;justify-content:center}
 .ticket{text-align:center;border:3px dashed var(--hot)}.ticket svg{width:130px}.ticket strong{font-size:28px;font-weight:900;display:block}
@@ -5311,7 +5311,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const today=()=>{const d=new Date(Date.now()-4*36e5);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
 const dstr=n=>{const d=new Date(n*864e5);return`${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}`};
 // lists[id]={cards,day}：每個單字表各記各的；獎章、貓咪券、連續天數、got（今天領過的獎章）是共用的
-const blank=()=>({v:2,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0});
+const blank=()=>({v:2,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0,say:true});
 let store=true,S=blank();
 const valid=o=>o&&(o.v===1?o.cards&&typeof o.cards==='object':o.v===2&&o.lists&&typeof o.lists==='object')&&Array.isArray(o.tickets)&&Number.isFinite(o.medals);
 // 讀進度：只收認得的欄位。v1 是只有一個單字表的舊版，整份放進單字表 A
@@ -5321,7 +5321,7 @@ function tidy(o){const s=blank(),src=o.v===1?{a:{cards:o.cards,day:o.day}}:o.lis
     const D=f.day;if(D&&Number.isFinite(D.d))t.day={d:D.d,neu:+D.neu||0,rev:+D.rev||0,prac:+D.prac||0,quiz:+D.quiz||0}}
   const G=o.v===1?o.day:o.got;if(G&&Number.isFinite(G.d))s.got={d:G.d,done:{...G.done}};
   s.name=String(o.name||'').slice(0,20);s.medals=o.medals;s.streak=+o.streak||0;s.last=+o.last||0;if(s.lists[o.cur])s.cur=o.cur;
-  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;
+  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;if(o.say===false)s.say=false;
   s.tickets=o.tickets.map(t=>({d:+t.d||0,n:+t.n||0,name:String(t.name||'')}));return s}
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=tidy(o);localStorage.setItem(KEY+'-t','1')}catch{store=false}
 // 進度碼：D3.長度.基準日.其他資料.各表（每字 6 碼：間隔2 日期2 倍率1 忘記次數1；沒學過是 -）
@@ -5379,8 +5379,10 @@ const pack=n=>packs[n]??=fetch(`${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.ar
 const pre=f=>{if(clip[f])return clip[f];const s=f.endsWith('-s'),v=VO[s?f.slice(0,-2):f];if(!v)return Promise.reject(0);
   return pack(v[0]).then(b=>clip[f]??=URL.createObjectURL(new Blob([b.slice(v[s?2:1],v[s?3:2])],{type:'audio/mpeg'})))};
 const warm=(...f)=>f.forEach(x=>{const c=pre(x);if(c.catch)c.catch(()=>{})});
-function play(f,t){want=f;const go=u=>{if(want!==f)return;try{synth?.cancel()}catch{}AU.src=u;AU.play().catch(e=>{if(e.name!=='AbortError')tts(t)})};
-  const c=pre(f);typeof c==='string'?go(c):c.then(go,()=>{if(want===f)tts(t)})}
+// auto：翻面時自動播放。被瀏覽器擋住或載不到就安靜略過，不改用裝置語音
+function play(f,t,auto){want=f;const go=u=>{if(want!==f)return;try{synth?.cancel()}catch{}AU.src=u;AU.play().catch(e=>{if(!auto&&e.name!=='AbortError')tts(t)})};
+  const c=pre(f);typeof c==='string'?go(c):c.then(go,()=>{if(!auto&&want===f)tts(t)})}
+function hush(){want='';AU.pause();try{synth?.cancel()}catch{}}
 // 預錄檔載不到時，才用裝置內建的語音
 function tts(t){if(!synth||!window.SpeechSynthesisUtterance)return toast('這個瀏覽器不能發音，請改用 Safari 或 Chrome 開啟');
   try{synth.cancel();const u=new SpeechSynthesisUtterance(t),us=synth.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
@@ -5401,7 +5403,7 @@ const INLINE=/\bLine\//i.test(navigator.userAgent);
 let view='home',Q=[],cur=null,flip=false,mode='study',undo=null,Z=null,q='',lim=100;
 const NAV=[['home','今日單字'],['words','單字表'],['cats','貓咪券'],['set','設定']];
 function draw(){roll();document.body.className=view==='study'||view==='quiz'?'focus':'';$('#nav').innerHTML=NAV.map(([k,t])=>`<button data-go="${k}" ${view===k?'aria-current="page"':''}>${t}</button>`).join('');V[view]()}
-const go=v=>{view=v;draw();scrollTo(0,0)};
+const go=v=>{hush();view=v;draw();scrollTo(0,0)};
 
 const V={
 home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.done[t.k]),todo=due().length+newLeft();
@@ -5447,6 +5449,7 @@ cats(){const a=avail();app.innerHTML=`<h1>貓咪券</h1><p>截圖用 LINE 傳給
 set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（會印在貓咪券上）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
  <section class="box"><h2>每天學幾個新單字</h2><p class="soft">選適合自己的就好，不管選哪個，拿到的獎章都一樣多。</p><div class="pace" role="group" aria-label="每天新單字量">${PACE.map(([n,t,c])=>`<button data-act="pace" data-n="${n}" aria-pressed="${S.plan.g===n}"><b>${n} 個</b><span>${t}</span><small>約 ${c} 張</small></button>`).join('')}</div>
  <p class="soft">${today()<S.plan.from?`今天已經開始背了，今天還是 ${S.plan.was} 個，明天起改成 ${S.plan.g} 個。`:'「約幾張」是每天要看的卡片，包含複習舊的字。'}</p></section>
+ <section class="box"><h2>翻面後自動唸例句</h2><p class="soft">在圖書館或車上不方便出聲時可以關掉，要聽再按「聽例句」。</p><div class="pace two" role="group" aria-label="翻面後自動唸例句">${[[1,'自動唸'],[0,'不要唸']].map(([v,t])=>`<button data-act="say" data-on="${v}" aria-pressed="${S.say===!!v}"><b>${t}</b></button>`).join('')}</div></section>
  <section class="box stack"><h2>換手機或換電腦</h2><p class="soft">進度只存在這台裝置的這個瀏覽器。換裝置前先複製進度碼，到新裝置貼上。</p><button class="go" data-act="copy">複製進度碼</button><textarea id="code" rows="3" aria-label="進度碼" placeholder="在這裡貼上進度碼"></textarea><button class="alt" data-act="load">用進度碼還原</button></section>
  <section class="box stack"><h2>重新開始</h2><p class="soft">會清掉這台裝置上所有單字表的進度、獎章和貓咪券。只想重背一個表的話，到「單字表」按「重新開始」。</p><button class="alt" data-act="reset">清除全部進度</button></section>`}
 };
@@ -5461,11 +5464,11 @@ function startQuiz(){const pool=shuf(seen()).slice(0,quizN());Z={n:0,score:0,bad
 function use(id){S.cur=id;W=list0().words;Q=[];cur=null;undo=null;Z=null;flip=false;q='';lim=100;save()}
 const A={home:()=>go('home'),study:startStudy,quiz:startQuiz,
  practice(){mode='practice';undo=null;Q=[...seen()].sort((a,b)=>L().cards[b.w].l-L().cards[a.w].l||L().cards[a.w].i-L().cards[b.w].i).slice(0,10);cur=Q.shift();flip=false;go('study')},
- flip(){flip=true;draw()},nextp(){roll();L().day.prac++;cur=Q.shift()||null;flip=false;award();go('study')},
+ flip(){flip=true;draw();if(S.say)play(cur.id+'-s',cur.ex.replace(/\*/g,''),true)},nextp(){roll();L().day.prac++;cur=Q.shift()||null;flip=false;award();go('study')},
  // 跳過：60 天後才再出現一次，不算今天學的新字，另外補一個新字進來
  skip(){roll();undo={s:JSON.stringify(S),Q:[...Q],cur,flip};L().cards[cur.w]={i:60,e:2.5,l:0,d:today()+60};
   const x=unseen().find(y=>!Q.includes(y));if(x)Q.push(x);cur=Q.shift()||null;flip=false;award();toast('跳過了，60 天後再確認一次');go('study')},
- undo(){if(!undo)return;S=JSON.parse(undo.s);Q=undo.Q;cur=undo.cur;flip=undo.flip;undo=null;save();draw()},
+ undo(){if(!undo)return;hush();S=JSON.parse(undo.s);Q=undo.Q;cur=undo.cur;flip=undo.flip;undo=null;save();draw()},
  nextq(){Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){roll();L().day.quiz=Math.max(L().day.quiz,Z.score*10/Z.qs.length);award()}go('quiz')},
  redeem(){if(avail()<PER_TICKET)return;if(!S.name.trim()){toast('先填名字，老師才知道是誰的券');go('set');$('#name').focus();return}S.tickets.push({d:today(),n:total(),name:S.name.trim()});save();go('cats')},
  async copy(){const c=enc();$('#code').value=c;try{await navigator.clipboard.writeText(c);toast('已複製進度碼')}catch{$('#code').select();toast('請長按下面的進度碼複製')}},
@@ -5473,6 +5476,7 @@ const A={home:()=>go('home'),study:startStudy,quiz:startQuiz,
   if(!valid(o))return toast('進度碼不完整，請重新複製一次');if(!confirm2(b,'load','再按一次，蓋掉這台的進度'))return;
   S=tidy(o);use(S.cur);toast('進度還原了');go('home')},
  pick(b){use(b.dataset.id);toast(`換到「${list0().name}」了`);draw()},
+ say(b){S.say=b.dataset.on==='1';save();toast(S.say?'翻面後會自動唸例句':'翻面後不會自動唸，要聽再按按鈕');draw()},
  pace(b){const n=+b.dataset.n;setPace(n);Q=[];cur=null;undo=null;toast(today()<S.plan.from?`明天起每天 ${n} 個新單字`:`每天 ${n} 個新單字`);draw()},
  more(){lim+=100;list()},
  clear(b){const l=LISTS.find(l=>l.id===b.dataset.id);if(!confirm2(b,'clear','再按一次，清除這個表'))return;
