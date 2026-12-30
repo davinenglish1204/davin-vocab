@@ -1,1 +1,1 @@
-{"name": "Davin 單字喵", "short_name": "單字喵", "scope": "./", "display": "standalone", "background_color": "#f48f4b", "theme_color": "#285282", "icons": [{"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}]}
+{"name": "Davin English 單字喵", "short_name": "Davin 單字喵", "scope": "./", "display": "standalone", "background_color": "#f48f4b", "theme_color": "#285282", "icons": [{"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}]}
