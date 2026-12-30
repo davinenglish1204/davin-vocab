@@ -50,7 +50,7 @@ nav button{flex:1;max-width:150px;font-size:clamp(13px,3.9vw,15px);padding:8px 2
 .rate button{background:var(--card);color:var(--cink);padding:10px 2px;line-height:1.3;min-height:70px}.rate small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .opt{display:grid;gap:10px;margin-top:14px}.opt button{background:var(--card);color:var(--cink);text-align:left;border:3px solid transparent}
 .opt .ok{border-color:#1c8a4d}.opt .no{border-color:#c8322b}
-.chip{display:flex;gap:10px;align-items:center;margin-top:10px;background:var(--card);color:var(--cink);font-size:15px;min-height:44px;padding:6px 14px}.chip u{color:var(--hot);flex:none}
+.chip{display:flex;max-width:100%;gap:10px;align-items:center;margin-top:10px;background:var(--card);color:var(--cink);font-size:15px;min-height:44px;padding:6px 14px}.chip u{color:var(--hot);flex:none}
 .wb.on{outline:4px solid var(--go)}.tag{background:var(--go);color:var(--goi);font-size:14px;font-weight:700;border-radius:9px;padding:3px 10px;flex:none}.wb .go{min-height:50px;font-size:17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two button{padding:8px 4px}
 .pace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pace button{border:2px solid var(--line);padding:10px 2px;line-height:1.35;display:grid}.pace b{font-size:19px}.pace span{font-size:15px}.pace small{font-weight:400;font-size:13px}.pace.two{grid-template-columns:1fr 1fr;margin-bottom:0}.pace [aria-pressed=true]{background:var(--go);color:var(--goi);border-color:var(--go)}
 .skip{display:block;margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
@@ -64,12 +64,14 @@ nav button{flex:1;max-width:150px;font-size:clamp(13px,3.9vw,15px);padding:8px 2
 .cd.no img{filter:brightness(0)}.cd.no img{opacity:.22}.cd.no b{color:var(--soft)}@media(prefers-color-scheme:dark){.cd.no img{opacity:.5}}.more{margin-top:16px;text-align:center}
 #pop{border:0;border-radius:28px;background:var(--card);color:var(--cink);padding:22px 22px 20px;width:min(340px,88vw);text-align:center;max-height:92vh;overflow:auto}#pop::backdrop{background:#0b1530b8}#pop[open]{display:grid;gap:6px;justify-items:center}#pop img{width:min(240px,60vw);height:auto}#pop h2{font-size:26px}#pop .kind{background:#ffcb3d;color:#14264d;font-weight:800;border-radius:99px;padding:4px 16px}#pop .go{margin-top:10px;width:100%}
 #pop.new img{animation:hop .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes hop{0%{transform:scale(.3) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
+.wb h2 .bdg{margin-bottom:6px}.bdg{display:inline-block;flex:none;border-radius:99px;padding:5px 13px;font-weight:800;line-height:1.25;white-space:nowrap;color:#fff;background:var(--b);box-shadow:0 0 0 2px light-dark(#0000,#ffffff59)}.b-a{--b:#1f7a3d}.b-m{--b:#0b7285}.b-h{--b:#2b59c3}.b-i{--b:#6d3fc4}.b-j{--b:#b8256e}.b-t{--b:#ffcb3d;color:#14264d}
+.chip .bdg{font-size:17px}.chip>span:last-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:340px){.chip>span:last-of-type{display:none}}.bdg.in{position:absolute;top:10px;right:10px;font-size:13px;padding:4px 10px;line-height:1.2}.qz{position:relative}.focus .face.qz{padding-top:42px}
 .wm{--w:264px;position:absolute;left:4px;bottom:calc(100% + 12px);font-weight:700;line-height:1.12;font-size:clamp(12px,calc((100vw - 32px - var(--w))/5.9),38px);white-space:nowrap;color:var(--ink);pointer-events:none}.wm span{display:block}.wm .paw{margin:0;color:light-dark(#fff,#f48f4b)}
 @media(max-width:400px){.home .cat{width:210px;height:123.500px;bottom:calc(100% - 35px)}.home .cat.big{width:233px;height:131px}.wm{--w:234px}}@media(max-width:339px){.wm{display:none}}
 .by{text-align:center;font-size:14px;font-weight:700;color:var(--soft)}.by .paw{color:#f48f4b}#pop .by{margin-top:12px}
 #foot{text-align:center;font-size:15px;font-weight:700;padding:0 16px calc(98px + env(safe-area-inset-bottom))}#foot .paw{margin:0 .15em;color:light-dark(#fff,#f48f4b)}.focus #foot{display:none}body:not(.focus) main{padding-bottom:26px}
 .study{position:relative}.focus .study.rev{padding-top:40px}.study>*{position:relative}.study>.cn{position:absolute;font-size:15px;font-weight:700;opacity:.22;pointer-events:none;line-height:1;left:16px;top:16px}.study>.cn .paw{margin:0}.study>.cn:last-child{left:auto;top:auto;right:16px;bottom:16px;transform:rotate(180deg)}
-@media(max-height:700px){.focus .study{gap:4px;padding-top:12px;padding-bottom:12px}.focus .study.rev{padding-top:34px}.study .say{min-height:42px;padding-top:6px;padding-bottom:6px}.face.study .kk{margin:0}.study .zh{line-height:1.25}.study .ex{line-height:1.35}}
+@media(max-height:700px){.focus .study{gap:4px;padding-top:12px;padding-bottom:12px}.focus .study.rev{padding-top:37px}.study .say{min-height:42px;padding-top:6px;padding-bottom:6px}.face.study .kk{margin:0}.study .zh{line-height:1.25}.study .ex{line-height:1.35}}
 .go.danger{background:#c62828;color:#fff}.go.danger[data-sure]{background:#8e1515}.hi #nav{display:none}.cat.big{width:270px;height:152px}.shelf.end{margin-top:132px;padding-top:24px}.end h1{font-size:clamp(26px,8vw,32px)}body:has(.end) #toast,body:has(.hello) #toast{top:auto;bottom:calc(96px + env(safe-area-inset-bottom))}.hello{padding-top:26px}.hello h1{line-height:1.35;font-size:clamp(20px,6.8vw,32px);white-space:nowrap}.hello h1 small{display:block;font-size:.72em}.paw{width:1em;height:1em;margin-left:.3em;vertical-align:-.12em}.hello .shelf{margin-top:118px;padding-top:20px}.shelf h2{word-break:keep-all;font-size:clamp(17px,5.1vw,21px);padding-right:34px}.shelf .meds{margin-top:10px}
 #toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--go);color:var(--goi);padding:14px 20px;border-radius:14px;font-weight:700;z-index:5;box-shadow:0 6px 20px #0005}
 </style>
@@ -6464,6 +6466,8 @@ const PAW='<svg class="paw" viewBox="0 0 32 32" aria-hidden="true"><g transform=
 $('#foot').innerHTML=`Davin English ${PAW} 陪你背單字`;
 // 長單字縮小，不要從中間斷成兩行
 const fit=w=>{const n=Math.max(...w.split(/[ -]/).map(t=>t.length));return n>9?`font-size:min(clamp(34px,10.5vw,54px),calc((min(100vw,600px) - 76px)/${(n*.7).toFixed(1)}))`:''};
+// 每份單字表一個顏色，見 .b-代號；新增單字表時也要加
+const BDG=(l=list0(),c='')=>`<span class="bdg b-${l.id} ${c}">${l.name}</span>`;
 const KK=x=>`<div class="kk" aria-hidden="true">[${x.kk}]</div>`;
 const cat=k=>{const b=k!=='sleep'&&k!=='awake';return`<img class="cat${b?' big':''}" src="cat-${k}.webp" width="${b?270:243}" height="${b?152:143}" alt="">`};
 setTimeout(()=>['awake','stretch','party','cheer','medal'].forEach(k=>new Image().src=`cat-${k}.webp`),1500);
@@ -6480,7 +6484,7 @@ const V={
 home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.done[t.k]),gone=S.last?today()-S.last-1:0,away=gone>=2&&!started(),todo=due().length+newLeft();
  app.innerHTML=`<h1>${S.name?esc(S.name)+'，':''}${all?'今天的任務完成了':'今天來學單字'}</h1>
  <p>${away?`${gone} 天沒看到你了，貓咪很想你`:S.streak&&S.last>=today()-1?`已經連續 ${S.streak} 天`:'每完成一個任務，拿一枚喵喵獎章'}</p>
- <button class="chip" data-go="words"><span>${list0().name}　${list0().sub}</span><u>更換</u></button>
+ <button class="chip" data-go="words">${BDG()}<span>${list0().sub}</span><u>更換</u></button>
  ${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>這樣背的進度可能不會留下來。請按右下角的「⋮」，選「以預設瀏覽器開啟」，再開始背。</p>':''}${store?'':'<p class="box">這個瀏覽器不會保存進度。請用 Safari 或 Chrome 開啟，並關掉無痕模式。</p>'}
  <section class="box shelf home">${MARK}${cat(a>=PER_TICKET?'medal':all?'awake':away?'miss':'sleep')}
  <h2>${a>=PER_TICKET?'集滿了，可以換貓咪券':`再 ${PER_TICKET-n} 枚喵喵獎章<wbr>換一張貓咪圖`}</h2>
@@ -6501,21 +6505,21 @@ hello(){app.innerHTML=`<div class="hello">${INLINE?'<p class="box"><b>你現在�
 study(){if(!cur){app.innerHTML=`<div class="box stack shelf end">${cat('stretch')}<h1>${mode==='practice'?'練習完成':'今天的卡片清空了'}</h1><p>${L().day.quiz>=8?'今天的測驗也通過了，明天見。':S.got.done.c?'接著考小測驗，看看記住多少。':'接著考小測驗，再拿一枚喵喵獎章。'}</p><button class="go" data-act="${L().day.quiz>=8?'home':'quiz'}">${L().day.quiz>=8?'回到今日單字':'開始小測驗'}</button><button class="alt" data-act="${undo?'undo':'home'}">${undo?'復原上一張':'回到今日單字'}</button></div>`;return}
  const x=cur,c=L().cards[x.w],lab=['忘了','模糊','記得','很熟'],ex=x.ex.replace(/\*/g,'');warm(x.id,x.id+'-s');if(Q[0])warm(Q[0].id);
  app.innerHTML=`<div class="row"><button data-act="home">結束</button><span>還剩 ${Q.length+1} 張</span><button data-act="undo" ${undo?'':'disabled'}>復原</button></div>
- <section class="box face study${c?' rev':''}" style="margin-top:6px">${MINI}${!c?'<span class="soft">新單字</span>':''}<div class="word" lang="en" style="${fit(x.w)}">${x.w}</div>${KK(x)}${sayB(x.w,'聽發音',x.id)}
+ <section class="box face study${c?' rev':''}" style="margin-top:6px">${MINI}${BDG(undefined,"in")}${!c?'<span class="soft">新單字</span>':''}<div class="word" lang="en" style="${fit(x.w)}">${x.w}</div>${KK(x)}${sayB(x.w,'聽發音',x.id)}
  ${flip?`<div class="zh">${x.zh}</div><div class="soft">${POS[x.pos]}</div><div><p class="ex" lang="en">${x.ex.replace(/\*(.+?)\*/g,'<b>$1</b>')}</p><p>${x.exzh}</p></div>${sayB(ex,'聽例句',x.id+'-s')}`:'<p class="soft">先在心裡說出中文</p>'}${MINI}</section>
  ${!flip?`<button class="go" style="margin-top:14px" data-act="flip">我想好了，翻面</button>${!c&&mode==='study'?'<button class="skip" data-act="skip">這個字早就會了，跳過</button>':''}`:mode==='practice'?'<button class="go" style="margin-top:14px" data-act="nextp">下一張</button>':`<div class="rate">${lab.map((t,r)=>{const n=next(c,r).i,k=Math.min(Q.length,r?6:3);return`<button data-rate="${r}">${t}<small>${n?n+' 天後':k?`隔 ${k} 張`:'馬上再看'}</small></button>`}).join('')}</div><p style="margin-top:10px;font-size:15px;text-align:center">按鈕下面是這個字下次出現的時間</p>`}`},
 
 quiz(){if(Z.n>=Z.qs.length){const ok=Z.score>=passN(Z.qs.length);app.innerHTML=`<div class="box stack shelf end">${cat(ok?'party':'cheer')}<h1>答對 ${Z.score} 題</h1><p>${ok?'通過今天的測驗了。':S.got.done.c?'可以再考一次。':`答對 ${passN(Z.qs.length)} 題就能拿喵喵獎章，可以再考一次。`}</p>${Z.bad.length?`<div><b>答錯的字</b>${Z.bad.map(x=>`<div class="wl">${sayB(x.w,'',x.id)}<div><b lang="en">${x.w}</b>${KK(x)}${x.zh}</div></div>`).join('')}</div>`:''}<button class="go" data-act="${ok?'home':'quiz'}">${ok?'回到今日單字':'再考一次'}</button>${ok?'':'<button class="alt" data-act="home">回到今日單字</button>'}${ok?SIGN:''}</div>`;return}
  const {x,o,en}=Z.qs[Z.n];if(en)warm(x.id);app.innerHTML=`<div class="row"><button data-act="home">結束</button><div class="bar"><i style="width:${Z.n/Z.qs.length*100}%"></i></div><span>${Z.n+1}/${Z.qs.length}</span></div>
- <section class="box face" style="min-height:200px"><div class="${en?'word':'zh'}" style="${en?fit(x.w):''}">${en?x.w:x.zh}</div>${en?KK(x)+sayB(x.w,'聽發音',x.id):`<span class="soft">${POS[x.pos]}</span>`}</section>
+ <section class="box face qz" style="min-height:200px">${BDG(undefined,"in")}<div class="${en?'word':'zh'}" style="${en?fit(x.w):''}">${en?x.w:x.zh}</div>${en?KK(x)+sayB(x.w,'聽發音',x.id):`<span class="soft">${POS[x.pos]}</span>`}</section>
  <div class="opt">${o.map((y,i)=>`<button data-pick="${i}" ${Z.pick!=null?'disabled style="opacity:1"':''} class="${Z.pick!=null?(y===x?'ok':i===Z.pick?'no':''):''}">${en?y.zh:y.w}${Z.pick!=null?(y===x?'　正確答案':i===Z.pick?'　你選的':''):''}</button>`).join('')}</div>
  ${Z.pick!=null?'<button class="go" style="margin-top:14px" data-act="nextq">下一題</button>':''}`},
 
 words(){const t=today();app.innerHTML=`<h1>單字表</h1><p>選一個來背。每個表的進度分開記，換過去再換回來都還在。</p>
- ${LISTS.map(l=>{const on=l.id===S.cur,n=learned(l),d=Object.values(S.lists[l.id].cards).filter(c=>c.d<=t).length;return`<section class="box wb${on?' on':''}" data-list="${l.id}"><div class="row"><h2>${l.name}</h2>${on?'<span class="tag">使用中</span>':''}</div><p class="soft">${l.sub}</p>
+ ${LISTS.map(l=>{const on=l.id===S.cur,n=learned(l),d=Object.values(S.lists[l.id].cards).filter(c=>c.d<=t).length;return`<section class="box wb${on?' on':''}" data-list="${l.id}"><div class="row"><h2>${BDG(l)}</h2>${on?'<span class="tag">使用中</span>':''}</div><p class="soft">${l.sub}</p>
  <div class="row" style="margin:10px 0 4px"><div class="bar"><i style="width:${n/l.words.length*100}%"></i></div><span>${n}/${l.words.length} 字</span></div><p class="soft">${!n?'還沒開始':d?`有 ${d} 個字該複習`:'今天沒有要複習的字'}</p>
  <div class="two"><button class="go" data-act="${on?'home':'pick'}" data-id="${l.id}">${n?'繼續學習':'開始學單字'}</button><button class="alt" data-act="clear" data-id="${l.id}" ${n?'':'disabled'}>清除進度</button></div></section>`}).join('')}
- <h2 style="margin-top:28px">「${list0().name}」的單字</h2><div style="margin-top:10px"><input id="find" type="search" placeholder="搜尋英文或中文" aria-label="搜尋單字" value="${esc(q)}"></div><section class="box" id="list"></section>`;list()},
+ <h2 style="margin-top:28px">${BDG()} 的單字</h2><div style="margin-top:10px"><input id="find" type="search" placeholder="搜尋英文或中文" aria-label="搜尋單字" value="${esc(q)}"></div><section class="box" id="list"></section>`;list()},
 
 dex(){const got=DEX.filter(x=>S.dex[x.id]).length,sec=(k,t,s)=>`<h2 class="dh">${t}</h2><p class="dp">${s}</p><div class="dex">${DEX.filter(x=>x.k===k).map(x=>S.dex[x.id]?`<button class="cd" data-act="see" data-id="${x.id}"><img src="dex-${x.id}.webp" alt="" loading="lazy"><b>${x.n}</b><small>${x.b}</small></button>`:`<div class="cd no"><img src="dex-${x.id}.webp" alt="還沒遇見的貓" loading="lazy"><b>？？？</b><small>${x.h}</small></div>`).join('')}</div>`;
  app.innerHTML=`<h1>貓咪圖鑑</h1><p>已經遇見 ${got} 隻，共 ${DEX.length} 隻。</p><div class="bar" role="img" aria-label="${got}/${DEX.length}"><i style="width:${got/DEX.length*100}%"></i></div>${sec('a','成就貓','做到特定的事就會出現。')}${sec('c','收藏貓','每換一張貓咪券，就來一隻。')}${got===DEX.length?`<p class="box more">${DEX.length} 隻貓咪全部遇見了，你太厲害了！</p>`:''}`},
