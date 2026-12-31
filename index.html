@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Davin English 單字喵</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Davin 單字喵"><meta name="theme-color" content="#285282"><meta name="robots" content="noindex">
-<meta name="claude:search" content="國中英文單字練習網頁，像 Anki 的間隔複習單字卡。學生翻卡、聽美式發音、按四個記得程度，可切換多個單字表，進度分開記錄，可選每天新單字量，每天完成三個任務拿喵喵獎章，集滿十枚換貓咪券。上方有 Davin English 標誌，橘色與深藍色畫面，首頁趴著一隻賓士貓，貓咪券上有黑貓和賓士貓的插畫。English vocabulary flashcards, spaced repetition, medals.">
+<meta name="claude:search" content="國中英文單字練習網頁，像 Anki 的間隔複習單字卡。學生翻卡、聽美式發音、按四個記得程度，可切換多個單字表，進度分開記錄，可選每天新單字量，每天完成三個任務拿喵喵獎章，每集滿十枚遇見一隻收藏貓。可以餵陪伴貓小魚乾、派貓咪去探險收明信片和紀念品。上方有 Davin English 標誌，橘色與深藍色畫面，首頁趴著一隻賓士貓。English vocabulary flashcards, spaced repetition, medals.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f48f4b,#13233f);--ink:light-dark(#10264a,#f4f1ea);--card:light-dark(#fffdf9,#1f3159);--cink:light-dark(#14264d,#f4f1ea);--soft:light-dark(#4d5b7c,#b9c3dc);--line:light-dark(#dfd9ce,#3a4d79);--go:light-dark(#285282,#f48f4b);--goi:light-dark(#fff,#14264d);--hot:light-dark(#b34700,#ffb06b);--cat:light-dark(#285282,#f48f4b);--cat2:light-dark(#fff,#14264d)}
@@ -30,9 +30,6 @@ input,textarea{font:inherit;width:100%;min-height:48px;padding:10px 14px;border:
 .sign::before,.sign::after{content:"";position:absolute;top:-9px;width:26px;height:18px;background:#fff;clip-path:polygon(12% 0,100% 62%,100% 100%,0 100%)}.sign::before{left:9px}.sign::after{right:9px;transform:scaleX(-1)}
 body:not(.focus) main{padding-top:36px}
 .focus .brand{height:46px}.focus .sign{margin-top:8px;padding:3px 16px 5px;border-radius:13px}.focus .sign img{height:36px}.focus .sign::before,.focus .sign::after{top:-7px;width:20px;height:15px}.focus main{padding-top:14px}.focus .face{gap:10px;padding:16px 20px}
-.ticket .lg{display:block;height:58px;width:auto;margin:0 auto 12px;background:#fff;border-radius:12px;padding:6px 14px}
-.pic{display:block;width:100%;height:min(29vh,240px);object-fit:contain;border-radius:16px;margin-bottom:12px}.pic.k1{background:#fff}.pic.k2{background:#f9f6f0;object-fit:cover}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .pic{height:150px}
 .shelf{position:relative;margin-top:112px;padding-top:20px}
 .cat{position:absolute;right:12px;bottom:calc(100% - 41px);width:243px;height:143px;pointer-events:none}
 .meds{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 8px;overflow:hidden}
@@ -55,14 +52,14 @@ nav button{flex:1;max-width:150px;font-size:clamp(13px,3.9vw,15px);padding:8px 2
 .pace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pace button{border:2px solid var(--line);padding:10px 2px;line-height:1.35;display:grid}.pace b{font-size:19px}.pace span{font-size:15px}.pace small{font-weight:400;font-size:13px}.pace.two{grid-template-columns:1fr 1fr;margin-bottom:0}.pace [aria-pressed=true]{background:var(--go);color:var(--goi);border-color:var(--go)}
 .skip{display:block;margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:16px}
 .wl{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.wl .say{padding:0;justify-content:center}
-.ticket{text-align:center;border:3px dashed var(--hot)}.ticket svg{width:130px}.ticket strong{font-size:28px;font-weight:900;display:block}.ticket .goal{font-size:23px;line-height:1.5;margin-top:4px}.go.gold{position:relative;background:linear-gradient(100deg,#ffcb3d 35%,#fff3c4 50%,#ffcb3d 65%) 100% 0/300% 100%;color:#14264d;box-shadow:0 0 0 2px #fff,0 0 14px 3px #ffc21f;animation:shine 2.6s ease-in-out infinite}
+.go.gold{position:relative;background:linear-gradient(100deg,#ffcb3d 35%,#fff3c4 50%,#ffcb3d 65%) 100% 0/300% 100%;color:#14264d;box-shadow:0 0 0 2px #fff,0 0 14px 3px #ffc21f;animation:shine 2.6s ease-in-out infinite}
 .go.gold::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #fff6d6,0 0 22px 7px #ffb800;opacity:0;pointer-events:none;animation:glow 2.6s ease-in-out infinite}
 @keyframes shine{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}@keyframes glow{0%,100%{opacity:0}50%{opacity:1}}
-.shelf .gold{margin-top:20px}
+.nx{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center}.nx button{padding:0;min-height:0;background:light-dark(#fff1da,#2c4373);border-radius:16px}.nx img{display:block;width:58px;height:58px;filter:brightness(0);opacity:.3}@media(prefers-color-scheme:dark){.nx img{opacity:.6}}
 .dh{margin:22px 0 0;font-size:22px}.dp{margin-bottom:12px}.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px}
 .cd{background:var(--card);color:var(--cink);border-radius:20px;padding:12px 10px 14px;text-align:center;display:grid;gap:2px;align-content:start;justify-items:center;line-height:1.4;font-weight:400;min-height:0}.cd img{width:100%;max-width:170px;height:auto;aspect-ratio:1}.cd b{font-size:18px}.cd small{font-size:14px;color:var(--soft)}
 .cd.no img{filter:brightness(0)}.cd.no img{opacity:.22}.cd.no b{color:var(--soft)}@media(prefers-color-scheme:dark){.cd.no img{opacity:.5}}.more{margin-top:16px;text-align:center}
-#pop{border:0;border-radius:28px;background:var(--card);color:var(--cink);padding:22px 22px 20px;width:min(340px,88vw);text-align:center;max-height:92vh;overflow:auto}#pop::backdrop{background:#0b1530b8}#pop[open]{display:grid;gap:6px;justify-items:center}#pop img{width:min(240px,60vw);height:auto}#pop h2{font-size:26px}#pop .kind{background:#ffcb3d;color:#14264d;font-weight:800;border-radius:99px;padding:4px 16px}#pop .go{margin-top:10px;width:100%}
+#pop{border:0;border-radius:28px;background:var(--card);color:var(--cink);padding:22px 22px 20px;width:min(340px,88vw);text-align:center;max-height:92vh;overflow:auto}#pop::backdrop{background:#0b1530b8}#pop[open]{display:grid;grid-auto-rows:max-content;gap:6px;justify-items:center}#pop img{width:min(240px,60vw);height:auto}#pop h2{font-size:26px}#pop .kind{background:#ffcb3d;color:#14264d;font-weight:800;border-radius:99px;padding:4px 16px}#pop .go{margin-top:10px;width:100%}
 #pop.new img{animation:hop .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes hop{0%{transform:scale(.3) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
 .wb h2 .bdg{margin-bottom:6px}.bdg{display:inline-block;flex:none;border-radius:99px;padding:5px 13px;font-weight:800;line-height:1.25;white-space:nowrap;color:#fff;background:var(--b);box-shadow:0 0 0 2px light-dark(#0000,#ffffff59)}.b-a{--b:#1f7a3d}.b-m{--b:#0b7285}.b-p{--b:#8a4b08}.b-h{--b:#2b59c3}.b-i{--b:#6d3fc4}.b-j{--b:#b8256e}.b-t{--b:#ffcb3d;color:#14264d}
 .chip .bdg{font-size:17px}.chip>span:last-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:340px){.chip>span:last-of-type{display:none}}.bdg.in{position:absolute;top:10px;right:10px;font-size:13px;padding:4px 10px;line-height:1.2}.qz{position:relative}.focus .face.qz{padding-top:42px}
@@ -73,6 +70,15 @@ nav button{flex:1;max-width:150px;font-size:clamp(13px,3.9vw,15px);padding:8px 2
 #foot{text-align:center;font-size:15px;font-weight:700;padding:0 16px calc(98px + env(safe-area-inset-bottom))}#foot .paw{margin:0 .15em;color:light-dark(#fff,#f48f4b)}.focus #foot{display:none}body:not(.focus) main{padding-bottom:26px}
 .study{position:relative}.focus .study.rev{padding-top:40px}.study>*{position:relative}.study>.cn{position:absolute;font-size:15px;font-weight:700;opacity:.22;pointer-events:none;line-height:1;left:16px;top:16px}.study>.cn .paw{margin:0}.study>.cn:last-child{left:auto;top:auto;right:16px;bottom:16px;transform:rotate(180deg)}
 @media(max-height:700px){.focus .study{gap:4px;padding-top:12px;padding-bottom:12px}.focus .study.rev{padding-top:37px}.study .say{min-height:42px;padding-top:6px;padding-bottom:6px}.face.study .kk{margin:0}.study .zh{line-height:1.25}.study .ex{line-height:1.3}.study .mo{font-size:14px;line-height:1.35;padding-top:4px;margin-top:2px}.focus .study.hm{gap:2px;padding-bottom:8px}.hm .say{min-height:36px;padding-top:3px;padding-bottom:3px}.hm .word{line-height:1.1}.hm .zh{font-size:23px;line-height:1.2}}
+.pt{display:grid;grid-template-columns:minmax(108px,150px) 1fr;gap:14px;align-items:center}.pcat{padding:0;border-radius:22px;min-height:0}.pcat img{display:block;width:100%;height:auto}.pcat{position:relative}.pcat .bw{position:absolute;right:-4px;bottom:-4px;width:40%}.pr{display:inline-block;height:30px;width:auto;margin:-4px 9px -4px 0;vertical-align:middle}.pcat img.jump{animation:jump .5s ease-out}@keyframes jump{0%,100%{transform:none}30%{transform:translateY(-14px) scale(1.03,.98)}60%{transform:translateY(0) scale(.98,1.02)}}
+.pi{display:grid;gap:4px;justify-items:start}.pi>b{font-size:20px;line-height:1.3}.pi .bar{width:100%}.lv{font-size:15px;color:var(--soft)}.bub{position:relative;background:light-dark(#fff1da,#2c4373);border-radius:16px;padding:9px 13px;font-size:15px;line-height:1.45;margin-bottom:6px;width:100%}.bub::before{content:"";position:absolute;left:-8px;top:18px;border:8px solid transparent;border-right-color:light-dark(#fff1da,#2c4373);border-left:0}
+.news{margin-top:14px}.news~.shelf{margin-top:124px}.fi{height:15px;margin:0;flex:none}.fd{display:flex;gap:6px;align-items:center;justify-content:center}.pet .two button{font-size:16px}.pet>.go,.trip{margin-top:12px}.pet.none{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center}.pet.none img{width:90px;height:90px;filter:brightness(0);opacity:.3}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);color:var(--cink);border-radius:18px;padding:6px;margin-top:14px}.tabs button{min-height:44px;padding:6px}.tabs [aria-pressed=true]{background:var(--go);color:var(--goi)}
+.pc{position:relative;aspect-ratio:3/2;width:100%;border-radius:12px;border:6px solid #fffdf9;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 2px 8px #0003}#pop .pc img,.pc img{position:absolute;left:50%;bottom:4%;width:38%;height:auto;transform:translateX(-50%);animation:none}.pc::after{content:"";position:absolute;left:33%;width:34%;bottom:3%;height:7%;border-radius:50%;background:#3a2a2030;filter:blur(3px)}.pc img{z-index:1}
+.mails{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}.mails button{background:var(--card);color:var(--cink);border-radius:18px;padding:8px 8px 10px;display:grid;gap:2px;line-height:1.4;align-content:start}.mails small{font-weight:400;font-size:13px;color:var(--soft)}.gifts{margin-top:16px}.gifts .cd img{max-width:100px}
+#pop.pcard{width:min(420px,92vw);padding:18px}.hi1{font-weight:700;line-height:1.4;margin-top:4px}#pop .ex{font-size:19px;line-height:1.4}.zz{line-height:1.5}.gf{display:flex;gap:10px;align-items:center;text-align:left;line-height:1.35;font-size:15px}#pop .gf img{width:64px;height:64px;animation:none}
+.pk{width:100%;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:8px!important}.pk .cd{background:none;border:2px solid var(--line);padding:8px 4px}.pk .cd b{font-size:15px}.pk .cd small{font-size:12px}#pop .pk img{width:76px}
+.fr{width:100%;text-align:left;border-top:1px dashed var(--soft);padding-top:10px;margin-top:4px;display:grid;gap:6px}.fr>p{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tl{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:15px;line-height:1.45}.tl.lk{color:var(--soft)}
 .go.danger{background:#c62828;color:#fff}.go.danger[data-sure]{background:#8e1515}.hi #nav{display:none}.cat.big{width:270px;height:152px}.shelf.end{margin-top:132px;padding-top:24px}.end h1{font-size:clamp(26px,8vw,32px)}body:has(.end) #toast,body:has(.hello) #toast{top:auto;bottom:calc(96px + env(safe-area-inset-bottom))}.hello{padding-top:26px}.hello h1{line-height:1.35;font-size:clamp(20px,6.8vw,32px);white-space:nowrap}.hello h1 small{display:block;font-size:.72em}.paw{width:1em;height:1em;margin-left:.3em;vertical-align:-.12em}.hello .shelf{margin-top:118px;padding-top:20px}.shelf h2{word-break:keep-all;font-size:clamp(17px,5.1vw,21px);padding-right:34px}.shelf .meds{margin-top:10px}
 #toast{position:fixed;left:50%;top:96px;transform:translateX(-50%);width:max-content;max-width:92vw;background:var(--go);color:var(--goi);padding:14px 20px;border-radius:14px;font-weight:700;z-index:5;box-shadow:0 6px 20px #0005}
 </style>
@@ -6522,7 +6528,8 @@ demanding|adj|要求高的；吃力的|Nursing is a *demanding* job.|護理是�
 insight|n|深刻見解|The survey gave us useful *insights*.|這份調查提供我們有用的見解。|ˋɪnˏsaɪt`}];
 for(const l of LISTS)l.words=l.raw.trim().split('\n').map(s=>{const [w,pos,zh,ex,exzh,kk,mo]=s.split('|');return{id:l.id+':'+w,w,pos,zh,ex,exzh,kk,mo:mo&&mo.split('~')}});
 // 老師可以調整的數字
-const PER_TICKET=10;
+// 每集滿幾枚喵喵獎章，就來一隻收藏貓
+const PER_CAT=10;
 // 每天新單字的選項：[字數, 名稱, 大約一天要看幾張（含複習）]
 const PACE=[[5,'輕鬆',15],[10,'標準',30],[15,'加強',45],[20,'衝刺',60]],okN=n=>PACE.some(x=>x[0]===n);
 // 測驗最多 10 題；剛開始學得少時，學幾個考幾個（至少 5 題），答對 8 成過關
@@ -6535,10 +6542,10 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const today=()=>{const d=new Date(Date.now()-4*36e5);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
 const dstr=n=>{const d=new Date(n*864e5);return`${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}`};
 const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
-// lists[id]={cards,day}：每個單字表各記各的；喵喵獎章、貓咪券、連續天數、got（今天領過的喵喵獎章）是共用的
+// lists[id]={cards,day}：每個單字表各記各的；喵喵獎章、連續天數、got（今天領過的喵喵獎章）是共用的
 // uid：隨機代號，分辨同暱稱的學生；log：還沒傳到老師試算表的簽到；sent：最近一次傳成功是哪天
 const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');
-/* 貓咪圖鑑：k=a 成就貓、k=c 收藏貓（換貓咪券解鎖）。新貓加在該區最後面，圖檔是 dex-代號.webp；id 不能改，學生的收集靠它記 */
+/* 貓咪圖鑑：k=a 成就貓、k=c 收藏貓（喵喵獎章每集滿 10 枚來一隻，照順序）。新貓加在該區最後面，圖檔是 dex-代號.webp；id 不能改，學生的收集靠它記 */
 const DEX=[
  {id:'hello',k:'a',n:'初次見面',b:'賓士貓',s:'你好呀，以後一起背單字吧。',h:'學完第一張卡',ok:()=>total()>0},
  {id:'warm',k:'a',n:'暖身完畢',b:'橘貓',s:'動一動，腦袋也醒了。',h:'把一天的卡片全部清完',ok:()=>!!S.got?.done.b},
@@ -6556,19 +6563,21 @@ const DEX=[
  {id:'w1000',k:'a',n:'飛向宇宙',b:'無毛貓',s:'一千個單字，夠我飛到月球了。',h:'學完 1,000 個單字',ok:()=>total()>=1000},
  {id:'w2000',k:'a',n:'尋寶大師',b:'灰白貓',s:'兩千個單字，比金幣還值錢。',h:'學完 2,000 個單字',ok:()=>total()>=2000},
  {id:'lib',k:'a',n:'圖書館長',b:'黑貓',s:'這一整疊，你全部讀完了。',h:'把一份單字表全部學完（片語不算）',ok:()=>LISTS.some(l=>l.id!=='p'&&l.words.every(x=>S.lists[l.id].cards[x.w]))},
- {id:'tea',k:'c',n:'珍珠奶茶',b:'奶茶貓',s:'珍珠要慢慢嚼，單字也是。',h:'換到第 1 張貓咪券',ok:()=>S.tickets.length>=1},
- {id:'spa',k:'c',n:'泡溫泉',b:'波斯貓',s:'泡一下，休息也是進步的一部分。',h:'換到第 2 張貓咪券',ok:()=>S.tickets.length>=2},
- {id:'bike',k:'c',n:'騎腳踏車',b:'孟加拉貓',s:'慢慢騎，也會到很遠的地方。',h:'換到第 3 張貓咪券',ok:()=>S.tickets.length>=3},
- {id:'rain',k:'c',n:'雨天撐傘',b:'異瞳白貓',s:'下雨天，最適合在家背單字。',h:'換到第 4 張貓咪券',ok:()=>S.tickets.length>=4},
- {id:'post',k:'c',n:'快遞員',b:'灰白虎斑貓',s:'你的單字到了，請簽收。',h:'換到第 5 張貓咪券',ok:()=>S.tickets.length>=5},
- {id:'nap',k:'c',n:'睡吊床',b:'布偶貓',s:'今天背完了，一起睡一下。',h:'換到第 6 張貓咪券',ok:()=>S.tickets.length>=6},
- {id:'ramen',k:'c',n:'吃拉麵',b:'乳牛貓',s:'單字要趁熱背，麵也要趁熱吃。',h:'換到第 7 張貓咪券',ok:()=>S.tickets.length>=7},
- {id:'garden',k:'c',n:'園丁',b:'阿比西尼亞貓',s:'每天澆一點水，就會開花。',h:'換到第 8 張貓咪券',ok:()=>S.tickets.length>=8},
- {id:'photo',k:'c',n:'攝影師',b:'金吉拉貓',s:'來，看鏡頭，笑一個。',h:'換到第 9 張貓咪券',ok:()=>S.tickets.length>=9},
- {id:'paint',k:'c',n:'小畫家',b:'德文捲毛貓',s:'畫錯沒關係，再畫一張就好。',h:'換到第 10 張貓咪券',ok:()=>S.tickets.length>=10},
- {id:'surf',k:'c',n:'衝浪',b:'玩具虎貓',s:'浪來了就站起來，掉下去再爬上來。',h:'換到第 11 張貓咪券',ok:()=>S.tickets.length>=11},
- {id:'camp',k:'c',n:'露營',b:'挪威森林貓',s:'熱可可給你，今天辛苦了。',h:'換到第 12 張貓咪券',ok:()=>S.tickets.length>=12}];
-const blank=()=>({v:2,uid:newId(),log:{},sent:0,dex:{},flop:0,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0,say:true});
+ {id:'tea',k:'c',n:'珍珠奶茶',b:'奶茶貓',s:'珍珠要慢慢嚼，單字也是。',h:'累計 10 枚喵喵獎章',ok:()=>catN()>=1},
+ {id:'spa',k:'c',n:'泡溫泉',b:'波斯貓',s:'泡一下，休息也是進步的一部分。',h:'累計 20 枚喵喵獎章',ok:()=>catN()>=2},
+ {id:'bike',k:'c',n:'騎腳踏車',b:'孟加拉貓',s:'慢慢騎，也會到很遠的地方。',h:'累計 30 枚喵喵獎章',ok:()=>catN()>=3},
+ {id:'rain',k:'c',n:'雨天撐傘',b:'異瞳白貓',s:'下雨天，最適合在家背單字。',h:'累計 40 枚喵喵獎章',ok:()=>catN()>=4},
+ {id:'post',k:'c',n:'快遞員',b:'灰白虎斑貓',s:'你的單字到了，請簽收。',h:'累計 50 枚喵喵獎章',ok:()=>catN()>=5},
+ {id:'nap',k:'c',n:'睡吊床',b:'布偶貓',s:'今天背完了，一起睡一下。',h:'累計 60 枚喵喵獎章',ok:()=>catN()>=6},
+ {id:'ramen',k:'c',n:'吃拉麵',b:'乳牛貓',s:'單字要趁熱背，麵也要趁熱吃。',h:'累計 70 枚喵喵獎章',ok:()=>catN()>=7},
+ {id:'garden',k:'c',n:'園丁',b:'阿比西尼亞貓',s:'每天澆一點水，就會開花。',h:'累計 80 枚喵喵獎章',ok:()=>catN()>=8},
+ {id:'photo',k:'c',n:'攝影師',b:'金吉拉貓',s:'來，看鏡頭，笑一個。',h:'累計 90 枚喵喵獎章',ok:()=>catN()>=9},
+ {id:'paint',k:'c',n:'小畫家',b:'德文捲毛貓',s:'畫錯沒關係，再畫一張就好。',h:'累計 100 枚喵喵獎章',ok:()=>catN()>=10},
+ {id:'surf',k:'c',n:'衝浪',b:'玩具虎貓',s:'浪來了就站起來，掉下去再爬上來。',h:'累計 110 枚喵喵獎章',ok:()=>catN()>=11},
+ {id:'camp',k:'c',n:'露營',b:'挪威森林貓',s:'熱可可給你，今天辛苦了。',h:'累計 120 枚喵喵獎章',ok:()=>catN()>=12}];
+const blank=()=>({v:2,uid:newId(),log:{},sent:0,dex:{},flop:0,name:'',cur:LISTS[0].id,lists:Object.fromEntries(LISTS.map(l=>[l.id,{cards:{},day:null}])),medals:0,tickets:[],streak:0,last:0,got:null,plan:{g:10,from:0,was:10},link:0,say:true,pet:'',pn:{},fr:{},fish:3,trip:null,mail:[],gift:{}});
+// 明信片只留最近幾張，進度碼才不會太長
+const KEEP=30;
 let store=true,S=blank();
 const valid=o=>o&&(o.v===1?o.cards&&typeof o.cards==='object':o.v===2&&o.lists&&typeof o.lists==='object')&&Array.isArray(o.tickets)&&Number.isFinite(o.medals);
 // 讀進度：只收認得的欄位。v1 是只有一個單字表的舊版，整份放進單字表 A
@@ -6578,7 +6587,11 @@ function tidy(o){const s=blank(),src=o.v===1?{a:{cards:o.cards,day:o.day}}:o.lis
     const D=f.day;if(D&&Number.isFinite(D.d))t.day={d:D.d,neu:+D.neu||0,rev:+D.rev||0,prac:+D.prac||0,quiz:+D.quiz||0}}
   const G=o.v===1?o.day:o.got;if(G&&Number.isFinite(G.d))s.got={d:G.d,done:{...G.done}};
   s.name=String(o.name||'').slice(0,20);s.medals=o.medals;s.streak=+o.streak||0;s.last=+o.last||0;if(s.lists[o.cur])s.cur=o.cur;
-  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;if(o.say===false)s.say=false;if(/^[a-z0-9]{12}$/.test(o.uid))s.uid=o.uid;s.sent=+o.sent||0;s.flop=o.flop?1:0;for(const x of DEX)if(+o.dex?.[x.id])s.dex[x.id]=+o.dex[x.id];
+  const q=o.plan;if(q&&okN(q.g)&&okN(q.was)&&Number.isFinite(q.from))s.plan={g:q.g,from:q.from,was:q.was};if(okN(o.link))s.link=o.link;if(o.say===false)s.say=false;if(/^[a-z0-9]{12}$/.test(o.uid))s.uid=o.uid;s.sent=+o.sent||0;s.flop=o.flop?1:0;
+  const okT=m=>m&&DEX.some(x=>x.id===m.c)&&[m.d,m.p,m.g].every(Number.isInteger)&&m.p>=0&&m.p<8&&m.g>=0&&m.g<16&&LISTS.some(l=>l.id===m.l)&&typeof m.w==='string',cT=m=>({c:m.c,d:m.d,p:m.p,g:m.g,l:m.l,w:m.w});
+  if(Number.isFinite(o.fish))s.fish=Math.max(0,o.fish|0);if(DEX.some(x=>x.id===o.pet))s.pet=o.pet;for(const x of DEX){const f=+o.fr?.[x.id],n=o.pn?.[x.id];if(f>0)s.fr[x.id]=f|0;if(typeof n==='string'&&n.trim())s.pn[x.id]=n.trim().slice(0,8)}
+  if(okT(o.trip))s.trip=cT(o.trip);if(Array.isArray(o.mail))s.mail=o.mail.filter(okT).slice(-KEEP).map(cT);for(let g=0;g<16;g++)if(+o.gift?.[g]>0)s.gift[g]=o.gift[g]|0;
+  for(const x of DEX)if(+o.dex?.[x.id])s.dex[x.id]=+o.dex[x.id];
   for(const k in o.log||{}){const g=o.log[k];if(+k>today()-31&&g&&g.d===iso(+k))s.log[k]={d:g.d,a:+!!g.a,b:+!!g.b,c:+!!g.c,streak:+g.streak||0,total:+g.total||0,list:String(g.list||'').slice(0,30)}}
   s.tickets=o.tickets.map(t=>({d:+t.d||0,n:+t.n||0,name:String(t.name||''),...(+t.c>0?{c:+t.c}:{})}));return s}
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=tidy(o);localStorage.setItem(KEY+'-t','1')}catch{store=false}
@@ -6640,12 +6653,15 @@ let back=false,again=false,popQ=[];
 const KIND={a:'成就解鎖！',c:'收藏貓來了！'};
 function meet(){const w=DEX.filter(x=>!S.dex[x.id]&&x.ok());if(!w.length)return;for(const x of w)S.dex[x.id]=today();save();popQ.push(...w);setTimeout(pop,350)}
 function pop(){const p=$('#pop');if(p.open||!popQ.length)return;show(popQ.shift(),true)}
-function show(x,isNew){const p=$('#pop');p.innerHTML=`${isNew?`<p class="kind">${KIND[x.k]}</p>`:''}<img src="dex-${x.id}.webp" width="240" height="240" alt="${x.b}"><h2>${x.n}</h2><p class="soft">${x.b}</p><p>「${x.s}」</p>${isNew?'':`<p class="soft">${x.h}<br>${dstr(S.dex[x.id])} 遇見</p>`}<button class="go" data-act="shut">${isNew?'太棒了！':'關閉'}</button>${isNew?'<button class="skip" data-act="todex">去看貓咪圖鑑</button>':''}${SIGN}`;p.className=isNew?'new':'';p.showModal()}
-function award(){let n=0;for(const t of tasks())if(t.ok&&!S.got.done[t.k]){S.got.done[t.k]=1;S.medals++;n++}
+function show(x,isNew){const v=lvl(x.id),t=TALE[x.id],T=[['喜歡',t[0]],['小秘密',t[1]],['口頭禪',`<span lang="en">${t[2].split('~')[0]}</span><br>${t[2].split('~')[1]}`],['悄悄話',t[3]]];
+  dlg(`${isNew?`<p class="kind">${KIND[x.k]}</p>`:''}<img src="dex-${x.id}.webp" width="240" height="240" alt="${x.b}"><h2>${x.n}</h2><p class="soft">${x.b}</p><p>「${x.s}」</p>${isNew?'':`<p class="soft">${x.h}<br>${dstr(S.dex[x.id])} 遇見</p>
+  <div class="fr"><p><b>Lv ${v}　${FR[v-1][1]}</b><span class="soft">${FR[v]?`再 ${FR[v][0]-(S.fr[x.id]||0)} 點升級`:'友情滿了'}</span></p>${T.map(([k,s],i)=>`<div class="tl${v>i+1?'':' lk'}"><b>${k}</b><span>${v>i+1?s:`Lv ${i+2} 解鎖`}</span></div>`).join('')}<label class="soft" for="pn">幫牠取名字</label><input id="pn" data-id="${x.id}" maxlength="8" autocomplete="off" placeholder="${x.b}" value="${esc(S.pn[x.id]||'')}"></div>`}
+  ${!isNew&&S.pet!==x.id&&!away1(x.id)?`<button class="alt" data-act="stay" data-id="${x.id}">帶牠回首頁陪我</button>`:''}<button class="go" data-act="shut">${isNew?'太棒了！':'關閉'}</button>${isNew?'<button class="skip" data-act="todex">去看貓咪圖鑑</button>':''}${SIGN}`,isNew?'new':'')}
+function award(){let n=0;for(const t of tasks())if(t.ok&&!S.got.done[t.k]){S.got.done[t.k]=1;S.medals++;S.fish+=FISH;n++}
   if(n){const d=L().day.d;if(S.last&&d-S.last>2)back=true;if(S.last!==d){S.streak=S.last===d-1?S.streak+1:1;S.last=d}
-    toast(`拿到 ${n} 枚喵喵獎章！`+(avail()>=PER_TICKET?'可以換貓咪券了':''))}note(n>0);save();meet()}
-// c：換那張券用掉幾枚；沒有記的是以前 7 枚換一張時換的
-const avail=()=>S.medals-S.tickets.reduce((n,t)=>n+(t.c||7),0);
+    toast(`拿到 ${n} 枚喵喵獎章和 ${n*FISH} 條小魚乾！`)}note(n>0);save();meet()}
+// tickets 是以前「貓咪券」留下的紀錄（c：換那張用掉幾枚，沒有記的是 7 枚）。貓咪券已經拿掉，只用來算以前換過幾隻，不能刪
+const avail=()=>S.medals-S.tickets.reduce((n,t)=>n+(t.c||7),0),catN=()=>S.tickets.length+Math.max(0,Math.floor(avail()/PER_CAT));
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)};
 
 /* 美式發音：預錄檔，每台裝置聽起來都一樣 */
@@ -6671,7 +6687,7 @@ const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="c
 const sayB=(t,l,f=t)=>`<button class="say" data-say="${esc(t)}" data-f="${esc(f)}" aria-label="播放發音：${esc(t)}">${SPK}${l||''}</button>`;
 const medal=on=>`<svg class="md" width="36" height="43" viewBox="0 0 40 48" aria-hidden="true">${on?'<path d="M9 2h9l4 15h-9zM31 2h-9l-4 15h9z" fill="#d8432e"/><circle cx="20" cy="30" r="15" fill="#d99a12"/><circle cx="20" cy="29" r="13.5" fill="#ffcb3d"/><g fill="#8a5a00"><ellipse cx="20" cy="33" rx="5.5" ry="4.5"/><circle cx="12.5" cy="27.500" r="2.400"/><circle cx="17.200" cy="23.500" r="2.500"/><circle cx="22.800" cy="23.500" r="2.500"/><circle cx="27.500" cy="27.500" r="2.400"/></g>':'<circle cx="20" cy="29" r="13.5" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 4"/>'}</svg>`;
 
-// 趴在卡片上的賓士貓：sleep 平常、awake 任務全完成、medal 可以換券、miss 好幾天沒來、stretch 卡片清空、party 測驗通過、cheer 測驗沒過
+// 趴在卡片上的賓士貓：sleep 平常、awake 任務全完成、medal 快集滿、下一隻貓要來了、miss 好幾天沒來、stretch 卡片清空、party 測驗通過、cheer 測驗沒過
 // sleep、awake 是 243×143，其他左邊和上面多留了動作的空間，是 270×152；卡片上緣的位置都一樣
 const PAW='<svg class="paw" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(16 16 16)" fill="currentColor"><ellipse cx="16" cy="21.500" rx="7.500" ry="6.300"/><ellipse cx="5" cy="14.500" rx="3" ry="3.900" transform="rotate(-22 5 14.500)"/><ellipse cx="11.800" cy="8" rx="3.200" ry="4.300"/><ellipse cx="20.200" cy="8" rx="3.200" ry="4.300"/><ellipse cx="27" cy="14.500" rx="3" ry="3.900" transform="rotate(22 27 14.500)"/></g></svg>',MARK=`<p class="wm" aria-hidden="true"><span>Davin ${PAW}</span><span>${PAW} English</span></p>`,SIGN=`<p class="by">Davin English 單字喵${PAW}</p>`,MINI=`<span class="cn" aria-hidden="true">${PAW} Davin</span>`;
 $('#foot').innerHTML=`Davin English ${PAW} 陪你背單字`;
@@ -6683,33 +6699,111 @@ const KK=x=>`<div class="kk" aria-hidden="true">[${x.kk}]</div>`;
 // 同一個字的另一個意思，附一個短例子；唸法不同時才標音標
 const MO=x=>x.mo?`<div class="mo"><b>另一個意思</b> ${x.mo[0]}. ${x.mo[1]}${x.mo[4]?` <span class="kk">[${x.mo[4]}]</span>`:''}<br><span lang="en">${x.mo[2]}</span>　${x.mo[3]}</div>`:'';
 const cat=k=>{const b=k!=='sleep'&&k!=='awake';return`<img class="cat${b?' big':''}" src="cat-${k}.webp" width="${b?270:243}" height="${b?152:143}" alt="">`};
-setTimeout(()=>['awake','stretch','party','cheer','medal'].forEach(k=>new Image().src=`cat-${k}.webp`),1500);
-const LOGO='<img class="lg" src="logo.png" alt="Davin English">';
-// 貓咪券輪流出現老師家的兩隻貓：單數張黑貓、雙數張賓士貓
-const PIC=i=>i%2?'<img class="pic k2" src="cat2.jpg" alt="賓士貓">':'<img class="pic k1" src="cat1.jpg" alt="黑貓">';
+setTimeout(()=>{new Image().src='prop-bowl1.webp'},1500);setTimeout(()=>['awake','stretch','party','cheer','medal'].forEach(k=>new Image().src=`cat-${k}.webp`),1500);
 const INLINE=/\bLine\//i.test(navigator.userAgent);
 let view='home',Q=[],cur=null,flip=false,mode='study',undo=null,Z=null,q='',lim=100;
-const NAV=[['home','今日單字'],['words','單字表'],['dex','圖鑑'],['cats','貓咪券'],['set','設定']];
+const NAV=[['home','今日單字'],['words','單字表'],['dex','圖鑑'],['set','設定']];
 function draw(){roll();if(!S.name.trim()&&view!=='set'){document.body.className='focus hi';V.hello();return}document.body.className=view==='study'||view==='quiz'?'focus':'';$('#nav').innerHTML=NAV.map(([k,t])=>`<button data-go="${k}" ${view===k?'aria-current="page"':''}>${t}</button>`).join('');V[view]()}
 const go=v=>{hush();view=v;draw();scrollTo(0,0)};
 
+/* 陪伴貓、友情度、探險 */
+// 有居家版圖（home-代號.webp）的貓；還沒畫的先用圖鑑的圖。新圖放好後把代號加進來
+const HOMED='hello warm shop tea piano gym'.split(' ');
+const himg=id=>HOMED.includes(id)?`home-${id}.webp`:`dex-${id}.webp`;
+// 友情度：餵一條小魚乾 +1、探險回來 +3。升級門檻和名稱
+const FR=[[0,'剛認識'],[10,'熟了一點'],[30,'好朋友'],[60,'麻吉'],[100,'最好的朋友']];
+const lvl=id=>FR.filter(f=>(S.fr[id]||0)>=f[0]).length;
+const FISH=3,catOf=id=>DEX.find(x=>x.id===id),pname=id=>S.pn[id]||catOf(id).b;
+// 每隻貓：Lv2 喜歡的東西｜Lv3 小秘密｜Lv4 英文口頭禪~中譯｜Lv5 悄悄話
+const TALE=Object.fromEntries(`hello|紙箱，越小越好|第一次見到你的時候，其實躲在箱子裡看了很久。|I like your smile.~我喜歡你的笑容。|還好那天你打開了箱子。
+warm|曬太陽和伸懶腰|做體操是因為昨天又多吃了一碗。|Let's stretch together!~一起伸展吧！|你累的時候，靠著我休息一下。
+piano|安靜的下午|只會彈三首歌，但每首都練了一百遍。|Practice makes perfect.~熟能生巧。|下一首歌，是寫給你的。
+grit|紅色頭帶|每次考不好，都會先偷吃一塊餅乾。|Try one more time.~再試一次。|你沒放棄的樣子，我都看到了。
+shop|熱鬧的街道|攤子上最好吃的，都先留給你。|Come in, please!~請進！|不管多晚，這裡都幫你留一盞燈。
+gym|早餐的蛋|其實很怕打雷。|Slow and steady.~慢慢來，穩穩走。|有你在，我什麼都舉得起來。
+d14|晚上的檯燈|停電那天，自己數羊數到天亮。|You light up my day.~你讓我的一天都亮了起來。|你才是最亮的那顆燈泡。
+d30|月圓的晚上|尾巴短，是因為小時候跟月亮玩剪刀石頭布輸了。|Good night, my friend.~晚安，我的朋友。|看到月亮，就想到你也在背單字。
+d100|軟軟的坐墊|皇冠底下，頭髮其實塌塌的。|Every day counts.~每一天都算數。|這張王座，是你一天一天搬來的。
+home|剛出爐的魚|你沒來的那幾天，我都睡在門口。|Welcome back!~歡迎回來！|走多遠都沒關係，記得回來就好。
+early|清晨的河邊|鬧鐘響了五次才起床。|Good morning!~早安！|今天的第一道陽光，分你一半。
+w100|胡蘿蔔蛋糕|第一次做菜，把鹽當成糖。|Dinner is ready!~晚餐好了！|下次想吃什麼，跟我說。
+w500|舊書的味道|眼鏡沒有度數，戴著比較像學者。|Tell me more.~再多說一點。|認識你，比認識五百個字還開心。
+w1000|星星和棉被|沒有毛很怕冷，太空衣裡塞了三條毯子。|To the moon!~飛向月球！|從上面看，你家的燈最亮。
+w2000|亮晶晶的東西|眼罩底下的眼睛好好的，只是覺得很帥。|What a treasure!~真是個寶物！|找遍七大洋，最珍貴的是你。
+lib|圖書館的角落|看書看到一半，常常睡著。|Once upon a time...~從前從前……|下一個故事，主角是你。
+tea|珍珠比奶茶多|吸管常常咬到扁掉。|Half sugar, please.~半糖，謝謝。|最後一顆珍珠給你。
+spa|泡完澡的牛奶|泡太久，爪子會皺皺的。|Take it easy.~放輕鬆。|今天辛苦了，剩下的明天再說。
+bike|下坡的風|學會騎車前，摔了十二次。|Follow me!~跟我來！|騎慢一點，才能跟你聊天。
+rain|雨打在傘上的聲音|兩隻眼睛顏色不同，看到的彩虹有兩道。|Rain or shine.~不管晴天雨天。|傘夠大，過來一點。
+post|門鈴的聲音|送錯過一次，走了三公里去換回來。|You've got mail!~你有新郵件！|這份包裹沒有寄件人，是我送的。
+nap|午後的風|一天睡十八個小時，還是很想睡。|Five more minutes...~再五分鐘……|夢到你背完整本單字表。
+ramen|加麵加蛋|湯一定喝光，連碗都舔乾淨。|So yummy!~好好吃！|有你一起吃，特別香。
+garden|剛澆完水的泥土|會偷偷跟每一朵花說晚安。|Watch it grow.~看著它長大。|這盆花的名字，跟你一樣。
+photo|黃金時刻的光|拍了一百張，九十張都是你。|Say cheese!~笑一個！|最喜歡的那張，放在我的床頭。
+paint|紅色顏料|簽名是一個腳印。|There are no mistakes.~沒有畫錯這回事。|這幅畫畫了很久，因為一直在看你。
+surf|大浪|其實不太敢把頭放進水裡。|Here comes the wave!~浪來了！|掉下去也沒關係，我拉你上來。
+camp|營火和星空|帶了三個枕頭去露營。|What a night!~多美的夜晚！|熱可可一直幫你保溫著。`.split('\n').map(s=>{const[id,...t]=s.split('|');return[id,t]}));
+// 探險地點：代號、名稱、底色（圖 trip-代號.webp 載到之前先顯示）、英文問候、中譯。紀念品依序每個地點兩個
+const PLACE=[['beach','海邊','#bfe6ee','Hello from the beach! The sand is so soft.','在海邊跟你問好！沙子好軟。'],
+ ['market','夜市','#5a4a78','Hello from the night market! Everything smells so good.','在夜市跟你問好！每樣東西都好香。'],
+ ['mountain','高山','#f6d8c4','Hello from the mountain! I can see the clouds below me.','在山上跟你問好！雲都在我的腳下。'],
+ ['forest','森林','#bfdcae','Hello from the forest! It is very quiet here.','在森林跟你問好！這裡好安靜。'],
+ ['snow','雪地','#dfe9f5','Hello from the snow! My paws are cold.','在雪地跟你問好！我的腳掌好冰。'],
+ ['castle','古堡','#e7d3ea','Hello from the castle! I feel like a king.','在古堡跟你問好！我覺得自己像國王。'],
+ ['library','圖書館','#e2c79f','Hello from the library! There are so many books.','在圖書館跟你問好！這裡有好多書。'],
+ ['space','太空','#2b3467','Hello from the moon! Your house looks so small.','在月球跟你問好！你家看起來好小。']];
+const GIFT=['貝殼','瓶中信','紅燈籠','糖葫蘆','高山小花','水晶','橡果','紅蘑菇','雪花球','毛線手套','古老的鑰匙','玫瑰','羽毛書籤','金色懷錶','星星','小火箭'];
+const HAVET=new Set(["beach", "castle", "forest", "library", "market", "mountain", "snow", "space"]);
+const scene=(p,c,cls='')=>`<div class="pc ${cls}" style="background-color:${PLACE[p][2]}${HAVET.has(PLACE[p][0])?`;background-image:url(trip-${PLACE[p][0]}.webp)`:''}"><img src="${himg(c)}" alt=""></div>`;
+const PR=(n,c='')=>`<img class="pr ${c}" src="prop-${n}.webp" alt="">`,FI=PR('fish','fi');
+const owned=()=>DEX.filter(x=>S.dex[x.id]),home1=()=>S.trip&&S.trip.d<today(),away1=id=>S.trip&&S.trip.c===id;
+let bub='',fed=false;
+function talk(){const a=S.pet,t=TALE[a],v=lvl(a),todo=due().length+newLeft();
+  const o=[catOf(a).s,todo?`今天還有 ${todo} 張卡片，我陪你。`:'今天的卡片都清完了，你好棒。',S.fish?'我聞到小魚乾的味道了。':'完成任務會有小魚乾喔。',S.streak>1&&S.last>=today()-1?`已經連續 ${S.streak} 天了，我都有在數。`:'明天也要來看我喔。'];
+  if(v>1)o.push(`我最喜歡${t[0]}。`);if(v>2)o.push(`跟你說個秘密：${t[1]}`);if(v>3)o.push(t[2].replace('~','　'));if(v>4)o.push(t[3]);
+  const r=o.filter(x=>x!==bub);bub=r[Math.random()*r.length|0]}
+function petBox(){if(!owned().length)return`<section class="box pet none"><img src="dex-hello.webp" alt=""><p><b>有一隻貓在等你</b><br><span class="soft">學完第一張卡，牠就會來陪你背單字。</span></p></section>`;
+  if(!S.dex[S.pet]){S.pet=owned()[0].id;save()}
+  const a=S.pet,v=lvl(a),p=S.fr[a]||0,nx=FR[v],out=away1(a)&&!home1(),b0=FR[v-1][0];if(!bub)talk();
+  const act=home1()?`<p class="soft trip">${esc(pname(S.trip.c))}回來了！明信片在最上面。</p>`:S.trip?`<p class="soft trip">${esc(pname(S.trip.c))}在${PLACE[S.trip.p][1]}探險，明天會帶明信片回來。</p>`:S.got.done.b?`<button class="go" data-act="pack">${PR('bag')}派一隻貓去探險</button>`:'<p class="soft trip">清完今天的卡片，就能派貓咪去探險，明天會收到明信片。</p>';
+  return`<section class="box pet"><div class="pt"><button class="pcat${out?' out':''}" data-act="${out?'swap':'pat'}" aria-label="${out?'換一隻貓陪我':'摸摸'+esc(pname(a))}">${out?'<img class="bed" src="prop-bed.webp" width="150" height="109" alt="空的睡墊">':`<img src="${himg(a)}" width="150" height="150" alt="${catOf(a).b}">${PR(fed?'bowl1':'bowl0','bw')}`}</button>
+  <div class="pi"><p class="bub">${out?`我去${PLACE[S.trip.p][1]}了，明天見！`:esc(bub)}</p><b>${esc(pname(a))}</b><span class="lv">Lv ${v}　${FR[v-1][1]}</span><div class="bar" role="img" aria-label="友情度 ${p}"><i style="width:${nx?(p-b0)/(nx[0]-b0)*100:100}%"></i></div></div></div>
+  <div class="two"><button class="alt fd" data-act="feed" ${S.fish&&!out?'':'disabled'}>${FI}餵魚乾 ×${S.fish}</button><button class="alt" data-act="swap">換貓陪我</button></div>${act}</section>`}
+function hop(){const e=document.querySelector('.pcat:not(.out) img');if(!e)return;e.classList.remove('jump');void e.offsetWidth;e.classList.add('jump')}
+function dlg(h,c=''){const p=$('#pop');p.innerHTML=h;p.className=c;if(!p.open)p.showModal();p.scrollTop=0}
+// 選貓：go=trip 派去探險、go=stay 換陪伴貓
+function choose(go){dlg(`<h2>${go==='trip'?'派誰去探險？':'換誰陪你？'}</h2><p class="soft">${go==='trip'?'牠會自己選地方，明天帶明信片和紀念品回來。':'每隻貓的友情度分開算，換了也不會不見。'}</p><div class="dex pk">${owned().map(x=>`<button class="cd" data-act="${go}" data-id="${x.id}" ${away1(x.id)?'disabled':''}><img src="${himg(x.id)}" alt=""><b>${esc(pname(x.id))}</b><small>Lv ${lvl(x.id)}${away1(x.id)?'，探險中':x.id===S.pet?'，陪伴中':''}</small></button>`).join('')}</div><button class="skip" data-act="shut">先不要</button>`)}
+function depart(c){const cnt=PLACE.map((_,p)=>S.mail.filter(m=>m.p===p).length),miss=PLACE.map((_,p)=>p).filter(p=>!S.gift[2*p]||!S.gift[2*p+1]),A0=miss.length?miss:PLACE.map((_,p)=>p),lo=Math.min(...A0.map(p=>cnt[p])),ps=A0.filter(p=>cnt[p]===lo),p=ps[Math.random()*ps.length|0];
+  const g=[2*p,2*p+1].filter(g=>!S.gift[g]),gs=g.length?g:[2*p,2*p+1];
+  // 明信片上的字：挑最不熟的，最近寄過的先跳過
+  const used=S.mail.slice(-20).map(m=>m.l+m.w),k=seen().filter(x=>!used.includes(S.cur+x.w)),pool=(k.length?k:seen()).sort((a,b)=>L().cards[b.w].l-L().cards[a.w].l||L().cards[a.w].e-L().cards[b.w].e||L().cards[a.w].i-L().cards[b.w].i).slice(0,8);
+  S.trip={c,d:today(),p,g:gs[Math.random()*gs.length|0],l:S.cur,w:pool[Math.random()*pool.length|0].w};save()}
+const wordOf=m=>LISTS.find(l=>l.id===m.l)?.words.find(x=>x.w===m.w);
+function card(m,isNew){const x=wordOf(m),P=PLACE[m.p];
+  dlg(`${isNew?'<p class="kind">明信片到了！</p>':''}${scene(m.p,m.c,'big')}<p class="hi1" lang="en">${P[3]}</p>${x?`<p class="soft">我在路上想到你背過的字：</p><p class="ex" lang="en">${x.ex.replace(/\*(.+?)\*/g,'<b>$1</b>')}</p>${sayB(x.ex.replace(/\*/g,''),'聽例句',x.id+'-s')}`:''}<div class="zz" hidden><p>${P[4]}</p>${x?`<p>${x.exzh}</p><p><b lang="en">${x.w}</b>　${x.zh}</p>`:''}</div><button class="skip" data-act="zz">看中文</button>
+  <p class="gf"><img src="gift-${m.g}.webp" alt=""><span>${isNew?'帶回來的紀念品':'紀念品'}<br><b>${GIFT[m.g]}</b></span></p><p class="soft">${esc(pname(m.c))}　${dstr(m.d)}</p><button class="go" data-act="shut">${isNew?'收下':'關閉'}</button>${isNew?SIGN:''}`,isNew?'new pcard':'pcard')}
+let dt='cat';
+const TABS=()=>`<div class="tabs" role="group" aria-label="圖鑑分頁">${[['cat','貓咪'],['mail','明信片'],['gift','紀念品']].map(([k,t])=>`<button data-act="tab" data-k="${k}" aria-pressed="${dt===k}">${t}</button>`).join('')}</div>`;
+function mailPage(){return`<h1>明信片</h1><p>${S.mail.length?'點開來看，還可以再聽一次例句。':'還沒有明信片。清完當天的卡片，就能在首頁派貓咪去探險。'}</p>${TABS()}<div class="mails">${S.mail.map((m,i)=>`<button data-act="open" data-i="${i}" aria-label="${PLACE[m.p][1]}的明信片">${scene(m.p,m.c)}<b>${PLACE[m.p][1]}</b><small>${esc(pname(m.c))}　${dstr(m.d)}</small></button>`).reverse().join('')}</div>${S.mail.length>=KEEP?`<p class="soft more">只留最近 ${KEEP} 張。</p>`:''}`}
+function giftPage(){const n=GIFT.filter((_,g)=>S.gift[g]).length;return`<h1>紀念品</h1><p>已經收集 ${n} 個，共 ${GIFT.length} 個。</p>${TABS()}<div class="dex gifts">${GIFT.map((t,g)=>S.gift[g]?`<div class="cd"><img src="gift-${g}.webp" alt=""><b>${t}</b><small>${PLACE[g>>1][1]}${S.gift[g]>1?`　${S.gift[g]} 個`:''}</small></div>`:`<div class="cd no"><img src="gift-${g}.webp" alt="還沒拿到"><b>？？？</b><small>在${PLACE[g>>1][1]}</small></div>`).join('')}</div>`}
+
 const V={
-home(){const T=tasks(),a=avail(),n=Math.min(PER_TICKET,a),all=T.every(t=>S.got.done[t.k]),gone=S.last?today()-S.last-1:0,away=gone>=2&&!started(),todo=due().length+newLeft();
+home(){const T=tasks(),nx=DEX.find(x=>x.k==='c'&&!S.dex[x.id]&&!x.ok()),n=Math.max(0,avail())%PER_CAT,all=T.every(t=>S.got.done[t.k]),gone=S.last?today()-S.last-1:0,away=gone>=2&&!started(),todo=due().length+newLeft();
  app.innerHTML=`<h1>${S.name?esc(S.name)+'，':''}${all?'今天的任務完成了':'今天來學單字'}</h1>
  <p>${away?`${gone} 天沒看到你了，貓咪很想你`:S.streak&&S.last>=today()-1?`已經連續 ${S.streak} 天`:'每完成一個任務，拿一枚喵喵獎章'}</p>
  <button class="chip" data-go="words">${BDG()}<span>${list0().sub}</span><u>更換</u></button>
+ ${home1()?`<button class="go gold news" data-act="mail">${PR('mail')}${esc(pname(S.trip.c))}回來了，看明信片</button>`:''}
  ${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>這樣背的進度可能不會留下來。請按右下角的「⋮」，選「以預設瀏覽器開啟」，再開始背。</p>':''}${store?'':'<p class="box">這個瀏覽器不會保存進度。請用 Safari 或 Chrome 開啟，並關掉無痕模式。</p>'}
- <section class="box shelf home">${MARK}${cat(a>=PER_TICKET?'medal':all?'awake':away?'miss':'sleep')}
- <h2>${a>=PER_TICKET?'集滿了，可以換貓咪券':`再 ${PER_TICKET-n} 枚喵喵獎章<wbr>換一張貓咪圖`}</h2>
- <div class="meds" role="img" aria-label="目前 ${a} 枚喵喵獎章">${Array.from({length:PER_TICKET},(_,i)=>medal(i<n)).join('')}</div>
- ${a>PER_TICKET?`<p class="soft">目前共有 ${a} 枚喵喵獎章</p>`:''}
- ${a>=PER_TICKET?'<button class="go gold" data-act="redeem">兌換貓咪券</button>':''}
+ <section class="box shelf home">${MARK}${cat(all?'awake':away?'miss':nx&&PER_CAT-n<=3?'medal':'sleep')}
+ ${nx?`<div class="nx"><button data-act="who" aria-label="下一隻貓是誰？去圖鑑看看"><img src="dex-${nx.id}.webp" alt=""></button><h2>再 ${PER_CAT-n} 枚喵喵獎章，<wbr>下一隻貓就來了</h2></div>
+ <div class="meds" role="img" aria-label="目前 ${n} 枚喵喵獎章">${Array.from({length:PER_CAT},(_,i)=>medal(i<n)).join('')}</div>`:`<h2>收藏貓全部到齊了！</h2><p class="soft">你已經拿到 ${S.medals} 枚喵喵獎章。完成任務還是有小魚乾可以拿。</p>`}
  </section>
+ ${todo?'':petBox()}
  <section class="box"><h2 style="margin-bottom:10px">每日任務</h2>${T.map(t=>`<div class="task">${medal(S.got.done[t.k])}<b>${t.t}</b><span class="soft">${t.ok?'完成':S.got.done[t.k]?'今天已領':t.p}</span></div>`).join('')}
  <div class="stack" style="margin-top:10px">
  ${todo?`<button class="go" data-act="study">開始學單字（${todo} 張）</button>`:''}
  <button class="${todo?'alt':'go'}" data-act="quiz" ${seen().length<5?'disabled':''}>${seen().length<5?`學滿 5 個字就能測驗`:'小測驗'}</button>
- ${!todo&&seen().length?'<button class="alt" data-act="practice">多練 10 張最不熟的字</button>':''}</div></section>`},
+ ${!todo&&seen().length?'<button class="alt" data-act="practice">多練 10 張最不熟的字</button>':''}</div></section>${todo?petBox():''}`},
 
 hello(){app.innerHTML=`<div class="hello">${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>進度可能不會留下來。請先按右下角的「⋮」，選「以預設瀏覽器開啟」，再填暱稱。</p>':''}
  <h1><small>歡迎來到</small>Davin English 單字喵${PAW}</h1><section class="box shelf stack">${cat('awake')}<label for="nick"><b>你的暱稱</b><br><span class="soft">填老師認得出來的，例如「小明&nbsp;國二」。<br>不用填全名。</span></label>
@@ -6734,18 +6828,14 @@ words(){const t=today();app.innerHTML=`<h1>單字表</h1><p>選一個來背。�
  <div class="two"><button class="go" data-act="${on?'home':'pick'}" data-id="${l.id}">${n?'繼續學習':'開始學單字'}</button><button class="alt" data-act="clear" data-id="${l.id}" ${n?'':'disabled'}>清除進度</button></div></section>`}).join('')}
  <h2 style="margin-top:28px">${BDG()} 的單字</h2><div style="margin-top:10px"><input id="find" type="search" placeholder="搜尋英文或中文" aria-label="搜尋單字" value="${esc(q)}"></div><section class="box" id="list"></section>`;list()},
 
-dex(){const got=DEX.filter(x=>S.dex[x.id]).length,sec=(k,t,s)=>`<h2 class="dh">${t}</h2><p class="dp">${s}</p><div class="dex">${DEX.filter(x=>x.k===k).map(x=>S.dex[x.id]?`<button class="cd" data-act="see" data-id="${x.id}"><img src="dex-${x.id}.webp" alt="" loading="lazy"><b>${x.n}</b><small>${x.b}</small></button>`:`<div class="cd no"><img src="dex-${x.id}.webp" alt="還沒遇見的貓" loading="lazy"><b>？？？</b><small>${x.h}</small></div>`).join('')}</div>`;
- app.innerHTML=`<h1>貓咪圖鑑</h1><p>已經遇見 ${got} 隻，共 ${DEX.length} 隻。</p><div class="bar" role="img" aria-label="${got}/${DEX.length}"><i style="width:${got/DEX.length*100}%"></i></div>${sec('a','成就貓','做到特定的事就會出現。')}${sec('c','收藏貓','每換一張貓咪券，就來一隻。')}${got===DEX.length?`<p class="box more">${DEX.length} 隻貓咪全部遇見了，你太厲害了！</p>`:''}`},
-cats(){const a=avail();app.innerHTML=`<h1>貓咪券</h1><p>截圖用 LINE 傳給 Davin 老師，就會收到貓咪圖。</p>
- ${a>=PER_TICKET?'<button class="go gold" style="margin-top:16px" data-act="redeem">兌換一張新的貓咪券</button>':''}
- ${S.tickets.length?[...S.tickets].map((t,i)=>`<section class="box ticket">${LOGO}${PIC(i)}<strong>貓咪券 第 ${i+1} 張</strong><p>${esc(t.name||'（還沒填名字）')}</p><p class="soft">${dstr(t.d)} 兌換，當時已學 ${t.n} 字</p></section>`).reverse().join(''):`<section class="box ticket"><div class="duo">${PIC(0)}${PIC(1)}</div><strong class="goal">${a>=PER_TICKET?"喵喵獎章集滿了，<br>快去換第一張貓咪照片":`再集 ${PER_TICKET-a} 枚喵喵獎章，<br>就能換第一張貓咪照片`}</strong></section>`}`},
-
-set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（會印在貓咪券上，老師也會在簽到紀錄看到）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
+dex(){if(dt!=='cat'){app.innerHTML=dt==='mail'?mailPage():giftPage();return}const got=DEX.filter(x=>S.dex[x.id]).length,sec=(k,t,s)=>`<h2 class="dh">${t}</h2><p class="dp">${s}</p><div class="dex">${DEX.filter(x=>x.k===k).map(x=>S.dex[x.id]?`<button class="cd" data-act="see" data-id="${x.id}"><img src="dex-${x.id}.webp" alt="" loading="lazy"><b>${x.n}</b><small>${x.b}</small></button>`:`<div class="cd no"><img src="dex-${x.id}.webp" alt="還沒遇見的貓" loading="lazy"><b>？？？</b><small>${x.h}</small></div>`).join('')}</div>`;
+ app.innerHTML=`<h1>貓咪圖鑑</h1><p>已經遇見 ${got} 隻，共 ${DEX.length} 隻。</p><div class="bar" role="img" aria-label="${got}/${DEX.length}"><i style="width:${got/DEX.length*100}%"></i></div>${TABS()}${sec('a','成就貓','做到特定的事就會出現。')}${sec('c','收藏貓','每集滿 10 枚喵喵獎章，就來一隻。')}${got===DEX.length?`<p class="box more">${DEX.length} 隻貓咪全部遇見了，你太厲害了！</p>`:''}`},
+set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（老師會在簽到紀錄看到）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
  <section class="box"><h2>每天學幾個新單字</h2><p class="soft">選適合自己的就好，不管選哪個，拿到的喵喵獎章都一樣多。</p><div class="pace" role="group" aria-label="每天新單字量">${PACE.map(([n,t,c])=>`<button data-act="pace" data-n="${n}" aria-pressed="${S.plan.g===n}"><b>${n} 個</b><span>${t}</span><small>約 ${c} 張</small></button>`).join('')}</div>
  <p class="soft">${today()<S.plan.from?`今天已經開始背了，今天還是 ${S.plan.was} 個，明天起改成 ${S.plan.g} 個。`:'「約幾張」是每天要看的卡片，包含複習舊的字。'}</p></section>
  <section class="box"><h2>翻面後自動唸例句</h2><p class="soft">在圖書館或車上不方便出聲時可以關掉，要聽再按「聽例句」。</p><div class="pace two" role="group" aria-label="翻面後自動唸例句">${[[1,'自動唸'],[0,'不要唸']].map(([v,t])=>`<button data-act="say" data-on="${v}" aria-pressed="${S.say===!!v}"><b>${t}</b></button>`).join('')}</div></section>
  <section class="box stack"><h2>換手機或換電腦</h2><p class="soft">進度只存在這台裝置的這個瀏覽器。換裝置前先複製進度碼，到新裝置貼上。</p><button class="go" data-act="copy">複製進度碼</button><textarea id="code" rows="3" aria-label="進度碼" placeholder="在這裡貼上進度碼"></textarea><button class="alt" data-act="load">用進度碼還原</button></section>
- <section class="box stack"><h2>重新開始</h2><p class="soft">會清掉這台裝置上所有單字表的進度、喵喵獎章、貓咪圖鑑和貓咪券。只想重背一個表的話，到「單字表」按「清除進度」。</p><button class="go danger" data-act="reset">清除全部進度</button></section>`}
+ <section class="box stack"><h2>重新開始</h2><p class="soft">會清掉這台裝置上所有單字表的進度、喵喵獎章、貓咪圖鑑、友情度、明信片和紀念品。只想重背一個表的話，到「單字表」按「清除進度」。</p><button class="go danger" data-act="reset">清除全部進度</button></section>`}
 };
 function list(){const k=q.trim().toLowerCase(),all=W.filter(x=>!k||x.w.toLowerCase().includes(k)||x.zh.includes(k)||x.mo?.[1].includes(k)),r=all.slice(0,lim);
  $('#list').innerHTML=r.map(x=>{const c=L().cards[x.w];return`<div class="wl">${sayB(x.w,'',x.id)}<div><b lang="en">${x.w}</b> <span class="soft">${x.pos}.</span>${KK(x)}${x.zh}${x.mo?`<br><span class="soft">${x.mo[0]}.</span> ${x.mo[1]}`:''}</div><span class="soft">${!c?'未學':!c.i?'學習中':c.d<=today()?'該複習':c.d-today()+' 天後'}</span></div>`}).join('')+(all.length>lim?`<button class="alt" style="margin-top:12px" data-act="more">再看 100 個（共 ${all.length} 個）</button>`:'')||'<p>找不到這個字。</p>'}
@@ -6756,7 +6846,13 @@ const sense=x=>x.zh.replace(/（.*?）/g,'').split('；'),clash=(a,b)=>sense(a).
 function startQuiz(){const pool=shuf(seen()).slice(0,quizN());Z={n:0,score:0,bad:[],pick:null,qs:pool.map((x,i)=>{const same=shuf(W.filter(y=>y!==x&&y.pos===x.pos)),rest=shuf(W.filter(y=>y.pos!==x.pos));return{x,en:i%2===0,o:shuf([x,...[...same,...rest].reduce((a,y)=>{if(a.length<3&&![x,...a].some(z=>clash(z,y)))a.push(y);return a},[])])}})};go('quiz')}
 // 換單字表：收掉背到一半的那一輪，記錄都已經存好了
 function use(id){S.cur=id;W=list0().words;Q=[];cur=null;undo=null;Z=null;flip=false;q='';lim=100;save()}
-const A={shut(){$('#pop').close()},todex(){popQ=[];$('#pop').close();go('dex')},see(b){show(DEX.find(x=>x.id===b.dataset.id))},hi(){const n=$('#nick').value.trim();if(!n){toast('先填暱稱，老師才知道是你');$('#nick').focus();return}S.name=n;save();go('home')},home:()=>go('home'),study:startStudy,quiz:startQuiz,
+const A={shut(){$('#pop').close();if(view==='home'||view==='dex')draw()},
+ tab(b){dt=b.dataset.k;go('dex')},pat(){talk();draw();hop()},zz(b){$('.zz').hidden=false;b.remove()},
+ feed(){if(!S.fish)return;const v=lvl(S.pet);S.fish--;fed=true;S.fr[S.pet]=(S.fr[S.pet]||0)+1;const u=lvl(S.pet);bub=u>v?`我們是${FR[u-1][1]}了！`:['好好吃！','再一條，再一條！','這是我最喜歡的口味。','謝謝你。'][Math.random()*4|0];save();draw();hop();if(u>v)toast(`跟${pname(S.pet)}的友情升到 Lv ${u}，去圖鑑看牠的新介紹`)},
+ swap(){choose('stay')},stay(b){S.pet=b.dataset.id;bub='';fed=false;save();$('#pop').close();go('home')},
+ pack(){if(!S.trip&&S.got.done.b)choose('trip')},trip(b){if(S.trip||!S.got.done.b)return;depart(b.dataset.id);$('#pop').close();draw();toast(`${pname(S.trip.c)}出發去${PLACE[S.trip.p][1]}了，明天記得來看明信片`)},
+ mail(){if(!home1())return;const m=S.trip;S.trip=null;S.mail=[...S.mail,m].slice(-KEEP);S.gift[m.g]=(S.gift[m.g]||0)+1;S.fr[m.c]=(S.fr[m.c]||0)+3;save();draw();card(m,true)},
+ open(b){card(S.mail[+b.dataset.i])},who(){dt='cat';go('dex')},todex(){dt='cat';popQ=[];$('#pop').close();go('dex')},see(b){show(DEX.find(x=>x.id===b.dataset.id))},hi(){const n=$('#nick').value.trim();if(!n){toast('先填暱稱，老師才知道是你');$('#nick').focus();return}S.name=n;save();go('home')},home:()=>go('home'),study:startStudy,quiz:startQuiz,
  practice(){mode='practice';undo=null;Q=[...seen()].sort((a,b)=>L().cards[b.w].l-L().cards[a.w].l||L().cards[a.w].i-L().cards[b.w].i).slice(0,10);cur=Q.shift();flip=false;go('study')},
  flip(){flip=true;draw();if(S.say)play(cur.id+'-s',cur.ex.replace(/\*/g,''),true)},nextp(){roll();L().day.prac++;cur=Q.shift()||null;flip=false;award();go('study')},
  // 跳過：60 天後才再出現一次，不算今天學的新字，另外補一個新字進來
@@ -6764,7 +6860,6 @@ const A={shut(){$('#pop').close()},todex(){popQ=[];$('#pop').close();go('dex')},
   const x=unseen().find(y=>!Q.includes(y));if(x)Q.push(x);cur=Q.shift()||null;flip=false;award();toast('跳過了，60 天後再確認一次');go('study')},
  undo(){if(!undo)return;hush();{const d=S.dex;S=JSON.parse(undo.s);S.dex=d}Q=undo.Q;cur=undo.cur;flip=undo.flip;undo=null;save();draw()},
  nextq(){Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){roll();const q=Z.score*10/Z.qs.length;if(q<8)S.flop=1;else if(S.flop){S.flop=0;again=true}L().day.quiz=Math.max(L().day.quiz,q);award()}go('quiz')},
- redeem(){if(avail()<PER_TICKET)return;if(!S.name.trim()){toast('先填名字，老師才知道是誰的券');go('set');$('#name').focus();return}S.tickets.push({d:today(),n:total(),name:S.name.trim(),c:PER_TICKET});save();go('cats');meet()},
  async copy(){const c=enc();$('#code').value=c;try{await navigator.clipboard.writeText(c);toast('已複製進度碼')}catch{$('#code').select();toast('請長按下面的進度碼複製')}},
  load(b){let o;try{o=dec($('#code').value.trim())}catch{}
   if(!valid(o))return toast('進度碼不完整，請重新複製一次');if(!confirm2(b,'load','再按一次，蓋掉這台的進度'))return;
@@ -6781,8 +6876,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.say)play(d.f,d.say);else if(d.go)go(d.go);else if(d.rate)rate(+d.rate);
  else if(d.pick){const z=Z.qs[Z.n];Z.pick=+d.pick;if(z.o[Z.pick]===z.x)Z.score++;else Z.bad.push(z.x);draw()}
  else if(d.act)A[d.act](b)});
-document.addEventListener('input',e=>{if(e.target.id==='name'){S.name=e.target.value;save()}if(e.target.id==='find'){q=e.target.value;lim=100;list()}});
-$('#pop').addEventListener('close',()=>setTimeout(pop,250));
+document.addEventListener('input',e=>{if(e.target.id==='name'){S.name=e.target.value;save()}if(e.target.id==='pn'){const v=e.target.value.trim();if(v)S.pn[e.target.dataset.id]=v;else delete S.pn[e.target.dataset.id];save()}if(e.target.id==='find'){q=e.target.value;lim=100;list()}});
+$('#pop').addEventListener('close',()=>{hush();setTimeout(pop,250)});
 document.addEventListener('keydown',e=>{if($('#pop').open)return;if(e.target.id==='nick'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();A.hi();return}if(view!=='study'||!cur||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
  if(e.key===' '||e.key==='Enter'){if(e.target.closest?.('button')&&e.key==='Enter')return;if(e.target.closest?.('[data-say],nav,[data-rate]'))return;e.preventDefault();if(!flip)A.flip();else if(mode==='practice')A.nextp()}
  else if(flip&&mode==='study'&&/^[1-4]$/.test(e.key))rate(e.key-1);else if(e.key==='r')play(cur.id,cur.w)});
