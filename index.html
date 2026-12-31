@@ -6762,7 +6762,7 @@ function talk(){const a=S.pet,t=TALE[a],v=lvl(a),todo=due().length+newLeft();
   const o=[catOf(a).s,todo?`今天還有 ${todo} 張卡片，我陪你。`:'今天的卡片都清完了，你好棒。',S.fish?'我聞到小魚乾的味道了。':'完成任務會有小魚乾喔。',S.streak>1&&S.last>=today()-1?`已經連續 ${S.streak} 天了，我都有在數。`:'明天也要來看我喔。'];
   if(v>1)o.push(`我最喜歡${t[0]}。`);if(v>2)o.push(`跟你說個秘密：${t[1]}`);if(v>3)o.push(t[2].replace('~','　'));if(v>4)o.push(t[3]);
   const r=o.filter(x=>x!==bub);bub=r[Math.random()*r.length|0]}
-function petBox(){if(!owned().length)return`<section class="box pet none"><img src="dex-hello.webp" alt=""><p><b>有一隻貓在等你</b><br><span class="soft">學完第一張卡，牠就會來陪你背單字。</span></p></section>`;
+function petBox(){if(!owned().length)return`<section class="box pet none"><img src="shade-dex-hello.webp" alt=""><p><b>有一隻貓在等你</b><br><span class="soft">學完第一張卡，牠就會來陪你背單字。</span></p></section>`;
   if(!S.dex[S.pet]){S.pet=owned()[0].id;save()}
   const a=S.pet,v=lvl(a),p=S.fr[a]||0,nx=FR[v],out=away1(a)&&!home1(),b0=FR[v-1][0];if(!bub)talk();
   const act=home1()?`<p class="soft trip">${esc(pname(S.trip.c))}回來了！明信片在最上面。</p>`:S.trip?`<p class="soft trip">${esc(pname(S.trip.c))}在${PLACE[S.trip.p][1]}探險，明天會帶明信片回來。</p>`:S.got.done.b?`<button class="go" data-act="pack">${PR('bag')}派一隻貓去探險</button>`:'<p class="soft trip">清完今天的卡片，就能派貓咪去探險，明天會收到明信片。</p>';
@@ -6785,7 +6785,7 @@ function card(m,isNew){const x=wordOf(m),P=PLACE[m.p];
 let dt='cat';
 const TABS=()=>`<div class="tabs" role="group" aria-label="圖鑑分頁">${[['cat','貓咪'],['mail','明信片'],['gift','紀念品']].map(([k,t])=>`<button data-act="tab" data-k="${k}" aria-pressed="${dt===k}">${t}</button>`).join('')}</div>`;
 function mailPage(){return`<h1>明信片</h1><p>${S.mail.length?'點開來看，還可以再聽一次例句。':'還沒有明信片。清完當天的卡片，就能在首頁派貓咪去探險。'}</p>${TABS()}<div class="mails">${S.mail.map((m,i)=>`<button data-act="open" data-i="${i}" aria-label="${PLACE[m.p][1]}的明信片">${scene(m.p,m.c)}<b>${PLACE[m.p][1]}</b><small>${esc(pname(m.c))}　${dstr(m.d)}</small></button>`).reverse().join('')}</div>${S.mail.length>=KEEP?`<p class="soft more">只留最近 ${KEEP} 張。</p>`:''}`}
-function giftPage(){const n=GIFT.filter((_,g)=>S.gift[g]).length;return`<h1>紀念品</h1><p>已經收集 ${n} 個，共 ${GIFT.length} 個。</p>${TABS()}<div class="dex gifts">${GIFT.map((t,g)=>S.gift[g]?`<div class="cd"><img src="gift-${g}.webp" alt=""><b>${t}</b><small>${PLACE[g>>1][1]}${S.gift[g]>1?`　${S.gift[g]} 個`:''}</small></div>`:`<div class="cd no"><img src="gift-${g}.webp" alt="還沒拿到"><b>？？？</b><small>在${PLACE[g>>1][1]}</small></div>`).join('')}</div>`}
+function giftPage(){const n=GIFT.filter((_,g)=>S.gift[g]).length;return`<h1>紀念品</h1><p>已經收集 ${n} 個，共 ${GIFT.length} 個。</p>${TABS()}<div class="dex gifts">${GIFT.map((t,g)=>S.gift[g]?`<div class="cd"><img src="gift-${g}.webp" alt=""><b>${t}</b><small>${PLACE[g>>1][1]}${S.gift[g]>1?`　${S.gift[g]} 個`:''}</small></div>`:`<div class="cd no"><img src="shade-gift-${g}.webp" alt="還沒拿到"><b>？？？</b><small>在${PLACE[g>>1][1]}</small></div>`).join('')}</div>`}
 
 const V={
 home(){const T=tasks(),nx=DEX.find(x=>x.k==='c'&&!S.dex[x.id]&&!x.ok()),n=Math.max(0,avail())%PER_CAT,all=T.every(t=>S.got.done[t.k]),gone=S.last?today()-S.last-1:0,away=gone>=2&&!started(),todo=due().length+newLeft();
@@ -6795,7 +6795,7 @@ home(){const T=tasks(),nx=DEX.find(x=>x.k==='c'&&!S.dex[x.id]&&!x.ok()),n=Math.m
  ${home1()?`<button class="go gold news" data-act="mail">${PR('mail')}${esc(pname(S.trip.c))}回來了，看明信片</button>`:''}
  ${INLINE?'<p class="box"><b>你現在是在 LINE 裡面開的</b><br>這樣背的進度可能不會留下來。請按右下角的「⋮」，選「以預設瀏覽器開啟」，再開始背。</p>':''}${store?'':'<p class="box">這個瀏覽器不會保存進度。請用 Safari 或 Chrome 開啟，並關掉無痕模式。</p>'}
  <section class="box shelf home">${MARK}${cat(all?'awake':away?'miss':nx&&PER_CAT-n<=3?'medal':'sleep')}
- ${nx?`<div class="nx"><button data-act="who" aria-label="下一隻貓是誰？去圖鑑看看"><img src="dex-${nx.id}.webp" alt=""></button><h2>再 ${PER_CAT-n} 枚喵喵獎章，<wbr>下一隻貓就來了</h2></div>
+ ${nx?`<div class="nx"><button data-act="who" aria-label="下一隻貓是誰？去圖鑑看看"><img src="shade-dex-${nx.id}.webp" alt=""></button><h2>再 ${PER_CAT-n} 枚喵喵獎章，<wbr>下一隻貓就來了</h2></div>
  <div class="meds" role="img" aria-label="目前 ${n} 枚喵喵獎章">${Array.from({length:PER_CAT},(_,i)=>medal(i<n)).join('')}</div>`:`<h2>收藏貓全部到齊了！</h2><p class="soft">你已經拿到 ${S.medals} 枚喵喵獎章。完成任務還是有小魚乾可以拿。</p>`}
  </section>
  ${todo?'':petBox()}
@@ -6828,7 +6828,7 @@ words(){const t=today();app.innerHTML=`<h1>單字表</h1><p>選一個來背。�
  <div class="two"><button class="go" data-act="${on?'home':'pick'}" data-id="${l.id}">${n?'繼續學習':'開始學單字'}</button><button class="alt" data-act="clear" data-id="${l.id}" ${n?'':'disabled'}>清除進度</button></div></section>`}).join('')}
  <h2 style="margin-top:28px">${BDG()} 的單字</h2><div style="margin-top:10px"><input id="find" type="search" placeholder="搜尋英文或中文" aria-label="搜尋單字" value="${esc(q)}"></div><section class="box" id="list"></section>`;list()},
 
-dex(){if(dt!=='cat'){app.innerHTML=dt==='mail'?mailPage():giftPage();return}const got=DEX.filter(x=>S.dex[x.id]).length,sec=(k,t,s)=>`<h2 class="dh">${t}</h2><p class="dp">${s}</p><div class="dex">${DEX.filter(x=>x.k===k).map(x=>S.dex[x.id]?`<button class="cd" data-act="see" data-id="${x.id}"><img src="dex-${x.id}.webp" alt="" loading="lazy"><b>${x.n}</b><small>${x.b}</small></button>`:`<div class="cd no"><img src="dex-${x.id}.webp" alt="還沒遇見的貓" loading="lazy"><b>？？？</b><small>${x.h}</small></div>`).join('')}</div>`;
+dex(){if(dt!=='cat'){app.innerHTML=dt==='mail'?mailPage():giftPage();return}const got=DEX.filter(x=>S.dex[x.id]).length,sec=(k,t,s)=>`<h2 class="dh">${t}</h2><p class="dp">${s}</p><div class="dex">${DEX.filter(x=>x.k===k).map(x=>S.dex[x.id]?`<button class="cd" data-act="see" data-id="${x.id}"><img src="dex-${x.id}.webp" alt="" loading="lazy"><b>${x.n}</b><small>${x.b}</small></button>`:`<div class="cd no"><img src="shade-dex-${x.id}.webp" alt="還沒遇見的貓" loading="lazy"><b>？？？</b><small>${x.h}</small></div>`).join('')}</div>`;
  app.innerHTML=`<h1>貓咪圖鑑</h1><p>已經遇見 ${got} 隻，共 ${DEX.length} 隻。</p><div class="bar" role="img" aria-label="${got}/${DEX.length}"><i style="width:${got/DEX.length*100}%"></i></div>${TABS()}${sec('a','成就貓','做到特定的事就會出現。')}${sec('c','收藏貓','每集滿 10 枚喵喵獎章，就來一隻。')}${got===DEX.length?`<p class="box more">${DEX.length} 隻貓咪全部遇見了，你太厲害了！</p>`:''}`},
 set(){app.innerHTML=`<h1>設定</h1><section class="box stack"><label for="name"><b>你的名字</b><span class="soft">（老師會在簽到紀錄看到）</span></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}"></section>
  <section class="box"><h2>每天學幾個新單字</h2><p class="soft">選適合自己的就好，不管選哪個，拿到的喵喵獎章都一樣多。</p><div class="pace" role="group" aria-label="每天新單字量">${PACE.map(([n,t,c])=>`<button data-act="pace" data-n="${n}" aria-pressed="${S.plan.g===n}"><b>${n} 個</b><span>${t}</span><small>約 ${c} 張</small></button>`).join('')}</div>
